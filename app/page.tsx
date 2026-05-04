@@ -195,7 +195,7 @@ function QualityStrip() {
               whileHover={{ y: -4, boxShadow: "0 20px 40px -15px rgba(0,0,0,0.12)" }}
               className="card-elevated p-6 hover:border-gold/50"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
+              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-white">
                 <Icon className="h-5 w-5" />
               </div>
               <h3 className="mt-5 font-serif text-lg font-semibold text-navy">
@@ -560,7 +560,7 @@ function WhyUsSection() {
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.4 }}
                 />
-                <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-md bg-navy text-gold">
+                <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-md bg-navy text-white">
                   <Icon className="h-5 w-5" />
                 </div>
               </div>
@@ -666,7 +666,7 @@ function VibrationMotionSection() {
                 className="card-elevated p-6 hover:border-gold/50"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy text-gold">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy text-white">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="flex-1">

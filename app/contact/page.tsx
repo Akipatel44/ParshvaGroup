@@ -90,7 +90,7 @@ export default function ContactPage() {
                 className="card-elevated flex items-center gap-4 p-5 hover:border-gold/50"
                 whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
+                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-white">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
@@ -108,7 +108,7 @@ export default function ContactPage() {
                 className="card-elevated flex items-center gap-4 p-5 hover:border-gold/50"
                 whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
+                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-white">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
@@ -125,7 +125,7 @@ export default function ContactPage() {
                 className="card-elevated flex items-center gap-4 p-5"
                 whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
+                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-white">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
