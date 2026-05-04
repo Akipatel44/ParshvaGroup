@@ -1,6 +1,7 @@
 "use client";
 
-import { Metadata } from "next";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import {
   Phone,
   Mail,
@@ -11,23 +12,70 @@ import {
 } from "lucide-react";
 
 export default function ContactPage() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <>
-      <section className="bg-hero-gradient py-20 text-primary-foreground md:py-28">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="bg-hero-gradient py-20 text-primary-foreground md:py-28"
+      >
         <div className="container-x">
-          <p className="eyebrow text-gold">Get in touch</p>
-          <h1 className="mt-3 font-serif text-4xl md:text-5xl">Contact Us</h1>
-          <div className="gold-divider mt-5" />
-          <p className="mt-5 max-w-2xl text-white/80">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="eyebrow text-gold"
+          >
+            Get in touch
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-3 font-serif text-4xl md:text-5xl"
+          >
+            Contact Us
+          </motion.h1>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="gold-divider mt-5 origin-left"
+          />
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="mt-5 max-w-2xl text-white/80"
+          >
             Looking for high-quality rubber products or have any inquiries? Get
             in touch with us today!
-          </p>
+          </motion.p>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="section-pad">
+      <motion.section
+        ref={ref}
+        initial={{ opacity: 0, y: 40 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+        transition={{ duration: 0.7 }}
+        className="section-pad"
+      >
         <div className="container-x grid gap-10 lg:grid-cols-5">
-          <div className="space-y-6 lg:col-span-2">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="space-y-6 lg:col-span-2"
+          >
             <div>
               <p className="eyebrow">Get in touch</p>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-navy">
@@ -37,9 +85,10 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-4 text-sm">
-              <a
+              <motion.a
                 href="tel:+919904670230"
                 className="card-elevated flex items-center gap-4 p-5 hover:border-gold/50"
+                whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
                   <Phone className="h-5 w-5" />
@@ -52,11 +101,12 @@ export default function ContactPage() {
                     Mon – Sat, 9:30 AM – 7:00 PM IST
                   </div>
                 </div>
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
                 href="mailto:info@parshvagroup.com"
                 className="card-elevated flex items-center gap-4 p-5 hover:border-gold/50"
+                whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
                   <Mail className="h-5 w-5" />
@@ -69,9 +119,12 @@ export default function ContactPage() {
                     We reply within one business day
                   </div>
                 </div>
-              </a>
+              </motion.a>
 
-              <div className="card-elevated flex items-center gap-4 p-5">
+              <motion.div
+                className="card-elevated flex items-center gap-4 p-5"
+                whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
+              >
                 <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
                   <MapPin className="h-5 w-5" />
                 </div>
@@ -85,24 +138,29 @@ export default function ContactPage() {
                     Ahmedabad – 382210, Gujarat, India
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             <div className="flex gap-2 pt-2">
               {[Facebook, Twitter, Instagram].map((Icon, i) => (
-                <a
+                <motion.a
                   key={i}
                   href="#"
                   aria-label="social"
                   className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-navy transition hover:border-gold hover:text-gold"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   <Icon className="h-4 w-4" />
-                </a>
+                </motion.a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          <form
+          <motion.form
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
             className="card-elevated space-y-5 p-6 md:p-8 lg:col-span-3"
             onSubmit={(e) => e.preventDefault()}
           >
@@ -131,16 +189,18 @@ export default function ContactPage() {
                 className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20"
               />
             </div>
-            <button
+            <motion.button
               type="submit"
               className="inline-flex w-full items-center justify-center rounded-md bg-navy px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-navy-deep sm:w-auto"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
               Send Message
-            </button>
-          </form>
+            </motion.button>
+          </motion.form>
         </div>
-      </section>
-    </>
+      </motion.section>
+    </motion.div>
   );
 }
 

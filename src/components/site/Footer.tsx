@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useInView } from "framer-motion";
 import {
   Phone,
   Mail,
@@ -12,8 +14,17 @@ import {
 } from "lucide-react";
 
 export function Footer() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
   return (
-    <footer className="bg-navy-gradient text-primary-foreground">
+    <motion.footer
+      ref={ref}
+      initial={{ opacity: 0 }}
+      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+      transition={{ duration: 0.6 }}
+      className="bg-navy-gradient text-primary-foreground"
+    >
       <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
@@ -126,14 +137,16 @@ export function Footer() {
 
           <div className="mt-5 flex gap-2">
             {[Facebook, Twitter, Instagram].map((Icon, i) => (
-              <a
+              <motion.a
                 key={i}
                 href="#"
                 aria-label="social"
                 className="flex h-9 w-9 items-center justify-center rounded-md bg-white/5 text-white/80 ring-1 ring-white/15 transition hover:bg-gold/15 hover:text-gold"
+                whileHover={{ scale: 1.1, y: -2 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <Icon className="h-4 w-4" />
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>
@@ -148,6 +161,6 @@ export function Footer() {
           <p>Crafted for global clients — serving USA & worldwide.</p>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
