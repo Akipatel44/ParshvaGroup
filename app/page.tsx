@@ -51,6 +51,10 @@ const clayPipeGasketSrc = getImageSrc(clayPipeGasket);
 const vibrationMountSrc = getImageSrc(vibrationMount);
 
 export default function HomePage() {
+  useEffect(() => {
+    console.log("[v0] HomePage mounted");
+  }, []);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
