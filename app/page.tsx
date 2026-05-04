@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
+import { motion, useInView } from "framer-motion";
 import {
   ArrowRight,
   ShieldCheck,
@@ -51,7 +52,11 @@ const vibrationMountSrc = getImageSrc(vibrationMount);
 
 export default function HomePage() {
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
       <HeroSlider />
       <QualityStrip />
       <ProductsGrid />
@@ -63,7 +68,7 @@ export default function HomePage() {
       <IndustriesSection />
       <WhyUsSection />
       <CTASection />
-    </>
+    </motion.div>
   );
 }
 
@@ -154,22 +159,41 @@ function QualityStrip() {
       text: "Engineer-led support from spec to supply.",
     },
   ];
+
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad bg-ivory">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="section-pad bg-ivory"
+    >
       <div className="container-x">
-        <div className="mx-auto max-w-2xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mx-auto max-w-2xl text-center"
+        >
           <p className="eyebrow">Why Parshva</p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
             Engineering quality into every compound
           </h2>
           <div className="gold-divider mx-auto mt-4" />
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(({ icon: Icon, title, text }) => (
-            <div
+          {items.map(({ icon: Icon, title, text }, idx) => (
+            <motion.div
               key={title}
-              className="card-elevated p-6 hover:border-gold/50 hover:-translate-y-0.5"
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.5, delay: 0.2 + idx * 0.1 }}
+              whileHover={{ y: -4, boxShadow: "0 20px 40px -15px rgba(0,0,0,0.12)" }}
+              className="card-elevated p-6 hover:border-gold/50"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
                 <Icon className="h-5 w-5" />
@@ -180,19 +204,33 @@ function QualityStrip() {
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {text}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
 function ProductsGrid() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0 }}
+      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+      transition={{ duration: 0.6 }}
+      className="section-pad"
+    >
       <div className="container-x">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end"
+        >
           <div>
             <p className="eyebrow">Our Products</p>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
@@ -201,54 +239,91 @@ function ProductsGrid() {
             </h2>
             <div className="gold-divider mt-4" />
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold"
-          >
-            Request a catalog <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+          <motion.div whileHover={{ x: 5 }} transition={{ duration: 0.2 }}>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold"
+            >
+              Request a catalog <ArrowRight className="h-4 w-4" />
+            </Link>
+          </motion.div>
+        </motion.div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.map((p) => (
-            <Link
+          {PRODUCTS.map((p, idx) => (
+            <motion.div
               key={p.slug}
-              href={`/${p.slug}`}
-              className="card-elevated group overflow-hidden hover:border-gold/60"
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.5, delay: 0.1 + idx * 0.1 }}
+              whileHover={{ y: -6, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.15)" }}
             >
-              <div className="aspect-square overflow-hidden bg-ivory">
-                <img
-                  src={p.image}
-                  alt={p.name}
-                  className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex items-center justify-between border-t border-border p-5">
-                <h3 className="font-serif text-base font-semibold text-navy">
-                  {p.name}
-                </h3>
-                <ArrowRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-gold" />
-              </div>
-            </Link>
+              <Link
+                href={`/${p.slug}`}
+                className="card-elevated group block overflow-hidden hover:border-gold/60"
+              >
+                <div className="aspect-square overflow-hidden bg-ivory">
+                  <motion.img
+                    src={p.image}
+                    alt={p.name}
+                    className="h-full w-full object-contain p-4"
+                    whileHover={{ scale: 1.08 }}
+                    transition={{ duration: 0.4 }}
+                  />
+                </div>
+                <div className="flex items-center justify-between border-t border-border p-5">
+                  <h3 className="font-serif text-base font-semibold text-navy">
+                    {p.name}
+                  </h3>
+                  <motion.span
+                    initial={{ x: 0 }}
+                    whileHover={{ x: 3 }}
+                  >
+                    <ArrowRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-gold" />
+                  </motion.span>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
 function FactorySection() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad bg-ivory">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7 }}
+      className="section-pad bg-ivory"
+    >
       <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
-        <div className="overflow-hidden rounded-2xl ring-1 ring-border">
-          <img
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="overflow-hidden rounded-2xl ring-1 ring-border"
+          whileHover={{ scale: 1.02 }}
+        >
+          <motion.img
             src={IMAGES.factory}
             alt="Parshva factory"
             className="h-80 w-full object-cover"
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.4 }}
           />
-        </div>
-        <div>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
           <p className="eyebrow">Our Facility</p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
             A modern plant, equipped for precision
@@ -262,18 +337,24 @@ function FactorySection() {
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/85">
             All facilities are handled by a well trained and qualified team of
-            engineers and technicians. We keep a dedicated engineers' team for
+            engineers and technicians. We keep a dedicated engineers&apos; team for
             client support from product development through supply.
           </p>
-          <Link
-            href="/about"
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-navy px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-navy-deep"
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="mt-8 inline-block"
           >
-            More about us <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 rounded-md bg-navy px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-navy-deep transition-colors"
+            >
+              More about us <ArrowRight className="h-4 w-4" />
+            </Link>
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -295,25 +376,49 @@ function QCSection() {
       text: "Finished goods verified to international standards before dispatch.",
     },
   ];
+
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7 }}
+      className="section-pad"
+    >
       <div className="container-x">
-        <div className="mx-auto max-w-2xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl text-center"
+        >
           <p className="eyebrow">Quality Control</p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
             A disciplined QC process
           </h2>
           <div className="gold-divider mx-auto mt-4" />
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {steps.map((s) => (
-            <div key={s.title} className="card-elevated overflow-hidden">
+          {steps.map((s, idx) => (
+            <motion.div
+              key={s.title}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.5, delay: 0.2 + idx * 0.1 }}
+              whileHover={{ y: -6, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.12)" }}
+              className="card-elevated overflow-hidden"
+            >
               <div className="aspect-video overflow-hidden bg-ivory">
-                <img
+                <motion.img
                   src={s.img}
                   alt={s.title}
                   className="h-full w-full object-cover"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.4 }}
                 />
               </div>
               <div className="p-6">
@@ -324,46 +429,68 @@ function QCSection() {
                   {s.text}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
 function IndustriesSection() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad bg-ivory">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7 }}
+      className="section-pad bg-ivory"
+    >
       <div className="container-x">
-        <div className="mx-auto max-w-2xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl text-center"
+        >
           <p className="eyebrow">Industries we serve</p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
             Trusted across sectors
           </h2>
           <div className="gold-divider mx-auto mt-4" />
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-          {INDUSTRIES.map((ind) => {
+          {INDUSTRIES.map((ind, idx) => {
             const Icon = INDUSTRY_ICONS[ind.name] ?? Factory;
             return (
-              <div
+              <motion.div
                 key={ind.name}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.4, delay: 0.1 + idx * 0.05 }}
+                whileHover={{ y: -4, boxShadow: "0 20px 40px -15px rgba(0,0,0,0.1)" }}
                 className="card-elevated group flex aspect-square flex-col items-center justify-center gap-3 overflow-hidden p-4 text-center hover:border-gold/50"
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-navy/5 text-navy transition-all duration-300 group-hover:bg-gold/15 group-hover:text-gold group-hover:scale-110">
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.3 }}
+                  className="flex h-16 w-16 items-center justify-center rounded-full bg-navy/5 text-navy transition-colors duration-300 group-hover:bg-gold/15 group-hover:text-gold"
+                >
                   <Icon className="h-8 w-8" strokeWidth={1.5} />
-                </div>
+                </motion.div>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-navy">
                   {ind.name}
                 </h3>
-              </div>
+              </motion.div>
             );
           })}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -388,26 +515,50 @@ function WhyUsSection() {
       text: "International standards — trusted by clients across the USA and worldwide.",
     },
   ];
+
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7 }}
+      className="section-pad"
+    >
       <div className="container-x">
-        <div className="mx-auto max-w-2xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl text-center"
+        >
           <p className="eyebrow">Why choose us</p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
             Built on expertise. Scaled by trust.
           </h2>
           <div className="gold-divider mx-auto mt-4" />
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {items.map(({ img, icon: Icon, title, text }) => (
-            <div key={title} className="card-elevated overflow-hidden">
+          {items.map(({ img, icon: Icon, title, text }, idx) => (
+            <motion.div
+              key={title}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.5, delay: 0.2 + idx * 0.1 }}
+              whileHover={{ y: -6, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.12)" }}
+              className="card-elevated overflow-hidden"
+            >
               <div className="relative h-56 overflow-hidden bg-ivory">
-                <img
+                <motion.img
                   src={typeof img === "string" ? img : img.src}
                   alt={title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  className="h-full w-full object-cover"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.4 }}
                 />
                 <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-md bg-navy text-gold">
                   <Icon className="h-5 w-5" />
@@ -421,11 +572,11 @@ function WhyUsSection() {
                   {text}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -459,11 +610,26 @@ function VibrationMotionSection() {
       ],
     },
   ];
+
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad bg-ivory">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7 }}
+      className="section-pad bg-ivory"
+    >
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-5"
+          >
             <p className="eyebrow">Engineered Solutions</p>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
               Vibration & Motion Control
@@ -474,19 +640,29 @@ function VibrationMotionSection() {
               isolate motion and extend equipment life — for elevators, bridges,
               and heavy industrial assemblies.
             </p>
-            <div className="mt-8 overflow-hidden rounded-2xl ring-1 ring-border bg-white">
-              <img
+            <motion.div
+              className="mt-8 overflow-hidden rounded-2xl ring-1 ring-border bg-white"
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+            >
+              <motion.img
                 src={vibrationMountSrc}
                 alt="Anti-vibration mount"
                 className="h-64 w-full object-contain p-6"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.4 }}
               />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           <div className="grid gap-5 lg:col-span-7">
-            {items.map(({ icon: Icon, title, points }) => (
-              <div
+            {items.map(({ icon: Icon, title, points }, idx) => (
+              <motion.div
                 key={title}
+                initial={{ opacity: 0, x: 30 }}
+                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+                transition={{ duration: 0.5, delay: 0.3 + idx * 0.1 }}
+                whileHover={{ x: 4, boxShadow: "0 20px 40px -15px rgba(0,0,0,0.1)" }}
                 className="card-elevated p-6 hover:border-gold/50"
               >
                 <div className="flex items-start gap-4">
@@ -510,12 +686,12 @@ function VibrationMotionSection() {
                     </ul>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -529,17 +705,39 @@ function ClayPipeGasketSection() {
     "Lower labor cost than conventional methods",
     "Accommodates ground movement via flexible joint design",
   ];
+
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7 }}
+      className="section-pad"
+    >
       <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
-        <div className="overflow-hidden rounded-2xl ring-1 ring-border bg-ivory">
-          <img
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="overflow-hidden rounded-2xl ring-1 ring-border bg-ivory"
+          whileHover={{ scale: 1.02 }}
+        >
+          <motion.img
             src={clayPipeGasketSrc}
             alt="Vitrified Clay Pipe Gasket"
             className="h-full w-full object-contain p-10"
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.4 }}
           />
-        </div>
-        <div>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
           <p className="eyebrow">Wastewater & Drainage</p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
             Clay Pipe Gasket
@@ -555,14 +753,17 @@ function ClayPipeGasketSection() {
             Key Advantages
           </h3>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {advantages.map((a) => (
-              <li
+            {advantages.map((a, idx) => (
+              <motion.li
                 key={a}
+                initial={{ opacity: 0, x: 10 }}
+                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 10 }}
+                transition={{ duration: 0.3, delay: 0.4 + idx * 0.05 }}
                 className="flex items-start gap-2 text-sm text-foreground/85"
               >
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                 <span>{a}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
@@ -570,9 +771,9 @@ function ClayPipeGasketSection() {
             <strong className="text-navy">ASTM C 425-04 / EN 681-1</strong>,
             with material options in SBR, EPDM and NBR per intended application.
           </p>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -582,10 +783,25 @@ function InfrastructureSection() {
     { img: machineGravityBalanceSrc, name: "Specific Gravity Balance" },
     { img: machineDumbbelCutterSrc, name: "Dumbbell Cutter" },
   ];
+
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="relative overflow-hidden bg-navy-gradient text-primary-foreground">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0 }}
+      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+      transition={{ duration: 0.7 }}
+      className="relative overflow-hidden bg-navy-gradient text-primary-foreground"
+    >
       <div className="container-x section-pad">
-        <div className="mx-auto max-w-2xl text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl text-center"
+        >
           <p className="eyebrow text-gold">Our Facility</p>
           <h2 className="mt-3 font-serif text-3xl font-semibold md:text-5xl">
             State-of-the-Art{" "}
@@ -597,27 +813,41 @@ function InfrastructureSection() {
             technology, operated by a qualified team of engineers and rubber
             technologists.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-12 overflow-hidden rounded-2xl ring-1 ring-white/15">
-          <img
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-12 overflow-hidden rounded-2xl ring-1 ring-white/15"
+          whileHover={{ scale: 1.01 }}
+        >
+          <motion.img
             src={factoryExteriorSrc}
             alt="Parshva Group factory exterior"
             className="h-96 w-full object-cover"
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.5 }}
           />
-        </div>
+        </motion.div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {machines.map((m) => (
-            <div
+          {machines.map((m, idx) => (
+            <motion.div
               key={m.name}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.5, delay: 0.3 + idx * 0.1 }}
+              whileHover={{ y: -6, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)" }}
               className="overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 backdrop-blur transition hover:ring-gold/40"
             >
               <div className="aspect-[4/5] overflow-hidden bg-white">
-                <img
+                <motion.img
                   src={m.img}
                   alt={m.name}
                   className="h-full w-full object-contain p-4"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.4 }}
                 />
               </div>
               <div className="flex items-center gap-2 p-4">
@@ -626,19 +856,34 @@ function InfrastructureSection() {
                   {m.name}
                 </h3>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
 function CTASection() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="section-pad">
+    <motion.section
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7 }}
+      className="section-pad"
+    >
       <div className="container-x">
-        <div className="card-elevated overflow-hidden bg-hero-gradient text-primary-foreground">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          whileHover={{ scale: 1.01 }}
+          className="card-elevated overflow-hidden bg-hero-gradient text-primary-foreground"
+        >
           <div className="flex flex-col items-center justify-between gap-6 p-10 md:flex-row">
             <div>
               <h2 className="font-serif text-3xl font-bold md:text-4xl">
@@ -649,15 +894,20 @@ function CTASection() {
                 tailored to your specifications.
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-navy hover:opacity-90"
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
             >
-              Request a Quote <ArrowRight className="h-4 w-4" />
-            </Link>
+              <Link
+                href="/contact"
+                className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-navy hover:opacity-90 transition-opacity"
+              >
+                Request a Quote <ArrowRight className="h-4 w-4" />
+              </Link>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

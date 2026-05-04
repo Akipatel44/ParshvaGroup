@@ -1,44 +1,81 @@
-import { Metadata } from "next";
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { IMAGES } from "@/lib/site-assets";
 
-export const metadata: Metadata = {
-  title: "About Us — Parshva Group",
-  description:
-    "Parshva Rubber Products Pvt Ltd — experienced Rubber Technologists & Mechanical Engineers manufacturing premium rubber products to international standards.",
-  openGraph: {
-    title: "About Us — Parshva Group",
-    description:
-      "Experienced team. Multiple rubber products. International standards.",
-    images: [
-      {
-        url: IMAGES.about,
-      },
-    ],
-  },
-};
-
 export default function AboutPage() {
-  return (
-    <>
-      <section className="bg-hero-gradient py-20 text-primary-foreground md:py-28">
-        <div className="container-x">
-          <p className="eyebrow text-gold">Our story</p>
-          <h1 className="mt-3 font-serif text-4xl md:text-5xl">About Us</h1>
-          <div className="gold-divider mt-5" />
-        </div>
-      </section>
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-      <section className="section-pad">
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="bg-hero-gradient py-20 text-primary-foreground md:py-28"
+      >
+        <div className="container-x">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="eyebrow text-gold"
+          >
+            Our story
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-3 font-serif text-4xl md:text-5xl"
+          >
+            About Us
+          </motion.h1>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="gold-divider mt-5 origin-left"
+          />
+        </div>
+      </motion.section>
+
+      <motion.section
+        ref={ref}
+        initial={{ opacity: 0, y: 40 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+        transition={{ duration: 0.7 }}
+        className="section-pad"
+      >
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-start">
-          <div className="overflow-hidden rounded-2xl ring-1 ring-border">
-            <img
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="overflow-hidden rounded-2xl ring-1 ring-border"
+            whileHover={{ scale: 1.02 }}
+          >
+            <motion.img
               src={IMAGES.about}
               alt="Parshva Group"
               className="h-full w-full object-cover"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.4 }}
             />
-          </div>
+          </motion.div>
 
-          <div className="space-y-6 text-base leading-relaxed text-foreground/85">
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="space-y-6 text-base leading-relaxed text-foreground/85"
+          >
             <p>
               <strong className="font-serif text-xl text-navy">
                 PARSHVA RUBBER PRODUCTS PVT LTD.
@@ -62,9 +99,9 @@ export default function AboutPage() {
               dedicated engineers&apos; team for client support from product
               development to product supply.
             </p>
-          </div>
+          </motion.div>
         </div>
-      </section>
-    </>
+      </motion.section>
+    </motion.div>
   );
 }
