@@ -1,0 +1,184 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import {
+  GASKET_PRODUCTS,
+  RUBBER_PRODUCTS,
+  OTHER_PRODUCTS,
+  type ProductItem,
+} from "@/lib/site-assets";
+import logo from "@/assets/parshva-logo.png";
+
+const logoUrl = typeof logo === "string" ? logo : logo.src;
+
+type Dropdown = { label: string; items: ProductItem[] };
+
+const dropdowns: Dropdown[] = [
+  { label: "Products", items: OTHER_PRODUCTS },
+  { label: "Gasket Products", items: GASKET_PRODUCTS },
+  { label: "Rubber Products", items: RUBBER_PRODUCTS },
+];
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState<string | null>(null);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <div className="container-x flex h-16 items-center justify-between gap-4 md:h-20">
+        <Link href="/" className="flex items-center gap-3">
+          <img
+            src={logoUrl}
+            alt="Parshva Group"
+            className="h-10 w-auto md:h-12"
+          />
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex">
+          <Link
+            href="/"
+            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-navy after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
+          >
+            Home
+          </Link>
+          <Link
+            href="/about"
+            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-navy after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
+          >
+            About
+          </Link>
+
+          {dropdowns.map((d) => (
+            <div
+              key={d.label}
+              className="relative"
+              onMouseEnter={() => setOpenMenu(d.label)}
+              onMouseLeave={() => setOpenMenu(null)}
+            >
+              <button
+                type="button"
+                className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-navy"
+              >
+                {d.label}
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+              {openMenu === d.label && (
+                <div className="absolute left-0 top-full z-50 pt-2">
+                  <div className="w-64 overflow-hidden rounded-md border border-border bg-background shadow-xl">
+                    <div className="h-0.5 bg-gradient-to-r from-navy via-gold to-navy" />
+                    <ul className="py-2">
+                      {d.items.map((item) => (
+                        <li key={item.slug}>
+                          <Link
+                            href={`/${item.slug}`}
+                            className="block px-4 py-2 text-sm text-foreground/80 transition-colors hover:bg-ivory hover:text-navy"
+                            onClick={() => setOpenMenu(null)}
+                          >
+                            {item.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+
+          <Link
+            href="/contact"
+            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-navy after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
+          >
+            Contact
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="tel:+919033515515"
+            className="hidden items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium text-navy transition-colors hover:border-gold hover:text-gold md:inline-flex"
+          >
+            <Phone className="h-4 w-4" />
+            +91 9033515515
+          </a>
+          <Link
+            href="/contact"
+            className="hidden rounded-md bg-navy px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-navy-deep md:inline-block"
+          >
+            Get a Quote
+          </Link>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-navy lg:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="border-t border-border bg-background lg:hidden">
+          <nav className="container-x flex flex-col py-3">
+            <Link
+              href="/"
+              onClick={() => setOpen(false)}
+              className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground/80"
+            >
+              Home
+            </Link>
+            <Link
+              href="/about"
+              onClick={() => setOpen(false)}
+              className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground/80"
+            >
+              About
+            </Link>
+            {dropdowns.map((d) => (
+              <div key={d.label} className="border-t border-border/60">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileOpen((m) => (m === d.label ? null : d.label))
+                  }
+                  className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm font-semibold text-navy"
+                >
+                  {d.label}
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${mobileOpen === d.label ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {mobileOpen === d.label && (
+                  <ul className="pb-2 pl-3">
+                    {d.items.map((item) => (
+                      <li key={item.slug}>
+                        <Link
+                          href={`/${item.slug}`}
+                          onClick={() => setOpen(false)}
+                          className="block rounded-md px-3 py-2 text-sm text-foreground/75 hover:text-navy"
+                        >
+                          {item.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+            <Link
+              href="/contact"
+              onClick={() => setOpen(false)}
+              className="mt-2 rounded-md bg-navy px-4 py-2.5 text-center text-sm font-medium text-primary-foreground"
+            >
+              Contact — Get a Quote
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
