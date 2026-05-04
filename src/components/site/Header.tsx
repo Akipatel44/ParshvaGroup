@@ -47,12 +47,12 @@ export function Header() {
           : "border-border/40 bg-background/85 backdrop-blur"
       }`}
     >
-      <div className="container-x flex h-16 items-center justify-between gap-4 md:h-20">
+      <div className="container-x flex h-18 items-center justify-between gap-4 md:h-22">
         <Link href="/" className="flex items-center gap-3">
           <img
             src={logoUrl}
             alt="Parshva Group"
-            className="h-10 w-auto md:h-12"
+            className="h-12 w-auto md:h-16 lg:h-20"
           />
         </Link>
 
