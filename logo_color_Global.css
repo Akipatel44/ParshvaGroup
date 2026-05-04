@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap");
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ivory: var(--ivory);
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Merriweather", ui-serif, Georgia, serif;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Brand colors: Primary (blue) and Accent (magenta) */
+  --navy-deep: #164E78; /* darker primary */
+  --navy: #1E6F9F;      /* primary blue */
+  --gold: #C23A6B;      /* accent magenta */
+  --gold-soft: #F3C4D1; /* soft accent */
+  --ivory: #EEF2F7;     /* section background (light) */
+
+  /* Neutral / page background */
+  --background: #F8FAFC; /* global background */
+  --foreground: #1A1A1A; /* primary text */
+  --card: #FFFFFF;       /* card background (white) */
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--navy);
+  --primary-foreground: #FFFFFF;
+  --secondary: #6B7280; /* secondary text color */
+  --secondary-foreground: #FFFFFF;
+  --muted: #9CA3AF;
+  --muted-foreground: #6B7280;
+  --accent: var(--gold);
+  --accent-foreground: #FFFFFF;
+  --destructive: #b00020;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E7EB;
+  --input: #FFFFFF;
+  --ring: rgba(30,111,159,0.12);
+  --chart-1: var(--gold);
+  --chart-2: var(--navy);
+  --chart-3: var(--navy-deep);
+  --chart-4: var(--gold-soft);
+  --chart-5: var(--ivory);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--card-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  /* Dark mode: deep green/navy background with light text */
+  --background: var(--navy-deep);
+  --foreground: var(--ivory);
+  --card: #122a20;
+  --card-foreground: var(--ivory);
+  --popover: #16392a;
+  --popover-foreground: var(--ivory);
+  --primary: var(--gold);
+  --primary-foreground: var(--navy-deep);
+  --secondary: var(--navy);
+  --secondary-foreground: var(--ivory);
+  --muted: #2b4a3b;
+  --muted-foreground: #9db3a6;
+  --accent: var(--gold);
+  --accent-foreground: var(--navy-deep);
+  --destructive: #ff6b6b;
+  --destructive-foreground: var(--ivory);
+  --border: rgba(255,255,255,0.06);
+  --input: rgba(255,255,255,0.04);
+  --ring: rgba(174,195,176,0.12);
+  --chart-1: var(--gold);
+  --chart-2: var(--ivory);
+  --chart-3: var(--gold-soft);
+  --chart-4: var(--navy);
+  --chart-5: var(--navy-deep);
+  --sidebar: #0f2a1d;
+  --sidebar-foreground: var(--ivory);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: rgba(255,255,255,0.06);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-pad {
+  padding-block: 4rem;
+  @media (min-width: 768px) {
+    padding-block: 6rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility gold-divider {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-navy), var(--color-accent));
+}
+
+@utility card-elevated {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 12px 32px -20px rgb(11 37 69 / 0.18);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@utility bg-hero-gradient {
+  background: linear-gradient(90deg, var(--color-navy), var(--color-accent));
+}
+
+@utility bg-navy-gradient {
+  background: linear-gradient(160deg, var(--color-navy-deep), var(--color-navy));
+}
+
+@utility text-gradient-gold {
+  background: linear-gradient(90deg, var(--color-navy), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
