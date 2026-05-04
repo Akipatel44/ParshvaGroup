@@ -1,0 +1,663 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ShieldCheck,
+  Factory,
+  Microscope,
+  Headset,
+  Sparkles,
+  Globe2,
+  Car,
+  Refrigerator,
+  Stethoscope,
+  Zap,
+  Armchair,
+  Cog,
+  Activity,
+  Waves,
+  Building2,
+  CheckCircle2,
+} from "lucide-react";
+import factoryExterior from "@/assets/factory-exterior.jpg";
+import labSetup from "@/assets/lab-setup.jpg";
+import machineRheometer from "@/assets/machine-rheometer.jpg";
+import machineGravityBalance from "@/assets/machine-gravity-balance.jpg";
+import machineDumbbelCutter from "@/assets/machine-dumbbel-cutter.jpg";
+import clayPipeGasket from "@/assets/clay-pipe-gasket.jpg";
+import vibrationMount from "@/assets/vibration-mount.jpg";
+
+const INDUSTRY_ICONS: Record<string, typeof Car> = {
+  Automotive: Car,
+  "Home Appliance": Refrigerator,
+  Medical: Stethoscope,
+  Electrical: Zap,
+  "Furniture & Architecture": Armchair,
+  Engineering: Cog,
+};
+import { IMAGES, PRODUCTS, INDUSTRIES } from "@/lib/site-assets";
+
+// Convert imported images to strings
+const getImageSrc = (img: any) => (typeof img === "string" ? img : img.src);
+const factoryExteriorSrc = getImageSrc(factoryExterior);
+const labSetupSrc = getImageSrc(labSetup);
+const machineRheometerSrc = getImageSrc(machineRheometer);
+const machineGravityBalanceSrc = getImageSrc(machineGravityBalance);
+const machineDumbbelCutterSrc = getImageSrc(machineDumbbelCutter);
+const clayPipeGasketSrc = getImageSrc(clayPipeGasket);
+const vibrationMountSrc = getImageSrc(vibrationMount);
+
+export default function HomePage() {
+  return (
+    <>
+      <HeroSlider />
+      <QualityStrip />
+      <ProductsGrid />
+      <VibrationMotionSection />
+      <ClayPipeGasketSection />
+      <InfrastructureSection />
+      <FactorySection />
+      <QCSection />
+      <IndustriesSection />
+      <WhyUsSection />
+      <CTASection />
+    </>
+  );
+}
+
+function HeroSlider() {
+  const slides = IMAGES.heroSlides.map(
+    (slide) => (typeof slide === "string" ? slide : slide.src)
+  );
+  const slideLinks: Array<string | null> = [
+    null,
+    "/rubber-molded-parts",
+    "/rubber-mounting",
+  ];
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((p) => (p + 1) % slides.length), 5000);
+    return () => clearInterval(t);
+  }, [slides.length]);
+
+  return (
+    <section className="relative overflow-hidden bg-ivory">
+      <div className="relative aspect-[1920/800] w-full md:aspect-[1920/720]">
+        {slides.map((src, idx) => {
+          const href = slideLinks[idx];
+          return (
+            <div
+              key={idx}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                i === idx ? "z-10 opacity-100 pointer-events-auto" : "z-0 opacity-0 pointer-events-none"
+              }`}
+              aria-hidden={i !== idx}
+            >
+              {href ? (
+                <Link href={href} aria-label={`Slide ${idx + 1} — view product`} className="block h-full w-full">
+                  <img
+                    src={src}
+                    alt={`Parshva Group banner ${idx + 1}`}
+                    className="h-full w-full object-cover"
+                  />
+                </Link>
+              ) : (
+                <img
+                  src={src}
+                  alt={`Parshva Group banner ${idx + 1}`}
+                  className="h-full w-full object-cover"
+                />
+              )}
+            </div>
+          );
+        })}
+
+        <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              aria-label={`Slide ${idx + 1}`}
+              onClick={() => setI(idx)}
+              className={`h-1.5 rounded-full transition-all ${
+                i === idx ? "w-8 bg-navy" : "w-3 bg-navy/30"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function QualityStrip() {
+  const items = [
+    {
+      icon: ShieldCheck,
+      title: "International Standards",
+      text: "Built to exacting global quality benchmarks.",
+    },
+    {
+      icon: Factory,
+      title: "Extrusion & Molding",
+      text: "Multiple rubber products from both processes.",
+    },
+    {
+      icon: Microscope,
+      title: "Microwave Curing",
+      text: "Advanced EPDM & silicone profile curing.",
+    },
+    {
+      icon: Headset,
+      title: "Dedicated Support",
+      text: "Engineer-led support from spec to supply.",
+    },
+  ];
+  return (
+    <section className="section-pad bg-ivory">
+      <div className="container-x">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Why Parshva</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            Engineering quality into every compound
+          </h2>
+          <div className="gold-divider mx-auto mt-4" />
+        </div>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map(({ icon: Icon, title, text }) => (
+            <div
+              key={title}
+              className="card-elevated p-6 hover:border-gold/50 hover:-translate-y-0.5"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-gold">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-5 font-serif text-lg font-semibold text-navy">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProductsGrid() {
+  return (
+    <section className="section-pad">
+      <div className="container-x">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow">Our Products</p>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+              Premium rubber products,{" "}
+              <span className="text-gradient-gold">built to spec</span>
+            </h2>
+            <div className="gold-divider mt-4" />
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold"
+          >
+            Request a catalog <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {PRODUCTS.map((p) => (
+            <Link
+              key={p.slug}
+              href={`/${p.slug}`}
+              className="card-elevated group overflow-hidden hover:border-gold/60"
+            >
+              <div className="aspect-square overflow-hidden bg-ivory">
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex items-center justify-between border-t border-border p-5">
+                <h3 className="font-serif text-base font-semibold text-navy">
+                  {p.name}
+                </h3>
+                <ArrowRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-gold" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FactorySection() {
+  return (
+    <section className="section-pad bg-ivory">
+      <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div className="overflow-hidden rounded-2xl ring-1 ring-border">
+          <img
+            src={IMAGES.factory}
+            alt="Parshva factory"
+            className="h-80 w-full object-cover"
+          />
+        </div>
+        <div>
+          <p className="eyebrow">Our Facility</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            A modern plant, equipped for precision
+          </h2>
+          <div className="gold-divider mt-4" />
+          <p className="mt-6 text-base leading-relaxed text-foreground/85">
+            Our company has installed the most sophisticated manufacturing
+            facility, well equipped with latest technology machinery — a{" "}
+            <strong>MICROWAVE CURING SYSTEM</strong> for EPDM and silicone
+            rubber profiles — alongside comprehensive testing equipment.
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-foreground/85">
+            All facilities are handled by a well trained and qualified team of
+            engineers and technicians. We keep a dedicated engineers' team for
+            client support from product development through supply.
+          </p>
+          <Link
+            href="/about"
+            className="mt-8 inline-flex items-center gap-2 rounded-md bg-navy px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-navy-deep"
+          >
+            More about us <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function QCSection() {
+  const steps = [
+    {
+      img: IMAGES.qc[0],
+      title: "Material Inspection",
+      text: "Every raw batch is checked against spec before it enters production.",
+    },
+    {
+      img: IMAGES.qc[1],
+      title: "In-Process Testing",
+      text: "Curing, dimensions and tolerances are validated across the line.",
+    },
+    {
+      img: IMAGES.qc[2],
+      title: "Final QC",
+      text: "Finished goods verified to international standards before dispatch.",
+    },
+  ];
+  return (
+    <section className="section-pad">
+      <div className="container-x">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Quality Control</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            A disciplined QC process
+          </h2>
+          <div className="gold-divider mx-auto mt-4" />
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {steps.map((s) => (
+            <div key={s.title} className="card-elevated overflow-hidden">
+              <div className="aspect-video overflow-hidden bg-ivory">
+                <img
+                  src={s.img}
+                  alt={s.title}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-lg font-semibold text-navy">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {s.text}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function IndustriesSection() {
+  return (
+    <section className="section-pad bg-ivory">
+      <div className="container-x">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Industries we serve</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            Trusted across sectors
+          </h2>
+          <div className="gold-divider mx-auto mt-4" />
+        </div>
+
+        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+          {INDUSTRIES.map((ind) => {
+            const Icon = INDUSTRY_ICONS[ind.name] ?? Factory;
+            return (
+              <div
+                key={ind.name}
+                className="card-elevated group flex aspect-square flex-col items-center justify-center gap-3 overflow-hidden p-4 text-center hover:border-gold/50"
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-navy/5 text-navy transition-all duration-300 group-hover:bg-gold/15 group-hover:text-gold group-hover:scale-110">
+                  <Icon className="h-8 w-8" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-navy">
+                  {ind.name}
+                </h3>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyUsSection() {
+  const items = [
+    {
+      img: IMAGES.whyUs.team,
+      icon: Sparkles,
+      title: "Experienced Team",
+      text: "Rubber technologists & mechanical engineers with deep domain expertise.",
+    },
+    {
+      img: IMAGES.whyUs.support,
+      icon: Headset,
+      title: "End-to-End Support",
+      text: "Dedicated engineers from product development to final supply.",
+    },
+    {
+      img: IMAGES.whyUs.smart,
+      icon: Globe2,
+      title: "Smart, Global Reach",
+      text: "International standards — trusted by clients across the USA and worldwide.",
+    },
+  ];
+  return (
+    <section className="section-pad">
+      <div className="container-x">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Why choose us</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            Built on expertise. Scaled by trust.
+          </h2>
+          <div className="gold-divider mx-auto mt-4" />
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {items.map(({ img, icon: Icon, title, text }) => (
+            <div key={title} className="card-elevated overflow-hidden">
+              <div className="relative h-56 overflow-hidden bg-ivory">
+                <img
+                  src={typeof img === "string" ? img : img.src}
+                  alt={title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+                <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-md bg-navy text-gold">
+                  <Icon className="h-5 w-5" />
+                </div>
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-lg font-semibold text-navy">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {text}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function VibrationMotionSection() {
+  const items = [
+    {
+      icon: Activity,
+      title: "Vibration Isolation Pad",
+      points: [
+        "For mounting elevator traction units",
+        "Eliminates vibrations, chattering, pulsation & machine noise",
+        "Custom designs available on request",
+      ],
+    },
+    {
+      icon: Cog,
+      title: "Guide Shoe",
+      points: [
+        "Fitted in Guide Shoe Assembly",
+        "Minimizes minor misalignment in guide rail assembly",
+        "Custom design available on request",
+      ],
+    },
+    {
+      icon: Waves,
+      title: "Bridge Bearing Pad",
+      points: [
+        "For use in POT Bearing Assembly",
+        "Neoprene material complies with BS EN 1337",
+        "Handles thermal, rotational & live load deflection",
+      ],
+    },
+  ];
+  return (
+    <section className="section-pad bg-ivory">
+      <div className="container-x">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">Engineered Solutions</p>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+              Vibration & Motion Control
+            </h2>
+            <div className="gold-divider mt-4" />
+            <p className="mt-6 text-base leading-relaxed text-foreground/85">
+              Precision rubber components engineered to absorb vibration,
+              isolate motion and extend equipment life — for elevators, bridges,
+              and heavy industrial assemblies.
+            </p>
+            <div className="mt-8 overflow-hidden rounded-2xl ring-1 ring-border bg-white">
+              <img
+                src={vibrationMountSrc}
+                alt="Anti-vibration mount"
+                className="h-64 w-full object-contain p-6"
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-5 lg:col-span-7">
+            {items.map(({ icon: Icon, title, points }) => (
+              <div
+                key={title}
+                className="card-elevated p-6 hover:border-gold/50"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy text-gold">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-serif text-lg font-semibold text-navy">
+                      {title}
+                    </h3>
+                    <ul className="mt-3 space-y-1.5">
+                      {points.map((p) => (
+                        <li
+                          key={p}
+                          className="flex items-start gap-2 text-sm text-foreground/80"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ClayPipeGasketSection() {
+  const advantages = [
+    "Facilitates longer pipe lengths",
+    "Fewer total pipes per lay length",
+    "Gasket assembly possible at the pipe manufacturer's end",
+    "Less pipe breakage during assembly",
+    "Faster, hassle-free installation",
+    "Lower labor cost than conventional methods",
+    "Accommodates ground movement via flexible joint design",
+  ];
+  return (
+    <section className="section-pad">
+      <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div className="overflow-hidden rounded-2xl ring-1 ring-border bg-ivory">
+          <img
+            src={clayPipeGasketSrc}
+            alt="Vitrified Clay Pipe Gasket"
+            className="h-full w-full object-contain p-10"
+          />
+        </div>
+        <div>
+          <p className="eyebrow">Wastewater & Drainage</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            Clay Pipe Gasket
+          </h2>
+          <div className="gold-divider mt-4" />
+          <p className="mt-6 text-base leading-relaxed text-foreground/85">
+            Stoneware gaskets engineered for wastewater applications across
+            domestic and industrial municipal regions — for low pressure
+            pipelines draining industrial sewage, rainwater and public discharge
+            water.
+          </p>
+          <h3 className="mt-8 font-serif text-lg font-semibold text-navy">
+            Key Advantages
+          </h3>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {advantages.map((a) => (
+              <li
+                key={a}
+                className="flex items-start gap-2 text-sm text-foreground/85"
+              >
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span>{a}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+            Conforms to{" "}
+            <strong className="text-navy">ASTM C 425-04 / EN 681-1</strong>,
+            with material options in SBR, EPDM and NBR per intended application.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function InfrastructureSection() {
+  const machines = [
+    { img: machineRheometerSrc, name: "Moving Die Rheometer" },
+    { img: machineGravityBalanceSrc, name: "Specific Gravity Balance" },
+    { img: machineDumbbelCutterSrc, name: "Dumbbell Cutter" },
+  ];
+  return (
+    <section className="relative overflow-hidden bg-navy-gradient text-primary-foreground">
+      <div className="container-x section-pad">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow text-gold">Our Facility</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold md:text-5xl">
+            State-of-the-Art{" "}
+            <span className="text-gradient-gold">Infrastructure</span>
+          </h2>
+          <div className="gold-divider mx-auto mt-4" />
+          <p className="mt-6 text-base leading-relaxed text-white/80">
+            A modern manufacturing plant equipped with advanced testing & curing
+            technology, operated by a qualified team of engineers and rubber
+            technologists.
+          </p>
+        </div>
+
+        <div className="mt-12 overflow-hidden rounded-2xl ring-1 ring-white/15">
+          <img
+            src={factoryExteriorSrc}
+            alt="Parshva Group factory exterior"
+            className="h-96 w-full object-cover"
+          />
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {machines.map((m) => (
+            <div
+              key={m.name}
+              className="overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 backdrop-blur transition hover:ring-gold/40"
+            >
+              <div className="aspect-[4/5] overflow-hidden bg-white">
+                <img
+                  src={m.img}
+                  alt={m.name}
+                  className="h-full w-full object-contain p-4"
+                />
+              </div>
+              <div className="flex items-center gap-2 p-4">
+                <Building2 className="h-4 w-4 text-gold" />
+                <h3 className="font-serif text-sm font-semibold uppercase tracking-wider">
+                  {m.name}
+                </h3>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTASection() {
+  return (
+    <section className="section-pad">
+      <div className="container-x">
+        <div className="card-elevated overflow-hidden bg-hero-gradient text-primary-foreground">
+          <div className="flex flex-col items-center justify-between gap-6 p-10 md:flex-row">
+            <div>
+              <h2 className="font-serif text-3xl font-bold md:text-4xl">
+                Ready to get started?
+              </h2>
+              <p className="mt-2 text-base text-white/90">
+                Reach out to our team for custom manufacturing solutions
+                tailored to your specifications.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-navy hover:opacity-90"
+            >
+              Request a Quote <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
