@@ -77,7 +77,7 @@ export default function AboutPage() {
             className="space-y-6 text-base leading-relaxed text-foreground/85"
           >
             <p>
-              <strong className="font-serif text-xl text-navy">
+              <strong className="font-serif text-xl text-foreground">
                 PARSHVA RUBBER PRODUCTS PVT LTD.
               </strong>{" "}
               is the group of well experienced, energetic, young &amp;

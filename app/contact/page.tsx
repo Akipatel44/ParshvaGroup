@@ -78,7 +78,7 @@ export default function ContactPage() {
           >
             <div>
               <p className="eyebrow">Get in touch</p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-navy">
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-foreground">
                 Ask us anything
               </h2>
               <div className="gold-divider mt-4" />
@@ -90,11 +90,11 @@ export default function ContactPage() {
                 className="card-elevated flex items-center gap-4 p-5 hover:border-gold/50"
                 whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-secondary text-white">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-serif text-base font-semibold text-navy">
+                    <div className="font-serif text-base font-semibold text-foreground">
                     +91 9904670230 &nbsp;·&nbsp; +91 9016250960
                   </div>
                   <div className="text-xs text-muted-foreground">
@@ -108,11 +108,11 @@ export default function ContactPage() {
                 className="card-elevated flex items-center gap-4 p-5 hover:border-gold/50"
                 whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-md bg-secondary text-white">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-serif text-base font-semibold text-navy">
+                    <div className="font-serif text-base font-semibold text-foreground">
                     info@parshvagroup.com
                   </div>
                   <div className="text-xs text-muted-foreground">
@@ -125,11 +125,11 @@ export default function ContactPage() {
                 className="card-elevated flex items-center gap-4 p-5"
                 whileHover={{ x: 4, boxShadow: "0 15px 30px -10px rgba(0,0,0,0.1)" }}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-white">
+                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-secondary text-white">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-serif text-base font-semibold text-navy">
+                  <div className="font-serif text-base font-semibold text-foreground">
                     Parshva Rubber Products Pvt Ltd
                   </div>
                   <div className="mt-1 text-sm leading-relaxed text-foreground/80">
@@ -147,7 +147,7 @@ export default function ContactPage() {
                   key={i}
                   href="#"
                   aria-label="social"
-                  className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-navy transition hover:border-gold hover:text-gold"
+                  className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground/80 transition hover:border-gold hover:text-primary"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -179,7 +179,7 @@ export default function ContactPage() {
               placeholder="How can we help?"
             />
             <div>
-              <label className="mb-2 block text-sm font-medium text-navy">
+              <label className="mb-2 block text-sm font-medium text-foreground">
                 Your message (optional)
               </label>
               <textarea
@@ -219,7 +219,7 @@ function Field({
     <div>
       <label
         htmlFor={name}
-        className="mb-2 block text-sm font-medium text-navy"
+        className="mb-2 block text-sm font-medium text-foreground"
       >
         {label}
       </label>

@@ -1,9 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap");
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -61,39 +60,39 @@
   --radius: 0.625rem;
 
   /* Core palette (user-provided) */
-  --navy-deep: #0F2A1D; /* primary dark */
-  --navy: #375534;      /* primary */
-  --gold: #6B9071;      /* accent */
-  --gold-soft: #AEC3B0; /* soft accent */
-  --ivory: #E3EED4;     /* light background */
+  --navy-deep: #06141b;
+  --navy: #11212d;
+  --gold: #ccd0cf;
+  --gold-soft: #9ba8ab;
+  --ivory: #253745;
 
   /* Semantic tokens derived from palette */
-  --background: var(--ivory);
-  --foreground: var(--navy-deep);
-  --card: #F4F8F3;
-  --card-foreground: var(--navy-deep);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary: var(--navy-deep);
-  --primary-foreground: var(--ivory);
-  --secondary: var(--navy);
-  --secondary-foreground: var(--ivory);
-  --muted: #9BAFA0;
-  --muted-foreground: #748974;
-  --accent: var(--gold);
-  --accent-foreground: var(--navy-deep);
+  --background: var(--navy-deep);
+  --foreground: #ffffff;
+  --card: #253745;
+  --card-foreground: #f5f7f8;
+  --popover: #11212d;
+  --popover-foreground: #ffffff;
+  --primary: #11212d;
+  --primary-foreground: #ffffff;
+  --secondary: #253745;
+  --secondary-foreground: #f5f7f8;
+  --muted: #4a5c6a;
+  --muted-foreground: #9ba8ab;
+  --accent: #9ba8ab;
+  --accent-foreground: #06141b;
   --destructive: #b00020;
-  --destructive-foreground: var(--ivory);
-  --border: #E1E8E3;
-  --input: #ffffff;
-  --ring: rgba(55,85,52,0.12);
+  --destructive-foreground: #ffffff;
+  --border: rgba(204, 208, 207, 0.14);
+  --input: #253745;
+  --ring: rgba(204, 208, 207, 0.18);
   --chart-1: var(--gold);
-  --chart-2: var(--navy);
-  --chart-3: var(--navy-deep);
-  --chart-4: var(--gold-soft);
-  --chart-5: var(--ivory);
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--card-foreground);
+  --chart-2: var(--gold-soft);
+  --chart-3: #f5f7f8;
+  --chart-4: #4a5c6a;
+  --chart-5: #11212d;
+  --sidebar: #11212d;
+  --sidebar-foreground: #ffffff;
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
@@ -103,38 +102,38 @@
 }
 
 .dark {
-  /* Dark mode: deep green/navy background with light text */
+  /* Mirror the same dark theme when a .dark class is present */
   --background: var(--navy-deep);
-  --foreground: var(--ivory);
-  --card: #122a20;
-  --card-foreground: var(--ivory);
-  --popover: #16392a;
-  --popover-foreground: var(--ivory);
-  --primary: var(--gold);
-  --primary-foreground: var(--navy-deep);
-  --secondary: var(--navy);
-  --secondary-foreground: var(--ivory);
-  --muted: #2b4a3b;
-  --muted-foreground: #9db3a6;
-  --accent: var(--gold);
-  --accent-foreground: var(--navy-deep);
+  --foreground: #ffffff;
+  --card: #253745;
+  --card-foreground: #f5f7f8;
+  --popover: #11212d;
+  --popover-foreground: #ffffff;
+  --primary: #11212d;
+  --primary-foreground: #ffffff;
+  --secondary: #253745;
+  --secondary-foreground: #f5f7f8;
+  --muted: #4a5c6a;
+  --muted-foreground: #9ba8ab;
+  --accent: #9ba8ab;
+  --accent-foreground: #06141b;
   --destructive: #ff6b6b;
-  --destructive-foreground: var(--ivory);
-  --border: rgba(255,255,255,0.06);
-  --input: rgba(255,255,255,0.04);
-  --ring: rgba(174,195,176,0.12);
+  --destructive-foreground: #ffffff;
+  --border: rgba(204, 208, 207, 0.14);
+  --input: #253745;
+  --ring: rgba(204, 208, 207, 0.18);
   --chart-1: var(--gold);
-  --chart-2: var(--ivory);
-  --chart-3: var(--gold-soft);
-  --chart-4: var(--navy);
-  --chart-5: var(--navy-deep);
-  --sidebar: #0f2a1d;
-  --sidebar-foreground: var(--ivory);
+  --chart-2: var(--gold-soft);
+  --chart-3: #f5f7f8;
+  --chart-4: #4a5c6a;
+  --chart-5: #11212d;
+  --sidebar: #11212d;
+  --sidebar-foreground: #ffffff;
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: rgba(255,255,255,0.06);
+  --sidebar-border: rgba(204, 208, 207, 0.14);
   --sidebar-ring: var(--ring);
 }
 
@@ -144,9 +143,12 @@
   }
 
   body {
-    background-color: var(--color-background);
+    background:
+      radial-gradient(circle at top, rgba(155, 168, 171, 0.12), transparent 30%),
+      linear-gradient(180deg, #06141b 0%, #081a23 52%, #06141b 100%);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    color-scheme: dark;
   }
 
   h1,
@@ -179,24 +181,25 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-muted-foreground);
+  color: color-mix(in oklab, var(--color-foreground) 62%, var(--color-muted-foreground));
 }
 
 @utility gold-divider {
   display: block;
-  width: 3rem;
+  width: 3.5rem;
   height: 3px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--color-gold), var(--color-gold-soft));
+  box-shadow: 0 0 18px color-mix(in oklab, var(--color-gold-soft) 30%, transparent);
 }
 
 @utility card-elevated {
   background: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 0.875rem;
+  border-radius: 1rem;
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.04),
-    0 12px 32px -20px rgb(11 37 69 / 0.18);
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 18px 40px -24px rgb(0 0 0 / 0.65);
   transition:
     border-color 0.25s ease,
     transform 0.25s ease,
@@ -207,10 +210,15 @@
   background:
     radial-gradient(
       120% 80% at 100% 0%,
-      color-mix(in oklab, var(--color-gold) 25%, transparent) 0%,
-      transparent 55%
+      color-mix(in oklab, var(--color-gold-soft) 26%, transparent) 0%,
+      transparent 58%
     ),
-    linear-gradient(135deg, var(--color-navy-deep), var(--color-navy));
+    linear-gradient(135deg, var(--color-navy-deep), var(--color-navy), var(--color-card));
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-gold) 42%, transparent);
+  color: var(--color-navy-deep);
 }
 
 @utility bg-navy-gradient {
