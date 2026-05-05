@@ -50,27 +50,27 @@ export function Footer() {
           </h4>
           <ul className="space-y-2 text-sm text-white/75">
             <li>
-              <Link href="/rubber-profile" className="hover:text-gold">
+              <Link href="/rubber-profile" className="hover:text-white">
                 Rubber Profile
               </Link>
             </li>
             <li>
-              <Link href="/silicon-rubber-gasket" className="hover:text-gold">
+              <Link href="/silicon-rubber-gasket" className="hover:text-white">
                 Silicone Rubber Profile
               </Link>
             </li>
             <li>
-              <Link href="/o-ring" className="hover:text-gold">
+              <Link href="/o-ring" className="hover:text-white">
                 O-Ring
               </Link>
             </li>
             <li>
-              <Link href="/agriculture-pipe-gasket" className="hover:text-gold">
+              <Link href="/agriculture-pipe-gasket" className="hover:text-white">
                 Agriculture Pipe Gasket
               </Link>
             </li>
             <li>
-              <Link href="/mechanical-gaskets" className="hover:text-gold">
+              <Link href="/mechanical-gaskets" className="hover:text-white">
                 Mechanical Gaskets
               </Link>
             </li>
@@ -83,12 +83,12 @@ export function Footer() {
           </h4>
           <ul className="space-y-2 text-sm text-white/75">
             <li>
-              <Link href="/about" className="hover:text-gold">
+              <Link href="/about" className="hover:text-white">
                 About Us
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-gold">
+              <Link href="/contact" className="hover:text-white">
                 Contact Us
               </Link>
             </li>
@@ -101,30 +101,30 @@ export function Footer() {
           </h4>
           <ul className="space-y-3 text-sm text-white/80">
             <li className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 text-gold" />
-              <a href="tel:+919033515515" className="hover:text-gold">
+              <Phone className="mt-0.5 h-4 w-4 text-white/75" />
+              <a href="tel:+919033515515" className="hover:text-white">
                 +91 9033515515
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 text-gold" />
+              <Phone className="mt-0.5 h-4 w-4 text-white/75" />
               <span>+91 9904670230 &nbsp;·&nbsp; +91 9016250960</span>
             </li>
             <li className="flex items-start gap-3">
-              <Mail className="mt-0.5 h-4 w-4 text-gold" />
+              <Mail className="mt-0.5 h-4 w-4 text-white/75" />
               <a
                 href="mailto:info@parshvagroup.com"
-                className="hover:text-gold"
+                className="hover:text-white"
               >
                 info@parshvagroup.com
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <MessageCircle className="mt-0.5 h-4 w-4 text-gold" />
+              <MessageCircle className="mt-0.5 h-4 w-4 text-white/75" />
               <span>Let's chat on WhatsApp</span>
             </li>
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/75" />
               <span className="leading-relaxed">
                 Plot No. E-246, Bol GIDC,
                 <br />
@@ -141,7 +141,7 @@ export function Footer() {
                 key={i}
                 href="#"
                 aria-label="social"
-                className="flex h-9 w-9 items-center justify-center rounded-md bg-white/5 text-white/80 ring-1 ring-white/15 transition hover:bg-gold/15 hover:text-gold"
+                className="flex h-9 w-9 items-center justify-center rounded-md bg-white/5 text-white/80 ring-1 ring-white/15 transition hover:bg-white/10 hover:text-white"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.95 }}
               >

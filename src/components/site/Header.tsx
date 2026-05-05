@@ -43,8 +43,8 @@ export function Header() {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={`sticky top-0 z-50 border-b transition-all duration-300 ${
         scrolled
-          ? "border-border/60 bg-background/95 backdrop-blur-lg shadow-sm"
-          : "border-border/40 bg-background/85 backdrop-blur"
+          ? "border-border/70 bg-background/92 shadow-[0_12px_40px_-28px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+          : "border-border/40 bg-background/78 backdrop-blur-xl"
       }`}
     >
       <div className="container-x flex h-18 items-center justify-between gap-4 md:h-22">
@@ -59,13 +59,13 @@ export function Header() {
         <nav className="hidden items-center gap-1 lg:flex">
           <Link
             href="/"
-            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-navy after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
+            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-gold after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
           >
             Home
           </Link>
           <Link
             href="/about"
-            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-navy after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
+            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-gold after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
           >
             About
           </Link>
@@ -79,7 +79,7 @@ export function Header() {
             >
               <button
                 type="button"
-                className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-navy"
+                className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-gold"
               >
                 {d.label}
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -93,7 +93,7 @@ export function Header() {
                     transition={{ duration: 0.2, ease: "easeOut" }}
                     className="absolute left-0 top-full z-50 pt-2"
                   >
-                    <div className="w-64 overflow-hidden rounded-md border border-border bg-background shadow-xl">
+                    <div className="w-64 overflow-hidden rounded-xl border border-border bg-card shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85)]">
                       <div className="h-0.5 bg-gradient-to-r from-navy via-gold to-navy" />
                       <ul className="py-2">
                         {d.items.map((item, idx) => (
@@ -105,7 +105,7 @@ export function Header() {
                           >
                             <Link
                               href={`/${item.slug}`}
-                              className="block px-4 py-2 text-sm text-foreground/80 transition-colors hover:bg-ivory hover:text-navy"
+                              className="block px-4 py-2 text-sm text-foreground/80 transition-colors hover:bg-muted hover:text-gold"
                               onClick={() => setOpenMenu(null)}
                             >
                               {item.name}
@@ -122,7 +122,7 @@ export function Header() {
 
           <Link
             href="/contact"
-            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-navy after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
+            className="relative px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-gold after:absolute after:bottom-1 after:left-3 after:right-3 after:h-[2px] after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
           >
             Contact
           </Link>
@@ -131,14 +131,14 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href="tel:+919033515515"
-            className="hidden items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium text-navy transition-colors hover:border-gold hover:text-gold md:inline-flex"
+            className="hidden items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:border-gold hover:text-gold md:inline-flex"
           >
             <Phone className="h-4 w-4" />
             +91 9033515515
           </a>
           <Link
             href="/contact"
-            className="hidden rounded-md bg-navy px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-navy-deep md:inline-block"
+            className="hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 md:inline-block"
           >
             Get a Quote
           </Link>
@@ -146,7 +146,7 @@ export function Header() {
             type="button"
             aria-label="Toggle menu"
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-navy lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground/80 lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -184,7 +184,7 @@ export function Header() {
                     onClick={() =>
                       setMobileOpen((m) => (m === d.label ? null : d.label))
                     }
-                    className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm font-semibold text-navy"
+                    className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm font-semibold text-foreground"
                   >
                     {d.label}
                     <motion.span
@@ -208,7 +208,7 @@ export function Header() {
                             <Link
                               href={`/${item.slug}`}
                               onClick={() => setOpen(false)}
-                              className="block rounded-md px-3 py-2 text-sm text-foreground/75 hover:text-navy"
+                              className="block rounded-md px-3 py-2 text-sm text-foreground/75 hover:text-gold"
                             >
                               {item.name}
                             </Link>
@@ -222,7 +222,7 @@ export function Header() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-md bg-navy px-4 py-2.5 text-center text-sm font-medium text-primary-foreground"
+                className="mt-2 rounded-md bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground"
               >
                 Contact — Get a Quote
               </Link>

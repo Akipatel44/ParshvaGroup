@@ -82,7 +82,7 @@ export function ProductPage({
             className="mx-auto max-w-3xl text-center"
           >
             <p className="eyebrow">Product introduction</p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
               {title}
             </h2>
             <div className="gold-divider mx-auto mt-4" />
@@ -92,7 +92,7 @@ export function ProductPage({
             initial={{ opacity: 0, y: 30 }}
             animate={introInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-12 overflow-hidden rounded-2xl bg-ivory ring-1 ring-border"
+            className="mt-12 overflow-hidden rounded-2xl bg-card ring-1 ring-border"
             whileHover={{ scale: 1.01 }}
           >
             <motion.img
@@ -154,7 +154,7 @@ function ArticleSection({ section, index }: { section: ProductSection; index: nu
       transition={{ duration: 0.5, delay: 0.1 * index }}
       className="relative"
     >
-      <h3 className="font-serif text-2xl font-semibold text-navy md:text-3xl">
+      <h3 className="font-serif text-2xl font-semibold text-foreground md:text-3xl">
         {section.heading}
       </h3>
       <motion.div

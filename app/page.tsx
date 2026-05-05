@@ -88,7 +88,7 @@ function HeroSlider() {
   }, [slides.length]);
 
   return (
-    <section className="relative overflow-hidden bg-ivory">
+    <section className="relative overflow-hidden bg-card">
       <div className="relative aspect-[1920/800] w-full md:aspect-[1920/720]">
         {slides.map((src, idx) => {
           const href = slideLinks[idx];
@@ -126,7 +126,7 @@ function HeroSlider() {
               aria-label={`Slide ${idx + 1}`}
               onClick={() => setI(idx)}
               className={`h-1.5 rounded-full transition-all ${
-                i === idx ? "w-8 bg-navy" : "w-3 bg-navy/30"
+                i === idx ? "w-8 bg-gold" : "w-3 bg-white/25"
               }`}
             />
           ))}
@@ -169,7 +169,7 @@ function QualityStrip() {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="section-pad bg-ivory"
+      className="section-pad bg-card"
     >
       <div className="container-x">
         <motion.div
@@ -179,7 +179,7 @@ function QualityStrip() {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="eyebrow">Why Parshva</p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
             Engineering quality into every compound
           </h2>
           <div className="gold-divider mx-auto mt-4" />
@@ -195,10 +195,10 @@ function QualityStrip() {
               whileHover={{ y: -4, boxShadow: "0 20px 40px -15px rgba(0,0,0,0.12)" }}
               className="card-elevated p-6 hover:border-gold/50"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-secondary text-white">
                 <Icon className="h-5 w-5" />
               </div>
-              <h3 className="mt-5 font-serif text-lg font-semibold text-navy">
+              <h3 className="mt-5 font-serif text-lg font-semibold text-foreground">
                 {title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -233,7 +233,7 @@ function ProductsGrid() {
         >
           <div>
             <p className="eyebrow">Our Products</p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
               Premium rubber products,{" "}
               <span className="text-gradient-gold">built to spec</span>
             </h2>
@@ -242,7 +242,7 @@ function ProductsGrid() {
           <motion.div whileHover={{ x: 5 }} transition={{ duration: 0.2 }}>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-gold"
             >
               Request a catalog <ArrowRight className="h-4 w-4" />
             </Link>
@@ -262,7 +262,7 @@ function ProductsGrid() {
                 href={`/${p.slug}`}
                 className="card-elevated group block overflow-hidden hover:border-gold/60"
               >
-                <div className="aspect-square overflow-hidden bg-ivory">
+                <div className="aspect-square overflow-hidden bg-muted">
                   <motion.img
                     src={p.image}
                     alt={p.name}
@@ -272,7 +272,7 @@ function ProductsGrid() {
                   />
                 </div>
                 <div className="flex items-center justify-between border-t border-border p-5">
-                  <h3 className="font-serif text-base font-semibold text-navy">
+                  <h3 className="font-serif text-base font-semibold text-foreground">
                     {p.name}
                   </h3>
                   <motion.span
@@ -301,14 +301,14 @@ function FactorySection() {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.7 }}
-      className="section-pad bg-ivory"
+      className="section-pad bg-card"
     >
       <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="overflow-hidden rounded-2xl ring-1 ring-border"
+          className="overflow-hidden rounded-2xl ring-1 ring-border bg-card"
           whileHover={{ scale: 1.02 }}
         >
           <motion.img
@@ -325,7 +325,7 @@ function FactorySection() {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <p className="eyebrow">Our Facility</p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
             A modern plant, equipped for precision
           </h2>
           <div className="gold-divider mt-4" />
@@ -347,7 +347,7 @@ function FactorySection() {
           >
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 rounded-md bg-navy px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-navy-deep transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               More about us <ArrowRight className="h-4 w-4" />
             </Link>
@@ -386,7 +386,7 @@ function QCSection() {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.7 }}
-      className="section-pad"
+      className="section-pad bg-card"
     >
       <div className="container-x">
         <motion.div
@@ -396,7 +396,7 @@ function QCSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="eyebrow">Quality Control</p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
             A disciplined QC process
           </h2>
           <div className="gold-divider mx-auto mt-4" />
@@ -412,7 +412,7 @@ function QCSection() {
               whileHover={{ y: -6, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.12)" }}
               className="card-elevated overflow-hidden"
             >
-              <div className="aspect-video overflow-hidden bg-ivory">
+              <div className="aspect-video overflow-hidden bg-card">
                 <motion.img
                   src={s.img}
                   alt={s.title}
@@ -422,7 +422,7 @@ function QCSection() {
                 />
               </div>
               <div className="p-6">
-                <h3 className="font-serif text-lg font-semibold text-navy">
+                <h3 className="font-serif text-lg font-semibold text-foreground">
                   {s.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -447,7 +447,7 @@ function IndustriesSection() {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.7 }}
-      className="section-pad bg-ivory"
+      className="section-pad bg-card"
     >
       <div className="container-x">
         <motion.div
@@ -457,7 +457,7 @@ function IndustriesSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="eyebrow">Industries we serve</p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
             Trusted across sectors
           </h2>
           <div className="gold-divider mx-auto mt-4" />
@@ -478,11 +478,11 @@ function IndustriesSection() {
                 <motion.div
                   whileHover={{ scale: 1.1 }}
                   transition={{ duration: 0.3 }}
-                  className="flex h-16 w-16 items-center justify-center rounded-full bg-navy/5 text-navy transition-colors duration-300 group-hover:bg-gold/15 group-hover:text-gold"
+                  className="flex h-16 w-16 items-center justify-center rounded-full bg-white/5 text-foreground transition-colors duration-300 group-hover:bg-white/10 group-hover:text-gold"
                 >
                   <Icon className="h-8 w-8" strokeWidth={1.5} />
                 </motion.div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-navy">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
                   {ind.name}
                 </h3>
               </motion.div>
@@ -525,7 +525,7 @@ function WhyUsSection() {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.7 }}
-      className="section-pad"
+      className="section-pad bg-card"
     >
       <div className="container-x">
         <motion.div
@@ -535,7 +535,7 @@ function WhyUsSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="eyebrow">Why choose us</p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
             Built on expertise. Scaled by trust.
           </h2>
           <div className="gold-divider mx-auto mt-4" />
@@ -551,7 +551,7 @@ function WhyUsSection() {
               whileHover={{ y: -6, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.12)" }}
               className="card-elevated overflow-hidden"
             >
-              <div className="relative h-56 overflow-hidden bg-ivory">
+              <div className="relative h-56 overflow-hidden bg-card">
                 <motion.img
                   src={typeof img === "string" ? img : img.src}
                   alt={title}
@@ -560,12 +560,12 @@ function WhyUsSection() {
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.4 }}
                 />
-                <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-md bg-navy text-white">
+                <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-md bg-secondary text-white">
                   <Icon className="h-5 w-5" />
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="font-serif text-lg font-semibold text-navy">
+                <h3 className="font-serif text-lg font-semibold text-foreground">
                   {title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -620,7 +620,7 @@ function VibrationMotionSection() {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.7 }}
-      className="section-pad bg-ivory"
+      className="section-pad bg-card"
     >
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -631,7 +631,7 @@ function VibrationMotionSection() {
             className="lg:col-span-5"
           >
             <p className="eyebrow">Engineered Solutions</p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
               Vibration & Motion Control
             </h2>
             <div className="gold-divider mt-4" />
@@ -666,11 +666,11 @@ function VibrationMotionSection() {
                 className="card-elevated p-6 hover:border-gold/50"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-secondary text-white">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-serif text-lg font-semibold text-navy">
+                    <h3 className="font-serif text-lg font-semibold text-foreground">
                       {title}
                     </h3>
                     <ul className="mt-3 space-y-1.5">
@@ -722,7 +722,7 @@ function ClayPipeGasketSection() {
           initial={{ opacity: 0, x: -30 }}
           animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="overflow-hidden rounded-2xl ring-1 ring-border bg-ivory"
+          className="overflow-hidden rounded-2xl ring-1 ring-border bg-card"
           whileHover={{ scale: 1.02 }}
         >
           <motion.img
@@ -739,7 +739,7 @@ function ClayPipeGasketSection() {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <p className="eyebrow">Wastewater & Drainage</p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold text-foreground md:text-4xl">
             Clay Pipe Gasket
           </h2>
           <div className="gold-divider mt-4" />
@@ -749,7 +749,7 @@ function ClayPipeGasketSection() {
             pipelines draining industrial sewage, rainwater and public discharge
             water.
           </p>
-          <h3 className="mt-8 font-serif text-lg font-semibold text-navy">
+          <h3 className="mt-8 font-serif text-lg font-semibold text-foreground">
             Key Advantages
           </h3>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -768,7 +768,7 @@ function ClayPipeGasketSection() {
           </ul>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
             Conforms to{" "}
-            <strong className="text-navy">ASTM C 425-04 / EN 681-1</strong>,
+            <strong className="text-foreground">ASTM C 425-04 / EN 681-1</strong>,
             with material options in SBR, EPDM and NBR per intended application.
           </p>
         </motion.div>
@@ -886,7 +886,7 @@ function CTASection() {
         >
           <div className="flex flex-col items-center justify-between gap-6 p-10 md:flex-row">
             <div>
-              <h2 className="font-serif text-3xl font-bold md:text-4xl">
+              <h2 className="font-serif text-3xl font-bold md:text-4xl text-foreground">
                 Ready to get started?
               </h2>
               <p className="mt-2 text-base text-white/90">
@@ -900,7 +900,7 @@ function CTASection() {
             >
               <Link
                 href="/contact"
-                className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-navy hover:opacity-90 transition-opacity"
+                className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary hover:opacity-90 transition-opacity"
               >
                 Request a Quote <ArrowRight className="h-4 w-4" />
               </Link>
