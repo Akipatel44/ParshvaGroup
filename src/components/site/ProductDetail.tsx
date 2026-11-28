@@ -22,28 +22,28 @@ export function ProductDetail({ product }: { product: Product }) {
     <>
       {/* Breadcrumb */}
       <div className="border-b border-line bg-white">
-        <nav aria-label="Breadcrumb" className="container-x flex h-12 items-center gap-1.5 overflow-x-auto text-xs whitespace-nowrap text-muted-foreground no-scrollbar">
-          <Link href="/" className="hover:text-ink">Home</Link>
+        <nav aria-label="Breadcrumb" className="container-x flex h-11 items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground sm:h-12">
+          <Link href="/" className="shrink-0 hover:text-ink">Home</Link>
           <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50" />
-          <Link href="/products" className="hover:text-ink">Products</Link>
+          <Link href="/products" className="shrink-0 hover:text-ink">Products</Link>
+          <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 opacity-50 sm:block" />
+          <Link href={`/products#${category.id}`} className="hidden shrink-0 hover:text-ink sm:inline">{category.name}</Link>
           <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50" />
-          <Link href={`/products#${category.id}`} className="hover:text-ink">{category.name}</Link>
-          <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50" />
-          <span className="text-ink">{product.name}</span>
+          <span className="min-w-0 truncate text-ink">{product.name}</span>
         </nav>
       </div>
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-surface">
         <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_left,black,transparent_70%)]" />
-        <div className="container-x relative grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
+        <div className="container-x relative grid gap-8 py-8 md:gap-10 md:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
           <Reveal className="lg:col-span-6">
-            <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[2rem] border border-line bg-white p-10 md:p-16">
+            <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl border border-line bg-white p-8 sm:aspect-square sm:rounded-[2rem] md:p-16">
               <ProductImage
                 product={product}
                 priority
                 sizes="(min-width: 1024px) 45vw, 90vw"
-                className="h-full max-h-[26rem] w-auto max-w-full"
+                className="h-full max-h-52 w-auto max-w-full sm:max-h-[26rem]"
               />
               <span className="absolute top-5 left-5 font-mono text-[0.7rem] text-ink/40">
                 {product.kind === "spec" ? product.family : category.name}
@@ -60,15 +60,15 @@ export function ProductDetail({ product }: { product: Product }) {
                 <span className="h-1.5 w-1.5 rounded-full bg-lime" />
                 {category.name}
               </Link>
-              <h1 className="mt-4 text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] text-ink md:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-3 text-[2.1rem] leading-[1.06] font-extrabold tracking-[-0.03em] text-ink sm:mt-4 sm:text-4xl md:text-5xl lg:text-[3.5rem]">
                 {product.name}
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{product.summary}</p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">{product.summary}</p>
             </Reveal>
 
             {product.kind === "spec" && <KeyFacts product={product} />}
 
-            <Reveal delay={0.15} className="mt-9 flex flex-wrap gap-3">
+            <Reveal delay={0.15} className="mt-7 grid gap-3 sm:mt-9 sm:flex sm:flex-wrap">
               <ButtonLink href={`/contact?product=${product.slug}`} size="lg" arrow>
                 Request a quote
               </ButtonLink>
@@ -81,8 +81,8 @@ export function ProductDetail({ product }: { product: Product }) {
       </section>
 
       {/* Body */}
-      <section className="section-pad !pt-16 md:!pt-20">
-        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <section className="section-pad !pt-12 md:!pt-20">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
             {product.kind === "spec" ? <SpecBody product={product} /> : <ProductSections sections={product.sections} />}
           </div>
@@ -95,12 +95,12 @@ export function ProductDetail({ product }: { product: Product }) {
       </section>
 
       {related.length > 0 && (
-        <section className="border-t border-line bg-surface section-pad !py-16 md:!py-20">
+        <section className="border-t border-line bg-surface section-pad !py-12 md:!py-20">
           <div className="container-x">
             <div className="flex items-end justify-between gap-6">
               <div>
                 <p className="eyebrow">More in {category.name}</p>
-                <h2 className="mt-3 text-2xl font-bold text-ink md:text-3xl">Related products</h2>
+                <h2 className="mt-2 text-xl font-bold text-ink sm:mt-3 sm:text-2xl md:text-3xl">Related products</h2>
               </div>
               <Link
                 href={`/products#${category.id}`}
@@ -109,7 +109,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 View all <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
               {related.map((p, i) => (
                 <ProductCard key={p.slug} product={p} index={i} />
               ))}
@@ -133,13 +133,13 @@ function KeyFacts({ product }: { product: SpecProduct }) {
   if (facts.length === 0) return null;
   return (
     <Reveal delay={0.08}>
-      <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-8 [&>*:last-child:nth-child(odd)]:col-span-2">
         {facts.map(({ icon: Icon, label, value }) => (
-          <div key={label} className="flex gap-3.5 bg-white p-4">
-            <Icon className="mt-0.5 h-4.5 w-4.5 shrink-0 text-brand" strokeWidth={1.8} />
+          <div key={label} className="flex gap-2.5 bg-white p-3.5 sm:gap-3.5 sm:p-4">
+            <Icon className="mt-0.5 hidden h-4.5 w-4.5 shrink-0 text-brand sm:block" strokeWidth={1.8} />
             <div className="min-w-0">
-              <dt className="font-mono text-[0.68rem] tracking-wider text-muted-foreground uppercase">{label}</dt>
-              <dd className="mt-1 text-sm font-semibold text-ink">{value}</dd>
+              <dt className="font-mono text-[0.62rem] tracking-wider text-muted-foreground uppercase sm:text-[0.68rem]">{label}</dt>
+              <dd className="mt-1 text-[0.82rem] leading-snug font-semibold text-ink sm:text-sm">{value}</dd>
             </div>
           </div>
         ))}
@@ -153,9 +153,9 @@ function BodyBlock({ index, title, children }: { index: string; title: string; c
     <Reveal as="section" className="border-t border-line pt-10 first:border-t-0 first:pt-0">
       <div className="flex items-baseline gap-4">
         <span className="font-mono text-xs text-ink/35">{index}</span>
-        <h2 className="text-2xl font-bold text-ink">{title}</h2>
+        <h2 className="text-xl font-bold text-ink sm:text-2xl">{title}</h2>
       </div>
-      <div className="mt-7">{children}</div>
+      <div className="mt-5 sm:mt-7">{children}</div>
     </Reveal>
   );
 }
@@ -164,7 +164,7 @@ function SizeTable({ groups }: { groups: SizeGroup[] }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-line">
       {groups.map((g, i) => (
-        <div key={g.label + i} className={cn("grid gap-4 p-5 md:grid-cols-12 md:items-start md:gap-6", i > 0 && "border-t border-line")}>
+        <div key={g.label + i} className={cn("grid gap-3 p-4 sm:p-5 md:grid-cols-12 md:items-start md:gap-6", i > 0 && "border-t border-line")}>
           <div className="md:col-span-4">
             <p className="text-sm font-semibold text-ink">{g.label}</p>
             <p className="mt-0.5 font-mono text-[0.7rem] text-muted-foreground uppercase">
@@ -176,7 +176,7 @@ function SizeTable({ groups }: { groups: SizeGroup[] }) {
               {g.values.map((v) => (
                 <li
                   key={v}
-                  className="min-w-[3.25rem] rounded-lg border border-line bg-surface px-2.5 py-1.5 text-center font-mono text-[0.8rem] font-medium text-ink"
+                  className="min-w-[3rem] rounded-lg border border-line bg-surface px-2 py-1.5 text-center font-mono text-[0.78rem] font-medium text-ink sm:min-w-[3.25rem] sm:px-2.5 sm:text-[0.8rem]"
                 >
                   {v}
                   <span className="text-ink/40">{g.unit === "in" ? "″" : ""}</span>
@@ -195,9 +195,9 @@ function SpecList({ items }: { items: string[] }) {
   return (
     <ol className="space-y-px overflow-hidden rounded-2xl border border-line bg-line">
       {items.map((s, i) => (
-        <li key={s} className="flex gap-5 bg-white p-5">
+        <li key={s} className="flex gap-4 bg-white p-4 sm:gap-5 sm:p-5">
           <span className="font-mono text-xs leading-6 text-brand">{String(i + 1).padStart(2, "0")}</span>
-          <span className="text-[0.95rem] leading-relaxed text-ink-soft">{s}</span>
+          <span className="text-[0.92rem] leading-relaxed text-ink-soft sm:text-[0.95rem]">{s}</span>
         </li>
       ))}
     </ol>
@@ -208,7 +208,7 @@ function SpecBody({ product }: { product: SpecProduct }) {
   let n = 0;
   const next = () => String(++n).padStart(2, "0");
   return (
-    <div className="space-y-14">
+    <div className="space-y-12 md:space-y-14">
       {product.sizes.length > 0 && (
         <BodyBlock index={next()} title="Sizes available">
           <SizeTable groups={product.sizes} />
@@ -247,7 +247,7 @@ function SpecBody({ product }: { product: SpecProduct }) {
 
       {product.variants?.map((v) => (
         <BodyBlock key={v.name} index={next()} title={`Variant: ${v.name}`}>
-          <div className="rounded-3xl border border-brand/15 bg-sky-soft/50 p-5 md:p-7">
+          <div className="rounded-3xl border border-brand/15 bg-sky-soft/50 p-4 sm:p-5 md:p-7">
             <p className="text-[0.95rem] leading-relaxed text-ink-soft">{v.summary}</p>
             <div className="mt-6">
               <SizeTable groups={v.sizes} />
@@ -304,7 +304,7 @@ function QuoteCard({ product }: { product: Product }) {
         </Reveal>
       )}
 
-      <Reveal delay={0.05} className="relative overflow-hidden rounded-3xl bg-navy p-7 text-white">
+      <Reveal delay={0.05} className="relative overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-7">
         <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-brand/40 blur-3xl" />
         <span className="brand-rule relative" />
         <p className="relative mt-5 text-xl leading-snug font-semibold">Need it built to your specification?</p>

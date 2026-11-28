@@ -14,16 +14,16 @@ export function Footer() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-brand via-sky to-lime" />
 
       {/* Closing statement */}
-      <div className="container-x relative grid gap-10 border-b border-white/10 py-20 md:py-24 lg:grid-cols-12 lg:items-end">
+      <div className="container-x relative grid gap-8 border-b border-white/10 py-14 md:gap-10 md:py-24 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <p className="eyebrow text-sky">Work with Parshva</p>
-          <p className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight md:text-6xl">
+          <p className="mt-4 text-[2.1rem] leading-[1.06] font-bold tracking-tight sm:text-5xl md:mt-5 md:text-6xl">
             <span className="text-white">{COMPANY.tagline[0]}</span>
             <br />
             <span className="text-gradient-lime">{COMPANY.tagline[1]}</span>
           </p>
         </div>
-        <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+        <div className="grid gap-3 sm:flex sm:flex-wrap lg:col-span-4 lg:justify-end">
           <ButtonLink href="/contact" variant="lime" size="lg" arrow>
             Request a quote
           </ButtonLink>
@@ -34,8 +34,8 @@ export function Footer() {
       </div>
 
       {/* Link columns */}
-      <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+      <div className="container-x relative grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:gap-y-12 md:py-16 lg:grid-cols-12">
+        <div className="col-span-2 lg:col-span-4">
           <Image
             src={logo}
             alt="Parshva Group"
@@ -46,16 +46,16 @@ export function Footer() {
             {COMPANY.legalName} manufactures precision rubber gaskets, seals and engineered elastomer
             components through extrusion and moulding, to international standards.
           </p>
-          <ul className="mt-8 flex flex-wrap items-center gap-2" aria-label="Certifications">
+          <ul className="mt-6 flex flex-wrap items-center gap-1.5 sm:mt-8 sm:gap-2" aria-label="Certifications">
             {CERTIFICATIONS.map((c) => (
-              <li key={c.name} className="flex h-11 items-center rounded-lg bg-white px-2.5" title={c.detail}>
-                <Image src={c.logo} alt={c.detail} className="h-7 w-auto" sizes="80px" />
+              <li key={c.name} className="flex h-9 items-center rounded-lg bg-white px-1.5 sm:h-11 sm:px-2.5" title={c.detail}>
+                <Image src={c.logo} alt={c.detail} className="h-5 w-auto sm:h-7" sizes="80px" />
               </li>
             ))}
           </ul>
         </div>
 
-        <FooterCol title="Products" className="lg:col-span-3">
+        <FooterCol title="Products" className="col-span-1 lg:col-span-3">
           {CATEGORIES.map((c) => (
             <FooterLink key={c.id} href={`/products#${c.id}`}>
               {c.name}
@@ -63,7 +63,7 @@ export function Footer() {
           ))}
         </FooterCol>
 
-        <FooterCol title="Company" className="lg:col-span-2">
+        <FooterCol title="Company" className="col-span-1 lg:col-span-2">
           <FooterLink href="/about">About us</FooterLink>
           <FooterLink href="/about#values">Vision &amp; mission</FooterLink>
           <FooterLink href="/about#infrastructure">Infrastructure</FooterLink>
@@ -72,7 +72,7 @@ export function Footer() {
           <FooterLink href="/contact">Contact</FooterLink>
         </FooterCol>
 
-        <FooterCol title="Get in touch" className="lg:col-span-3">
+        <FooterCol title="Get in touch" className="col-span-2 lg:col-span-3">
           <li className="flex gap-3 text-sm text-white/70">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
             <a href={COMPANY.address.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-white">
@@ -122,7 +122,7 @@ function FooterCol({ title, className, children }: { title: string; className?: 
   return (
     <div className={className}>
       <p className="font-mono text-[0.7rem] tracking-[0.14em] text-white/40 uppercase">{title}</p>
-      <ul className="mt-5 space-y-3">{children}</ul>
+      <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">{children}</ul>
     </div>
   );
 }
@@ -132,7 +132,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
     <li>
       <Link
         href={href}
-        className="group inline-flex items-center gap-1 text-sm text-white/70 transition-colors hover:text-white"
+        className="group inline-flex items-center gap-1 text-[0.85rem] leading-snug text-white/70 transition-colors hover:text-white sm:text-sm"
       >
         {children}
         <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />

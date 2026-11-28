@@ -93,7 +93,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-8",
+        "flex flex-col gap-6 md:gap-8",
         align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
         className,
       )}
@@ -106,14 +106,14 @@ export function SectionHeading({
         </p>
         <h2
           className={cn(
-            "mt-5 text-[2rem] leading-[1.08] font-bold md:text-5xl",
+            "mt-4 text-[1.85rem] leading-[1.1] font-bold sm:text-4xl md:mt-5 md:text-5xl",
             dark ? "text-white" : "text-ink",
           )}
         >
           {title}
         </h2>
         {lead && (
-          <p className={cn("mt-5 text-base leading-relaxed md:text-lg", dark ? "text-white/65" : "text-muted-foreground")}>
+          <p className={cn("mt-4 text-base leading-relaxed md:mt-5 md:text-lg", dark ? "text-white/65" : "text-muted-foreground")}>
             {lead}
           </p>
         )}
@@ -170,25 +170,25 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
     <Reveal delay={Math.min(index, 6) * 0.05} className="h-full">
       <Link
         href={`/${product.slug}`}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_48px_-24px_rgb(11_26_42/0.28)]"
+        className="group relative flex h-full flex-col overflow-hidden rounded-xl border sm:rounded-2xl border-line bg-white transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_48px_-24px_rgb(11_26_42/0.28)]"
       >
-        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-surface p-8">
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-surface p-4 pt-8 sm:aspect-[4/3] sm:p-8">
           <ProductImage
             product={product}
-            className="h-full max-h-44 w-auto max-w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]"
+            className="h-full max-h-24 w-auto max-w-full transition-transform sm:max-h-44 duration-700 ease-out-expo group-hover:scale-[1.06]"
           />
           {range && (
-            <span className="absolute top-3 left-3 rounded-full border border-line bg-white/90 px-2.5 py-1 font-mono text-[0.68rem] font-medium text-ink-soft backdrop-blur">
+            <span className="absolute top-2 left-2 rounded-full border border-line bg-white/90 px-2 py-0.5 font-mono text-[0.6rem] font-medium whitespace-nowrap text-ink-soft backdrop-blur sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-[0.68rem]">
               {range}
             </span>
           )}
-          <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink opacity-0 shadow-sm transition-all duration-300 group-hover:opacity-100">
+          <span className="absolute top-3 right-3 hidden h-8 w-8 items-center justify-center rounded-full bg-white text-ink opacity-0 shadow-sm transition-all duration-300 group-hover:opacity-100 sm:flex">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>
-        <div className="flex flex-1 flex-col gap-1.5 border-t border-line p-5">
-          <p className="font-mono text-[0.68rem] tracking-wider text-muted-foreground uppercase">{label}</p>
-          <h3 className="text-base leading-snug font-semibold text-ink transition-colors group-hover:text-brand">
+        <div className="flex flex-1 flex-col gap-1 border-t border-line p-3.5 sm:gap-1.5 sm:p-5">
+          <p className="truncate font-mono text-[0.6rem] tracking-wider text-muted-foreground uppercase sm:text-[0.68rem]">{label}</p>
+          <h3 className="text-sm leading-snug font-semibold text-ink transition-colors group-hover:text-brand sm:text-base">
             {product.name}
           </h3>
         </div>

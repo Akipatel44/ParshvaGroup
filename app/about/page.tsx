@@ -31,15 +31,15 @@ function Hero() {
   return (
     <section className="relative overflow-hidden bg-surface">
       <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_65%)]" />
-      <div className="container-x relative grid gap-12 pt-16 pb-16 md:pt-24 lg:grid-cols-12 lg:items-end lg:pb-24">
+      <div className="container-x relative grid gap-10 pt-12 pb-12 md:gap-12 md:pt-24 md:pb-16 lg:grid-cols-12 lg:items-end lg:pb-24">
         <Reveal className="lg:col-span-7">
           <p className="eyebrow">About Parshva Group</p>
-          <h1 className="mt-5 text-5xl leading-[1.02] font-extrabold tracking-[-0.035em] text-ink md:text-7xl">
-            Rubber engineering,
-            <br />
+          <h1 className="mt-5 text-[2.5rem] leading-[1.04] font-extrabold tracking-[-0.035em] text-ink sm:text-5xl md:text-7xl">
+            Rubber engineering,{" "}
+            <br className="hidden sm:block" />
             <span className="text-brand">built by engineers.</span>
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:mt-7 sm:text-lg">
             Parshva Group was established by young, dynamic and professional engineers: rubber technologists and
             mechanical engineers who build products to international standards.
           </p>
@@ -74,11 +74,11 @@ function Story() {
   ];
   return (
     <section className="section-pad">
-      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-20">
+      <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-5">
           <SectionHeading index="01" eyebrow="Our story" title="Steady growth, built on technology and people." />
         </div>
-        <Reveal className="space-y-6 text-[1.05rem] leading-relaxed text-ink-soft lg:col-span-7">
+        <Reveal className="space-y-5 text-base leading-relaxed text-ink-soft sm:space-y-6 sm:text-[1.05rem] lg:col-span-7">
           <p>
             <strong className="font-semibold text-ink">{COMPANY.legalName}</strong> is a group of experienced,
             energetic, young and professional rubber technologists and mechanical engineers. The company manufactures{" "}
@@ -96,11 +96,11 @@ function Story() {
             run by a well-trained, qualified team of engineers and technicians, and a dedicated engineering team
             supports clients from product development through to supply.
           </p>
-          <dl className="!mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          <dl className="!mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:!mt-10">
             {facts.map((f) => (
-              <div key={f.k} className="bg-white p-5">
+              <div key={f.k} className="bg-white p-4 sm:p-5">
                 <dt className="font-mono text-[0.7rem] tracking-wider text-muted-foreground uppercase">{f.k}</dt>
-                <dd className="mt-1.5 text-sm font-semibold text-ink">{f.v}</dd>
+                <dd className="mt-1.5 text-[0.82rem] leading-snug font-semibold text-ink sm:text-sm">{f.v}</dd>
               </div>
             ))}
           </dl>
@@ -115,7 +115,7 @@ function Values() {
     <section id="values" className="relative scroll-mt-24 overflow-hidden bg-navy text-white section-pad">
       <div className="pointer-events-none absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_at_bottom_left,black,transparent_65%)]" />
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[30rem] w-[30rem] rounded-full bg-lime/15 blur-[120px]" />
-      <div className="container-x relative grid gap-14 lg:grid-cols-12 lg:gap-20">
+      <div className="container-x relative grid gap-10 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <SectionHeading
@@ -130,11 +130,11 @@ function Values() {
         <ol className="relative lg:col-span-7">
           <span className="absolute top-2 bottom-2 left-[0.4rem] w-px bg-gradient-to-b from-lime via-sky to-brand" aria-hidden />
           {VALUES.map((v, i) => (
-            <Reveal as="li" key={v.title} delay={i * 0.05} className="relative pb-12 pl-12 last:pb-0">
+            <Reveal as="li" key={v.title} delay={i * 0.05} className="relative pb-9 pl-10 last:pb-0 sm:pb-12 sm:pl-12">
               <span className="absolute top-1.5 left-0 h-3.5 w-3.5 rounded-full border-2 border-navy bg-lime ring-4 ring-lime/20" />
               <p className="font-mono text-xs text-white/40">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-2 text-2xl font-bold">{v.title}</h3>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-white/70">{v.body}</p>
+              <h3 className="mt-1.5 text-xl font-bold sm:mt-2 sm:text-2xl">{v.title}</h3>
+              <p className="mt-2 max-w-xl text-[0.95rem] leading-relaxed text-white/70 sm:mt-3 sm:text-base">{v.body}</p>
             </Reveal>
           ))}
         </ol>
@@ -181,14 +181,14 @@ function Quality() {
     <section className="section-pad">
       <div className="container-x">
         <SectionHeading index="04" eyebrow="Quality control" title="A disciplined QC process." />
-        <ol className="mt-12 grid gap-4 md:grid-cols-3">
+        <ol className="mt-8 grid gap-3 sm:gap-4 md:mt-12 md:grid-cols-3">
           {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 0.06} className="relative rounded-3xl border border-line p-7">
-              <span className="font-mono text-5xl font-medium text-ink/10">{String(i + 1).padStart(2, "0")}</span>
+            <Reveal as="li" key={s.title} delay={i * 0.06} className="relative rounded-3xl border border-line p-6 sm:p-7">
+              <span className="font-mono text-4xl font-medium text-ink/10 sm:text-5xl">{String(i + 1).padStart(2, "0")}</span>
               {i < steps.length - 1 && (
                 <ArrowRight className="absolute top-9 right-7 hidden h-5 w-5 text-ink/20 md:block" />
               )}
-              <h3 className="mt-6 text-xl font-semibold text-ink">{s.title}</h3>
+              <h3 className="mt-4 text-lg font-semibold text-ink sm:mt-6 sm:text-xl">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
             </Reveal>
           ))}

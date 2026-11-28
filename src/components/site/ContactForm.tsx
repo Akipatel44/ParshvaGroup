@@ -42,8 +42,8 @@ export function ContactForm({ products }: { products: Option[] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="space-y-4 sm:space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <Field label="Full name" name="name" required autoComplete="name" />
         <Field label="Company" name="company" autoComplete="organization" />
         <Field label="Email" name="email" type="email" required autoComplete="email" />
@@ -93,7 +93,7 @@ export function ContactForm({ products }: { products: Option[] }) {
         </p>
         <button
           type="submit"
-          className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+          className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-7 sm:w-auto text-sm font-semibold text-white transition-colors hover:bg-brand-700"
         >
           Send enquiry
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

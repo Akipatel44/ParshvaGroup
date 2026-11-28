@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CategoryId, NavCategory, NavItem } from "@/lib/catalog";
 import { COMPANY } from "@/lib/company";
@@ -67,6 +67,7 @@ export function Header({ nav }: { nav: NavCategory[] }) {
   const isActive = (href: string) => href !== "/" && pathname === href.split("#")[0] && !href.includes("#");
 
   return (
+    <>
     <header
       className={cn(
         "sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300",
@@ -154,21 +155,16 @@ export function Header({ nav }: { nav: NavCategory[] }) {
         )}
       </AnimatePresence>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-white md:top-[4.5rem] lg:hidden"
-          >
-            <MobileMenu nav={nav} />
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
+
+    {/* Mobile drawer. Rendered outside <header>: the header's backdrop-filter
+        would otherwise become the containing block for these fixed layers. */}
+    <AnimatePresence>
+      {mobileOpen && (
+        <MobileDrawer nav={nav} pathname={pathname} onClose={() => setMobileOpen(false)} />
+      )}
+    </AnimatePresence>
+    </>
   );
 }
 
@@ -267,74 +263,233 @@ function MegaMenu({
   );
 }
 
-function MobileMenu({ nav }: { nav: NavCategory[] }) {
+const DRAWER_EASE = [0.16, 1, 0.3, 1] as const;
+
+const MAIN_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/products", label: "Products" },
+  { href: "/about", label: "About" },
+  { href: "/about#infrastructure", label: "Infrastructure" },
+  { href: "/contact", label: "Contact" },
+];
+
+/** Staggered entrance for the drawer's rows. */
+const rowVariants = {
+  hidden: { opacity: 0, x: 24 },
+  show: (i: number) => ({ opacity: 1, x: 0, transition: { delay: 0.08 + i * 0.045, duration: 0.45, ease: DRAWER_EASE } }),
+};
+
+function MobileDrawer({
+  nav,
+  pathname,
+  onClose,
+}: {
+  nav: NavCategory[];
+  pathname: string;
+  onClose: () => void;
+}) {
   const [open, setOpen] = useState<CategoryId | null>(null);
+  const isCurrent = (href: string) => !href.includes("#") && (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
   return (
-    <nav className="container-x flex min-h-full flex-col py-6" aria-label="Mobile">
-      <p className="eyebrow mb-2 text-ink/40">Products</p>
-      <ul className="divide-y divide-line border-y border-line">
-        {nav.map((c) => (
-          <li key={c.id}>
-            <button
-              type="button"
-              onClick={() => setOpen((o) => (o === c.id ? null : c.id))}
-              aria-expanded={open === c.id}
-              className="flex w-full items-center justify-between py-4 text-left text-base font-semibold text-ink"
-            >
-              {c.name}
-              <ChevronDown className={cn("h-4 w-4 text-ink/50 transition-transform", open === c.id && "rotate-180")} />
-            </button>
-            <AnimatePresence initial={false}>
-              {open === c.id && (
-                <motion.ul
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="overflow-hidden"
+    <div className="lg:hidden">
+      {/* Blurred, dimmed page behind the drawer. Tapping it closes the menu. */}
+      <motion.button
+        type="button"
+        aria-label="Close menu"
+        onClick={onClose}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        className="fixed inset-0 z-[60] cursor-default bg-navy/45 backdrop-blur-md"
+      />
+
+      <motion.aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        initial={{ x: "100%" }}
+        animate={{ x: 0 }}
+        exit={{ x: "100%" }}
+        transition={{ duration: 0.5, ease: DRAWER_EASE }}
+        className="fixed top-0 right-0 bottom-0 z-[70] flex w-[min(84vw,23rem)] flex-col overflow-hidden rounded-l-[1.75rem] bg-white/90 shadow-[-30px_0_80px_-20px_rgb(6_22_38/0.45)] backdrop-blur-2xl"
+      >
+        {/* Brand ribbon */}
+        <span className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-lime via-sky to-brand" aria-hidden />
+
+        {/* Top bar */}
+        <div className="flex h-16 shrink-0 items-center justify-between pr-4 pl-6">
+          <Image src={logo} alt="Parshva Group" unoptimized className="h-8 w-auto" />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-ink transition-colors active:bg-surface-2"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-6 pb-6">
+          {/* Primary links */}
+          <ul className="mt-2">
+            {MAIN_LINKS.map((l, i) => {
+              const current = isCurrent(l.href);
+              return (
+                <motion.li key={l.href} custom={i} variants={rowVariants} initial="hidden" animate="show">
+                  <Link
+                    href={l.href}
+                    onClick={onClose}
+                    aria-current={current ? "page" : undefined}
+                    className="group flex items-center gap-4 border-b border-line/70 py-3.5"
+                  >
+                    <span className={cn("font-mono text-[0.7rem]", current ? "text-lime-strong" : "text-ink/30")}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={cn(
+                        "flex-1 text-[1.6rem] leading-none font-bold tracking-tight transition-colors",
+                        current ? "text-brand" : "text-ink group-active:text-brand",
+                      )}
+                    >
+                      {l.label}
+                    </span>
+                    <ArrowRight
+                      className={cn(
+                        "h-4 w-4 transition-all",
+                        current ? "text-brand" : "-translate-x-1 text-ink/25 group-active:translate-x-0",
+                      )}
+                    />
+                  </Link>
+                </motion.li>
+              );
+            })}
+          </ul>
+
+          {/* Product categories */}
+          <motion.p
+            custom={MAIN_LINKS.length}
+            variants={rowVariants}
+            initial="hidden"
+            animate="show"
+            className="eyebrow mt-8 mb-3 text-ink/40"
+          >
+            Browse products
+          </motion.p>
+          <ul className="space-y-2">
+            {nav.map((c, i) => {
+              const expanded = open === c.id;
+              return (
+                <motion.li
+                  key={c.id}
+                  custom={MAIN_LINKS.length + 1 + i}
+                  variants={rowVariants}
+                  initial="hidden"
+                  animate="show"
+                  className={cn(
+                    "overflow-hidden rounded-2xl border transition-colors",
+                    expanded ? "border-brand/20 bg-sky-soft/60" : "border-line bg-white/70",
+                  )}
                 >
-                  {c.items.map((p) => (
-                    <li key={p.slug}>
-                      <Link href={`/${p.slug}`} className="block py-2.5 pl-4 text-sm text-ink-soft">
-                        {p.name}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link href={`/products#${c.id}`} className="block py-3 pl-4 text-sm font-semibold text-brand">
-                      View all {c.name.toLowerCase()}
-                    </Link>
-                  </li>
-                </motion.ul>
-              )}
-            </AnimatePresence>
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-6 space-y-1">
-        {[{ href: "/products", label: "Full catalogue" }, ...LINKS].map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="block py-2.5 text-2xl font-semibold tracking-tight text-ink">
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-auto space-y-3 pt-10">
-        <Link
-          href="/contact"
-          className="flex h-12 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white"
+                  <button
+                    type="button"
+                    onClick={() => setOpen((o) => (o === c.id ? null : c.id))}
+                    aria-expanded={expanded}
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[0.95rem] font-semibold text-ink">{c.name}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{c.tagline}</span>
+                    </span>
+                    <span className="font-mono text-[0.68rem] text-ink/35">{String(c.items.length).padStart(2, "0")}</span>
+                    <span
+                      className={cn(
+                        "flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-300",
+                        expanded ? "rotate-180 bg-brand text-white" : "bg-surface text-ink/60",
+                      )}
+                    >
+                      <ChevronDown className="h-4 w-4" />
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {expanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: DRAWER_EASE }}
+                      >
+                        <ul className="space-y-1 px-2 pb-2">
+                          {c.items.map((p) => (
+                            <li key={p.slug}>
+                              <Link
+                                href={`/${p.slug}`}
+                                onClick={onClose}
+                                className="flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors active:bg-white"
+                              >
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1">
+                                  <Thumb item={p} />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="block truncate text-sm font-medium text-ink">{p.name}</span>
+                                  {p.range && (
+                                    <span className="block font-mono text-[0.65rem] text-muted-foreground">{p.range}</span>
+                                  )}
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                          <li>
+                            <Link
+                              href={`/products#${c.id}`}
+                              onClick={onClose}
+                              className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-brand"
+                            >
+                              View all {c.name} <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </li>
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        {/* Pinned actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.45, ease: DRAWER_EASE }}
+          className="shrink-0 space-y-2.5 border-t border-line bg-white/80 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
         >
-          Request a quote
-        </Link>
-        <a
-          href={COMPANY.phones[0].href}
-          className="flex h-12 items-center justify-center gap-2 rounded-full border border-line text-sm font-semibold text-ink"
-        >
-          <Phone className="h-4 w-4" /> {COMPANY.phones[0].label}
-        </a>
-      </div>
-    </nav>
+          <Link
+            href="/contact"
+            onClick={onClose}
+            className="flex h-12 items-center justify-center gap-2 rounded-full bg-lime text-sm font-semibold text-ink shadow-[0_8px_24px_-12px_rgb(168_196_49/0.9)]"
+          >
+            Request a quote <ArrowRight className="h-4 w-4" />
+          </Link>
+          <div className="grid grid-cols-2 gap-2.5">
+            <a
+              href={COMPANY.phones[0].href}
+              className="flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-white text-sm font-semibold text-ink"
+            >
+              <Phone className="h-4 w-4" /> Call
+            </a>
+            <a
+              href={COMPANY.emails[0].href}
+              className="flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-white text-sm font-semibold text-ink"
+            >
+              <Mail className="h-4 w-4" /> Email
+            </a>
+          </div>
+        </motion.div>
+      </motion.aside>
+    </div>
   );
 }
 

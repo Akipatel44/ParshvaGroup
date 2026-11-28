@@ -18,19 +18,19 @@ import labOverview from "@/assets/lab/lab-overview.webp";
 export function CertStrip({ className }: { className?: string }) {
   return (
     <section className={cn("border-b border-line bg-white", className)} aria-label="Certifications">
-      <div className="container-x flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between md:py-10">
-        <p className="max-w-[15rem] text-sm leading-snug text-muted-foreground">
+      <div className="container-x flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between md:py-10">
+        <p className="text-sm leading-snug text-muted-foreground md:max-w-[15rem]">
           <span className="font-semibold text-ink">Certified &amp; compliant.</span> Compounds and products carry
           global quality marks.
         </p>
-        <ul className="grid grid-cols-3 items-center gap-x-8 gap-y-6 sm:grid-cols-5 md:gap-x-12">
+        <ul className="grid grid-cols-5 items-center gap-x-3 sm:gap-x-8 md:gap-x-12">
           {CERTIFICATIONS.map((c) => (
             <li key={c.name} title={c.detail} className="flex justify-center">
               <Image
                 src={c.logo}
                 alt={c.detail}
                 sizes="120px"
-                className="h-10 w-auto opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 md:h-12"
+                className="h-8 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-10 md:h-12"
               />
             </li>
           ))}
@@ -44,9 +44,9 @@ export function CertGrid() {
   return (
     <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
       {CERTIFICATIONS.map((c, i) => (
-        <Reveal as="li" key={c.name} delay={i * 0.05} className="flex flex-col items-center justify-between gap-6 bg-white p-8 text-center">
-          <div className="flex h-20 items-center">
-            <Image src={c.logo} alt={c.detail} sizes="160px" className="max-h-20 w-auto" />
+        <Reveal as="li" key={c.name} delay={i * 0.05} className="flex flex-col items-center justify-between gap-5 bg-white p-5 text-center sm:p-8">
+          <div className="flex h-14 items-center sm:h-20">
+            <Image src={c.logo} alt={c.detail} sizes="160px" className="max-h-14 w-auto max-w-full object-contain sm:max-h-20" />
           </div>
           <div>
             <p className="font-semibold text-ink">{c.name}</p>
@@ -79,10 +79,10 @@ export function CategoryBento() {
         const wide = BENTO_LAYOUT[c.id] === "lg:col-span-4";
         const shown = items.slice(0, wide ? 3 : 1);
         return (
-          <Reveal key={c.id} delay={i * 0.06} className={cn("min-h-[22rem]", BENTO_LAYOUT[c.id])}>
+          <Reveal key={c.id} delay={i * 0.06} className={cn("lg:min-h-[22rem]", BENTO_LAYOUT[c.id])}>
             <Link
               href={`/products#${c.id}`}
-              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface p-7 transition-all duration-500 ease-out-expo hover:border-brand/25 hover:bg-white hover:shadow-[0_30px_60px_-30px_rgb(11_26_42/0.3)] md:p-9"
+              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface p-6 transition-all duration-500 ease-out-expo hover:border-brand/25 hover:bg-white hover:shadow-[0_30px_60px_-30px_rgb(11_26_42/0.3)] md:p-9"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -96,7 +96,7 @@ export function CategoryBento() {
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>
-              <div className={cn("mt-auto flex items-end gap-4 pt-8", wide ? "justify-between" : "justify-center")}>
+              <div className={cn("mt-auto flex items-end gap-3 pt-6 sm:gap-4 md:pt-8", wide ? "justify-between" : "justify-center")}>
                 {shown.map((p, idx) => (
                   <div
                     key={p.slug}
@@ -106,12 +106,12 @@ export function CategoryBento() {
                       idx !== 1 && "group-hover:translate-y-0.5",
                     )}
                   >
-                    <ProductImage product={p} className="h-32 w-auto max-w-full md:h-36" sizes="240px" />
+                    <ProductImage product={p} className="h-24 w-auto max-w-full sm:h-32 md:h-36" sizes="240px" />
                   </div>
                 ))}
               </div>
               {wide && (
-                <ul className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
+                <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-line pt-4 sm:mt-6 sm:gap-2 sm:pt-5">
                   {items.map((p) => (
                     <li key={p.slug}>
                       <Chip>{p.name.replace(/ Gasket$/, "")}</Chip>
@@ -126,7 +126,7 @@ export function CategoryBento() {
       <Reveal className="lg:col-span-6">
         <Link
           href="/products#rubber-gaskets"
-          className="group flex flex-col items-start justify-between gap-4 rounded-3xl border border-dashed border-ink/15 px-7 py-6 transition-colors hover:border-brand/40 hover:bg-sky-soft/50 md:flex-row md:items-center md:px-9"
+          className="group flex flex-col items-start justify-between gap-4 rounded-3xl border border-dashed border-ink/15 px-6 py-5 transition-colors hover:border-brand/40 hover:bg-sky-soft/50 md:flex-row md:items-center md:px-9"
         >
           <p className="text-base text-ink-soft">
             <span className="font-semibold text-ink">Plus {widerCount} more rubber products</span>: extruded profiles,
@@ -154,24 +154,24 @@ export function RangeMarquee() {
         {track.map((item, i) => {
           const body = (
             <>
-              <span className="flex h-28 items-center justify-center">
-                <Image src={item.image} alt="" sizes="160px" className="max-h-24 w-auto object-contain mix-blend-multiply" />
+              <span className="flex h-20 items-center justify-center sm:h-28">
+                <Image src={item.image} alt="" sizes="160px" className="max-h-16 w-auto object-contain mix-blend-multiply sm:max-h-24" />
               </span>
-              <span className="mt-4 block text-center text-sm font-medium text-ink">{item.name}</span>
+              <span className="mt-3 block text-center text-xs font-medium text-ink sm:mt-4 sm:text-sm">{item.name}</span>
             </>
           );
           return (
-            <li key={item.name + i} aria-hidden={i >= PRODUCT_RANGE.length} className="w-48 shrink-0">
+            <li key={item.name + i} aria-hidden={i >= PRODUCT_RANGE.length} className="w-36 shrink-0 sm:w-48">
               {item.href ? (
                 <Link
                   href={item.href}
                   tabIndex={i >= PRODUCT_RANGE.length ? -1 : undefined}
-                  className="block rounded-2xl border border-line bg-white p-5 transition-colors hover:border-brand/30"
+                  className="block rounded-2xl border border-line bg-white p-4 transition-colors hover:border-brand/30 sm:p-5"
                 >
                   {body}
                 </Link>
               ) : (
-                <div className="rounded-2xl border border-line bg-white p-5">{body}</div>
+                <div className="rounded-2xl border border-line bg-white p-4 sm:p-5">{body}</div>
               )}
             </li>
           );
@@ -204,7 +204,7 @@ export function StandardsBand({ index = "04" }: { index?: string }) {
           lead="Every compound is selected and tested for its application, from potable water and sewer to fire protection and structural bearings."
         />
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+        <div className="mt-10 grid gap-10 md:mt-14 lg:grid-cols-12">
           <ul className="divide-y divide-white/10 border-y border-white/10 lg:col-span-7">
             {STANDARDS.map((s, i) => (
               <Reveal as="li" key={s.code} delay={i * 0.04} className="grid grid-cols-12 items-baseline gap-4 py-4">
@@ -223,7 +223,7 @@ export function StandardsBand({ index = "04" }: { index?: string }) {
           </ul>
 
           <div className="space-y-4 lg:col-span-5">
-            <Reveal className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur">
+            <Reveal className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur sm:p-7">
               <p className="font-mono text-xs tracking-wider text-white/45 uppercase">Elastomer families</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {MATERIALS.map((m) => (
@@ -236,7 +236,7 @@ export function StandardsBand({ index = "04" }: { index?: string }) {
                 ))}
               </div>
             </Reveal>
-            <Reveal delay={0.08} className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-900 p-7">
+            <Reveal delay={0.08} className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-900 p-6 sm:p-7">
               <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-lime/30 blur-3xl" />
               <p className="font-mono text-xs tracking-wider text-lime uppercase">IN-LUBE technology</p>
               <p className="mt-3 text-xl leading-snug font-semibold">
@@ -285,24 +285,24 @@ export function LabEquipment() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/10 to-transparent" />
-        <div className="relative flex h-full min-h-[20rem] flex-col justify-end p-7">
+        <div className="relative flex h-full min-h-[15rem] flex-col justify-end p-6 sm:min-h-[20rem] sm:p-7">
           <p className="font-mono text-xs tracking-wider text-lime uppercase">In-house lab</p>
-          <p className="mt-2 max-w-sm text-2xl font-semibold text-white">Testing before, during and after production</p>
+          <p className="mt-2 max-w-sm text-xl font-semibold text-white sm:text-2xl">Testing before, during and after production</p>
         </div>
       </Reveal>
       {LAB.map((m, i) => (
-        <Reveal key={m.name} delay={0.06 * (i + 1)} className="group overflow-hidden rounded-3xl border border-line bg-white lg:col-span-2">
-          <div className="relative aspect-[3/4] overflow-hidden bg-surface">
+        <Reveal key={m.name} delay={0.06 * (i + 1)} className="group flex overflow-hidden rounded-2xl border border-line bg-white md:block md:rounded-3xl lg:col-span-2">
+          <div className="relative aspect-[3/4] w-28 shrink-0 overflow-hidden bg-surface sm:w-36 md:w-auto">
             <Image
               src={m.image}
               alt={m.name}
               fill
-              sizes="(min-width: 1024px) 17vw, (min-width: 768px) 33vw, 100vw"
+              sizes="(min-width: 1024px) 17vw, (min-width: 768px) 33vw, 150px"
               placeholder="blur"
               className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
             />
           </div>
-          <div className="p-5">
+          <div className="flex flex-col justify-center p-5">
             <p className="font-semibold leading-snug text-ink">{m.name}</p>
             <p className="mt-1 text-sm leading-snug text-muted-foreground">{m.note}</p>
           </div>

@@ -17,21 +17,21 @@ export default function ContactPage() {
   return (
     <section className="relative overflow-hidden bg-surface">
       <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_60%)]" />
-      <div className="container-x relative grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
+      <div className="container-x relative grid gap-10 py-12 md:gap-12 md:py-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <Reveal>
             <p className="eyebrow">Contact</p>
-            <h1 className="mt-5 text-5xl leading-[1.02] font-extrabold tracking-[-0.035em] text-ink md:text-6xl">
-              Let&apos;s talk about
-              <br />
+            <h1 className="mt-5 text-[2.5rem] leading-[1.04] font-extrabold tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl">
+              Let&apos;s talk about{" "}
+              <br className="hidden sm:block" />
               <span className="text-brand">your specification.</span>
             </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
               Send us sizes, quantities, standards or a drawing. Our engineers reply within one business day.
             </p>
           </Reveal>
 
-          <div className="mt-10 space-y-3">
+          <div className="mt-8 space-y-3 sm:mt-10">
             <InfoRow icon={Phone} title="Call">
               {COMPANY.phones.map((p) => (
                 <a key={p.href} href={p.href} className="block font-semibold text-ink hover:text-brand">
@@ -43,7 +43,7 @@ export default function ContactPage() {
               {COMPANY.emails.map((e) => (
                 <a key={e.href} href={e.href} className="block hover:text-brand">
                   <span className="font-semibold text-ink">{e.label}</span>
-                  <span className="ml-2 text-xs text-muted-foreground">{e.purpose}</span>
+                  <span className="block text-xs text-muted-foreground sm:ml-2 sm:inline">{e.purpose}</span>
                 </a>
               ))}
             </InfoRow>
@@ -64,10 +64,10 @@ export default function ContactPage() {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-7">
-          <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_40px_80px_-40px_rgb(11_26_42/0.25)] md:p-10">
+          <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_40px_80px_-40px_rgb(11_26_42/0.25)] sm:rounded-[2rem] sm:p-6 md:p-10">
             <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Request a quote</p>
             <h2 className="mt-2 text-2xl font-bold text-ink">Tell us what you need</h2>
-            <div className="mt-8">
+            <div className="mt-6 sm:mt-8">
               <Suspense fallback={null}>
                 <ContactForm products={options} />
               </Suspense>
@@ -81,7 +81,7 @@ export default function ContactPage() {
 
 function InfoRow({ icon: Icon, title, children }: { icon: typeof Phone; title: string; children: React.ReactNode }) {
   return (
-    <Reveal className="flex gap-4 rounded-2xl border border-line bg-white p-5">
+    <Reveal className="flex gap-3.5 rounded-2xl border border-line bg-white p-4 sm:gap-4 sm:p-5">
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-soft text-brand">
         <Icon className="h-5 w-5" />
       </span>

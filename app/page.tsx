@@ -89,7 +89,7 @@ function Hero() {
                 components, made in Sanand, Gujarat to AWWA, ASTM, EN, IS and UL standards.
               </p>
             </Reveal>
-            <Reveal delay={0.15} className="mt-9 flex flex-wrap gap-3">
+            <Reveal delay={0.15} className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
               <ButtonLink href="/products" variant="lime" size="lg" arrow>
                 Explore products
               </ButtonLink>
@@ -136,15 +136,15 @@ function Hero() {
           </Reveal>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 border-t border-white/10 md:mt-24 md:grid-cols-4">
+        <dl className="mt-12 grid grid-cols-2 border-t border-white/10 md:mt-24 md:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal
               key={s.label}
               delay={0.25 + i * 0.05}
-              className="border-white/10 py-6 pr-4 odd:border-r md:border-r md:pl-6 md:first:pl-0 md:last:border-r-0"
+              className="border-white/10 py-5 pr-4 odd:border-r even:pl-5 md:border-r md:py-6 md:pl-6 md:first:pl-0 md:last:border-r-0 [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:border-t-0"
             >
               <dt className="sr-only">{s.label}</dt>
-              <dd className="text-3xl font-bold tracking-tight md:text-4xl">{s.value}</dd>
+              <dd className="text-[1.7rem] font-bold tracking-tight sm:text-3xl md:text-4xl">{s.value}</dd>
               <dd className="mt-1 text-sm text-white/55">{s.label}</dd>
             </Reveal>
           ))}
@@ -190,7 +190,7 @@ function Range() {
           </p>
           <h2 className="mt-4 text-2xl font-bold text-ink md:text-3xl">A complete range, from MJ gaskets to silicone plugs.</h2>
         </Reveal>
-        <Reveal delay={0.05}>
+        <Reveal delay={0.05} className="hidden md:block">
           <p className="text-sm text-muted-foreground">Hover to pause</p>
         </Reveal>
       </div>
@@ -210,9 +210,9 @@ function WhoWeAre() {
   ];
   return (
     <section className="section-pad">
-      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-20">
+      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-20">
         <Reveal className="relative self-start lg:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[4/5]">
             <Image
               src={oRings}
               alt="Moulded rubber O-rings"
@@ -223,7 +223,7 @@ function WhoWeAre() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
           </div>
-          <div className="absolute -right-4 -bottom-6 max-w-[16rem] rounded-2xl border border-line bg-white p-5 shadow-[0_30px_60px_-30px_rgb(11_26_42/0.45)] md:-right-8">
+          <div className="relative mx-4 -mt-12 rounded-2xl border border-line bg-white p-5 shadow-[0_30px_60px_-30px_rgb(11_26_42/0.45)] sm:absolute sm:-right-4 sm:-bottom-6 sm:mx-0 sm:mt-0 sm:max-w-[16rem] md:-right-8">
             <span className="brand-rule" />
             <p className="mt-3 text-sm leading-relaxed text-ink">
               <span className="font-semibold">Established by young, dynamic &amp; professional engineers:</span> rubber
@@ -245,9 +245,9 @@ function WhoWeAre() {
               </>
             }
           />
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
+          <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 md:mt-12">
             {capabilities.map(({ icon: Icon, title, text }, i) => (
-              <Reveal as="li" key={title} delay={i * 0.05} className="bg-white p-6">
+              <Reveal as="li" key={title} delay={i * 0.05} className="bg-white p-5 sm:p-6">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-soft text-brand">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -321,13 +321,13 @@ function Applications() {
           align="center"
           lead="From municipal water networks to elevator shafts and bridge bearings."
         />
-        <ul className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-10 grid grid-cols-2 gap-px md:mt-14 overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
           {apps.map(({ icon: Icon, name }, i) => (
             <Reveal
               as="li"
               key={name}
               delay={i * 0.03}
-              className="group flex flex-col items-start gap-6 bg-white p-6 transition-colors duration-300 hover:bg-sky-soft/60 md:p-7"
+              className="group flex flex-col items-start gap-4 bg-white p-5 transition-colors duration-300 hover:bg-sky-soft/60 sm:gap-6 md:p-7"
             >
               <Icon className="h-6 w-6 text-brand transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={1.6} />
               <p className="text-sm font-semibold text-ink md:text-base">{name}</p>
