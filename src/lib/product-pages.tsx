@@ -1,5 +1,8 @@
-import { IMAGES } from "./site-assets";
-import type { ProductSection } from "@/components/site/ProductPage";
+import { IMAGES, PRODUCT_CATALOG } from "./site-assets";
+import type { ProductSection } from "@/components/site/ProductSections";
+
+const catalogImage = (slug: string): string =>
+  PRODUCT_CATALOG.find((p) => p.slug === slug)?.image ?? IMAGES.productHero.oRing;
 
 export type ProductPageData = {
   slug: string;
@@ -357,7 +360,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Industrial vibration isolation pads for machinery and equipment protection.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("anti-vibration-pads"),
     sections: [
       {
         heading: "Product Introduction",
@@ -418,7 +421,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Impact absorption and protective rubber bumpers for industrial applications.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("rubber-bumpers"),
     sections: [
       {
         heading: "Product Introduction",
@@ -477,55 +480,91 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Custom molded rubber components for diverse industrial applications.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("rubber-molded-parts"),
     sections: [
       {
-        heading: "Product Introduction",
+        heading: "PRODUCT INTRODUCTION",
         body: (
           <p>
-            Custom molded rubber parts are engineered components manufactured to
-            precise specifications for unique industrial applications. Our
-            advanced molding capabilities allow us to create complex shapes and
-            integrated functionality.
+            Rubber Molded Parts are essential components used in a variety of industries,
+            including automotive, industrial, medical, and consumer applications. These parts
+            are manufactured through precision molding techniques, ensuring high-quality,
+            durable, and flexible products. They offer excellent resistance to wear, impact,
+            and extreme environmental conditions, making them suitable for demanding
+            applications. With a wide range of customization options available, they can be
+            tailored to meet specific design and functional requirements.
           </p>
         ),
       },
       {
-        heading: "Precision Molding",
+        heading: "What makes our Rubber Molded Parts so useful?",
         body: (
           <p>
-            State-of-the-art molding equipment ensures consistent quality, tight
-            tolerances, and repeatable production of complex rubber components.
+            Our Rubber Molded Parts provide exceptional performance by offering superior
+            durability, flexibility, and resistance to harsh chemicals, high temperatures, and
+            mechanical stress. These parts ensure a tight seal, reduce vibrations, and enhance
+            the efficiency of machinery and equipment. They are designed to withstand prolonged
+            exposure to challenging conditions without losing their shape or functionality. With
+            a variety of material options available, including natural rubber, silicone,
+            nitrile, and EPDM, our molded parts can be customized to meet specific industrial
+            requirements. Their ease of installation and maintenance makes them a cost-effective
+            solution for businesses looking for reliable and long-lasting rubber components.
+            Additionally, our rubber molded parts are designed with precision to ensure a perfect
+            fit, reducing downtime and improving overall equipment performance.
           </p>
         ),
       },
       {
-        heading: "Material Selection",
+        heading: "Standard Series Rubber Molded Parts",
         body: (
           <p>
-            Choose from a wide range of rubber compounds including natural
-            rubber, synthetic rubber, EPDM, Silicone, and specialized elastomers
-            for specific applications.
+            Our Standard Series Rubber Molded Parts are designed for general-purpose
+            applications, offering dependable performance at an economical price. These parts
+            are manufactured using high-quality rubber compounds, making them suitable for
+            everyday industrial, automotive, and consumer applications. They provide excellent
+            wear resistance and ensure a secure fit for standard machinery and equipment. The
+            Standard Series is ideal for applications that require moderate durability and
+            flexibility, providing consistent performance in various operational conditions.
           </p>
         ),
       },
       {
-        heading: "Design Support",
+        heading: "Premium Series Rubber Molded Parts",
         body: (
           <p>
-            Our engineering team provides design consultation to optimize part
-            functionality, manufacturability, and cost-effectiveness.
+            For advanced applications, our Premium Series Rubber Molded Parts are engineered
+            with specialized rubber compounds to deliver enhanced durability, resilience, and
+            precision. These high-performance parts are ideal for critical applications where
+            superior sealing, shock absorption, and chemical resistance are required. Designed
+            for demanding environments, they provide long-lasting performance in extreme
+            conditions. Our premium series undergoes advanced testing and strict quality control
+            processes to ensure optimal functionality, even in high-stress applications such as
+            heavy machinery, aerospace, and high-temperature environments.
           </p>
         ),
       },
       {
-        heading: "Production Capabilities",
+        heading: "What makes our Rubber Molded Parts your top choice?",
         body: (
-          <p>
-            From prototyping to high-volume production, we handle all aspects of
-            custom rubber part manufacturing with consistent quality and
-            delivery.
-          </p>
+          <>
+            <p>
+              As a leading manufacturer and exporter of high-quality Rubber Molded Parts, we are
+              committed to delivering precision-engineered solutions that meet the highest
+              industry standards. Our products undergo rigorous testing to ensure superior
+              quality, durability, and performance. We employ advanced manufacturing techniques,
+              including compression, transfer, and injection molding, to create products that
+              meet diverse industry demands.
+            </p>
+            <p>
+              Our Rubber Molded Parts are trusted by industries worldwide for their reliability,
+              efficiency, and long service life. Whether for general-purpose use or specialized
+              applications, our molded parts provide an excellent solution for ensuring optimal
+              performance, durability, and cost-effectiveness across a wide range of industries.
+              With a dedicated research and development team, we continue to innovate and improve
+              our product offerings, ensuring that our customers receive cutting-edge solutions
+              that enhance their operational efficiency and safety.
+            </p>
+          </>
         ),
       },
     ],
@@ -536,7 +575,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Comprehensive rubber sealing solutions for fluid and gas containment.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("rubber-seals"),
     sections: [
       {
         heading: "Product Introduction",
@@ -594,112 +633,92 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Vibration isolation and damping rubber mounts for equipment installation.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("rubber-mounting"),
     sections: [
       {
-        heading: "Product Introduction",
+        heading: "PRODUCT INTRODUCTION",
         body: (
           <p>
-            Rubber mounts provide vibration isolation and damping for equipment
-            installation. These components reduce vibration transmission to
-            supporting structures while protecting sensitive equipment.
+            Rubber Mountings are essential components used in a variety of industries,
+            including automotive, industrial, machinery, and construction applications. These
+            mountings are designed to absorb vibrations, reduce noise, and enhance the stability
+            of equipment. Manufactured using high-quality rubber compounds, they provide
+            exceptional durability, flexibility, and resistance to wear, impact, and
+            environmental factors. With a wide range of customization options available, they
+            can be tailored to meet specific design and functional requirements.
           </p>
         ),
       },
       {
-        heading: "Vibration Damping",
+        heading: "What makes our Rubber Mountings so useful?",
         body: (
           <p>
-            Our rubber mounts effectively dampen vibrations across frequencies
-            important for most industrial equipment, reducing noise and
-            improving operational stability.
+            Our Rubber Mountings provide superior performance by effectively isolating
+            vibrations, reducing noise levels, and preventing structural damage in machinery and
+            equipment. These mountings are engineered to withstand heavy loads, extreme
+            temperatures, and exposure to harsh chemicals without compromising their structural
+            integrity. Their high elasticity and damping properties make them ideal for
+            minimizing shock and enhancing equipment longevity. Our mountings are available in
+            various materials, including natural rubber, neoprene, and EPDM, to meet diverse
+            industrial needs. Designed for easy installation and maintenance, they offer a
+            cost-effective solution for improving operational efficiency and ensuring optimal
+            equipment performance.
           </p>
         ),
       },
       {
-        heading: "Load Ratings",
+        heading: "Standard Series Rubber Mountings",
         body: (
           <p>
-            Available in multiple sizes and stiffness ratings to match specific
-            equipment loads and vibration frequency requirements.
+            Our Standard Series Rubber Mountings are designed for general-purpose applications,
+            offering reliable vibration isolation and noise reduction at an economical price.
+            Manufactured using high-quality rubber compounds, these mountings provide excellent
+            durability and flexibility. They are ideal for standard machinery, HVAC systems, and
+            automotive applications where moderate vibration control is required. The Standard
+            Series ensures consistent performance across various operational conditions, making
+            them a dependable choice for everyday industrial needs.
           </p>
         ),
       },
       {
-        heading: "Installation",
+        heading: "Premium Series Rubber Mountings",
         body: (
           <p>
-            Easy-to-install designs integrate seamlessly with standard equipment
-            mounting systems and industrial frameworks.
+            For advanced applications, our Premium Series Rubber Mountings are engineered with
+            specialized rubber formulations to deliver superior damping, stability, and
+            load-bearing capacity. These high-performance mountings are ideal for demanding
+            environments such as heavy machinery, power generation equipment, and high-speed
+            industrial applications. Designed to provide long-lasting performance, they offer
+            enhanced resistance to extreme conditions, including high temperatures, oil exposure,
+            and continuous mechanical stress. Our premium series undergoes rigorous quality
+            testing to ensure optimal functionality and durability, making them the preferred
+            choice for critical applications requiring maximum vibration control and structural
+            protection.
           </p>
         ),
       },
       {
-        heading: "Longevity",
+        heading: "What makes our Rubber Mountings your top choice?",
         body: (
-          <p>
-            Durable rubber compounds withstand extended service life even in
-            demanding industrial environments with continuous vibration and
-            environmental exposure.
-          </p>
-        ),
-      },
-    ],
-  },
-  {
-    slug: "rubber-profile",
-    title: "Rubber Profile",
-    description:
-      "Extruded rubber profiles for various sealing and protection applications.",
-    heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.rubberProfile,
-    sections: [
-      {
-        heading: "Product Introduction",
-        body: (
-          <p>
-            Rubber profiles are extruded components with consistent
-            cross-sections, designed for sealing, weatherproofing, and
-            protection applications across multiple industries.
-          </p>
-        ),
-      },
-      {
-        heading: "Extrusion Capabilities",
-        body: (
-          <p>
-            Our advanced extrusion equipment produces profiles with precise
-            dimensional tolerance and excellent surface finish.
-          </p>
-        ),
-      },
-      {
-        heading: "Common Applications",
-        body: (
-          <p>
-            Used for door weatherstripping, window gaskets, industrial sealing,
-            and protective edging in automotive, construction, and manufacturing
-            industries.
-          </p>
-        ),
-      },
-      {
-        heading: "Material Options",
-        body: (
-          <p>
-            Available in EPDM, silicone, natural rubber, and specialized
-            compounds for specific environmental and chemical resistance
-            requirements.
-          </p>
-        ),
-      },
-      {
-        heading: "Custom Profiles",
-        body: (
-          <p>
-            We design and extrude custom profiles for unique applications,
-            including complex cross-sections and integrated functionality.
-          </p>
+          <>
+            <p>
+              As a leading manufacturer and exporter of high-quality Rubber Mountings, we are
+              committed to delivering precision-engineered solutions that meet the highest
+              industry standards. Our mountings undergo extensive testing to ensure superior
+              quality, durability, and performance. We utilize advanced manufacturing techniques,
+              including compression and injection molding, to produce mountings that meet diverse
+              industry requirements.
+            </p>
+            <p>
+              Our Rubber Mountings are trusted by industries worldwide for their reliability,
+              efficiency, and long service life. Whether for general-purpose use or specialized
+              applications, our mountings provide an excellent solution for reducing vibrations,
+              noise, and structural stress. With a dedicated research and development team, we
+              continue to innovate and improve our product offerings, ensuring that our customers
+              receive cutting-edge solutions that enhance equipment stability and operational
+              efficiency.
+            </p>
+          </>
         ),
       },
     ],
@@ -709,7 +728,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     title: "Push In Gasket",
     description: "Slip-fit gaskets for quick and easy pipe joint assembly.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("push-in-gasket"),
     sections: [
       {
         heading: "Product Introduction",
@@ -766,7 +785,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     title: "PVC Joint Gasket",
     description: "Specialized gaskets designed for PVC pipe joint sealing.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("pvc-joint-gasket"),
     sections: [
       {
         heading: "Product Introduction",
@@ -822,7 +841,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Gaskets for connecting different pipe materials and standards.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("transition-gaskets"),
     sections: [
       {
         heading: "Product Introduction",
@@ -880,7 +899,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Traditional vitrified clay pipe products for drainage and sewerage applications.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("vitrified-clay-pipes"),
     sections: [
       {
         heading: "Product Introduction",
@@ -935,12 +954,12 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     ],
   },
   {
-    slug: "belowa",
+    slug: "bellows",
     title: "Bellows",
     description:
       "Flexible bellows for vibration isolation and expansion compensation.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("bellows"),
     sections: [
       {
         heading: "Product Introduction",
@@ -996,7 +1015,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Industrial conveyor belt materials for bulk material handling.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("conveyor-belt-sheet"),
     sections: [
       {
         heading: "Product Introduction",
@@ -1052,7 +1071,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Protective dust covers for equipment and component protection.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("dust-covers"),
     sections: [
       {
         heading: "Product Introduction",
@@ -1110,7 +1129,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Weather-resistant EPDM rubber strips for sealing and weatherproofing.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("epdm-strips"),
     sections: [
       {
         heading: "Product Introduction",
@@ -1166,7 +1185,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Industrial rubber floor mats for safety and comfort in work environments.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("floor-mats"),
     sections: [
       {
         heading: "Product Introduction",
@@ -1224,7 +1243,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Vehicle mud flaps for spray suppression and road debris protection.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("mud-flaps"),
     sections: [
       {
         heading: "Product Introduction",
@@ -1280,7 +1299,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     description:
       "Specialized sealing components for solar panel and renewable energy applications.",
     heroImage: IMAGES.productBanner,
-    introImage: IMAGES.productHero.oRing,
+    introImage: catalogImage("silicon-solar-ring"),
     sections: [
       {
         heading: "Product Introduction",

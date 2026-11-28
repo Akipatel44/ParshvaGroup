@@ -1,0 +1,230 @@
+import Link from "next/link";
+import Image from "next/image";
+import type { ComponentProps, ReactNode } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Reveal } from "./Reveal";
+import { CATEGORY_BY_ID, sizeRange, type Product } from "@/lib/catalog";
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+
+type ButtonVariant = "primary" | "lime" | "outline" | "outline-light" | "ghost";
+
+const BUTTON_STYLES: Record<ButtonVariant, string> = {
+  primary:
+    "bg-brand text-white shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_8px_24px_-10px_rgb(5_103_174/0.7)] hover:bg-brand-700",
+  lime: "bg-lime text-ink hover:bg-[#b5cf45] shadow-[0_8px_24px_-12px_rgb(168_196_49/0.9)]",
+  outline: "border border-ink/15 bg-white text-ink hover:border-ink/30 hover:bg-surface",
+  "outline-light": "border border-white/25 text-white hover:bg-white/10 hover:border-white/40",
+  ghost: "text-ink hover:text-brand",
+};
+
+export function ButtonLink({
+  href,
+  variant = "primary",
+  size = "md",
+  arrow = false,
+  className,
+  children,
+  ...rest
+}: {
+  href: string;
+  variant?: ButtonVariant;
+  size?: "md" | "lg";
+  arrow?: boolean;
+  className?: string;
+  children: ReactNode;
+} & Omit<ComponentProps<typeof Link>, "href" | "className" | "children">) {
+  const external = /^(tel:|mailto:|https?:)/.test(href);
+  const classes = cn(
+    "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-out-expo",
+    size === "md" ? "h-11 px-5 text-sm" : "h-13 px-7 text-[0.95rem]",
+    BUTTON_STYLES[variant],
+    className,
+  );
+  const inner = (
+    <>
+      {children}
+      {arrow && (
+        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+      )}
+    </>
+  );
+  if (external) {
+    return (
+      <a href={href} className={classes}>
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={classes} {...rest}>
+      {inner}
+    </Link>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Section heading                                                     */
+/* ------------------------------------------------------------------ */
+
+export function SectionHeading({
+  index,
+  eyebrow,
+  title,
+  lead,
+  align = "left",
+  tone = "light",
+  action,
+  className,
+}: {
+  index?: string;
+  eyebrow: string;
+  title: ReactNode;
+  lead?: ReactNode;
+  align?: "left" | "center";
+  tone?: "light" | "dark";
+  action?: ReactNode;
+  className?: string;
+}) {
+  const dark = tone === "dark";
+  return (
+    <div
+      className={cn(
+        "flex flex-col gap-8",
+        align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
+        className,
+      )}
+    >
+      <Reveal className={cn("max-w-2xl", align === "center" && "mx-auto")}>
+        <p className={cn("eyebrow flex items-center gap-3", align === "center" && "justify-center", dark && "text-sky")}>
+          {index && <span className={dark ? "text-white/40" : "text-ink/35"}>{index}</span>}
+          <span className="h-px w-6 bg-current opacity-50" aria-hidden />
+          {eyebrow}
+        </p>
+        <h2
+          className={cn(
+            "mt-5 text-[2rem] leading-[1.08] font-bold md:text-5xl",
+            dark ? "text-white" : "text-ink",
+          )}
+        >
+          {title}
+        </h2>
+        {lead && (
+          <p className={cn("mt-5 text-base leading-relaxed md:text-lg", dark ? "text-white/65" : "text-muted-foreground")}>
+            {lead}
+          </p>
+        )}
+      </Reveal>
+      {action && <Reveal delay={0.1}>{action}</Reveal>}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Product card                                                        */
+/* ------------------------------------------------------------------ */
+
+export function ProductImage({
+  product,
+  className,
+  sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw",
+  priority,
+}: {
+  product: Product;
+  className?: string;
+  sizes?: string;
+  priority?: boolean;
+}) {
+  const shared = "object-contain mix-blend-multiply";
+  if (product.kind === "spec") {
+    return (
+      <Image
+        src={product.image}
+        alt={product.name}
+        sizes={sizes}
+        priority={priority}
+        className={cn(shared, className)}
+      />
+    );
+  }
+  return (
+    <Image
+      src={product.image}
+      alt={product.name}
+      width={600}
+      height={600}
+      sizes={sizes}
+      priority={priority}
+      className={cn(shared, className)}
+    />
+  );
+}
+
+export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+  const range = sizeRange(product);
+  const label = product.kind === "spec" ? product.family : CATEGORY_BY_ID[product.category].name;
+  return (
+    <Reveal delay={Math.min(index, 6) * 0.05} className="h-full">
+      <Link
+        href={`/${product.slug}`}
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_48px_-24px_rgb(11_26_42/0.28)]"
+      >
+        <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-surface p-8">
+          <ProductImage
+            product={product}
+            className="h-full max-h-44 w-auto max-w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]"
+          />
+          {range && (
+            <span className="absolute top-3 left-3 rounded-full border border-line bg-white/90 px-2.5 py-1 font-mono text-[0.68rem] font-medium text-ink-soft backdrop-blur">
+              {range}
+            </span>
+          )}
+          <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink opacity-0 shadow-sm transition-all duration-300 group-hover:opacity-100">
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
+        </div>
+        <div className="flex flex-1 flex-col gap-1.5 border-t border-line p-5">
+          <p className="font-mono text-[0.68rem] tracking-wider text-muted-foreground uppercase">{label}</p>
+          <h3 className="text-base leading-snug font-semibold text-ink transition-colors group-hover:text-brand">
+            {product.name}
+          </h3>
+        </div>
+      </Link>
+    </Reveal>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Chips                                                               */
+/* ------------------------------------------------------------------ */
+
+export function Chip({
+  children,
+  tone = "neutral",
+  className,
+}: {
+  children: ReactNode;
+  tone?: "neutral" | "blue" | "lime" | "dark";
+  className?: string;
+}) {
+  const tones = {
+    neutral: "border-line bg-white text-ink-soft",
+    blue: "border-brand/15 bg-sky-soft text-brand-800",
+    lime: "border-lime/30 bg-lime-soft text-[#55660f]",
+    dark: "border-white/12 bg-white/5 text-white/80",
+  };
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full border px-3 py-1 font-mono text-[0.72rem] font-medium",
+        tones[tone],
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}

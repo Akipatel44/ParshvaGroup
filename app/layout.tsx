@@ -1,53 +1,66 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { MotionProvider } from "@/components/site/Reveal";
+import { navData } from "@/lib/catalog";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "500"], display: "swap" });
+
+const description =
+  "Parshva Group manufactures precision rubber gaskets for ductile iron, PVC and fire-protection pipelines, plus vibration-control components, to AWWA, ASTM, EN, IS and UL standards. Sanand, Ahmedabad, India.";
 
 export const metadata: Metadata = {
-  title: "Parshva Group — Premium Rubber Products Manufacturer",
-  description:
-    "A factory with absolute high quality. Parshva manufactures rubber profiles, silicone gaskets, O-rings & mechanical gaskets to international standards.",
+  metadataBase: new URL("https://parshvagroup.com"),
+  title: {
+    default: "Parshva Group | Driven by Innovation, Defined by Quality",
+    template: "%s | Parshva Group",
+  },
+  description,
   openGraph: {
-    title: "Parshva Group — Premium Rubber Products",
-    description:
-      "A factory with absolute high quality. Parshva manufactures rubber profiles, silicone gaskets, O-rings & mechanical gaskets to international standards.",
+    title: "Parshva Group | Precision rubber gaskets & seals",
+    description,
     type: "website",
-    images: [
-      {
-        url: "https://storage.googleapis.com/gpt-engineer-file-uploads/jNmGaDhGGIWakp41DULOMMYtyOt1/social-images/social-1777378055408-1.webp",
-        width: 1200,
-        height: 630,
-      },
-    ],
+    siteName: "Parshva Group",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parshva Group — Premium Rubber Products",
-    description:
-      "A factory with absolute high quality. Parshva manufactures rubber profiles, silicone gaskets, O-rings & mechanical gaskets to international standards.",
-    images: [
-      "https://storage.googleapis.com/gpt-engineer-file-uploads/jNmGaDhGGIWakp41DULOMMYtyOt1/social-images/social-1777378055408-1.webp",
-    ],
+    title: "Parshva Group | Precision rubber gaskets & seals",
+    description,
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#06141B",
+  themeColor: "#ffffff",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="bg-background">
-      <body className="flex min-h-screen flex-col bg-background text-foreground antialiased">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${mono.variable}`}>
+      <body className="flex min-h-screen flex-col bg-background text-foreground">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <Header nav={navData()} />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -1,0 +1,118 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Reveal } from "@/components/site/Reveal";
+import { ProductCard } from "@/components/site/ui";
+import { CATEGORIES, PRODUCT_RANGE, PRODUCTS, productsIn } from "@/lib/catalog";
+
+export const metadata: Metadata = {
+  title: "Product catalogue",
+  description:
+    "Ductile iron, PVC and fire-protection pipe gaskets, vibration and motion control components, and a wider range of rubber profiles, mouldings and industrial rubber products.",
+};
+
+export default function ProductsPage() {
+  return (
+    <>
+      <section className="relative overflow-hidden border-b border-line bg-surface">
+        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
+        <div className="container-x relative pt-16 pb-12 md:pt-24 md:pb-16">
+          <Reveal>
+            <p className="eyebrow">Product catalogue</p>
+            <h1 className="mt-5 max-w-3xl text-5xl leading-[1.02] font-extrabold tracking-[-0.035em] text-ink md:text-7xl">
+              {PRODUCTS.length} products.
+              <br />
+              <span className="text-brand">One standard of quality.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Engineered pipe gaskets and motion-control components, backed by a wider range of rubber profiles,
+              mouldings and industrial rubber goods.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Sticky category nav */}
+      <div className="sticky top-16 z-30 border-b border-line bg-white/90 backdrop-blur-xl md:top-[4.5rem]">
+        <nav aria-label="Categories" className="container-x flex gap-1.5 overflow-x-auto py-3 no-scrollbar">
+          {CATEGORIES.map((c) => (
+            <a
+              key={c.id}
+              href={`#${c.id}`}
+              className="shrink-0 rounded-full border border-line px-4 py-2 text-sm font-medium whitespace-nowrap text-ink-soft transition-colors hover:border-brand/30 hover:text-ink"
+            >
+              {c.name}
+              <span className="ml-2 font-mono text-[0.7rem] text-ink/35">{productsIn(c.id).length}</span>
+            </a>
+          ))}
+          <a
+            href="#range"
+            className="shrink-0 rounded-full border border-line px-4 py-2 text-sm font-medium whitespace-nowrap text-ink-soft transition-colors hover:border-brand/30 hover:text-ink"
+          >
+            Full range
+          </a>
+        </nav>
+      </div>
+
+      <div className="container-x space-y-24 py-16 md:space-y-32 md:py-24">
+        {CATEGORIES.map((c, ci) => {
+          const items = productsIn(c.id);
+          return (
+            <section key={c.id} id={c.id} className="scroll-mt-36">
+              <Reveal className="grid gap-4 border-b border-line pb-8 md:grid-cols-12 md:items-end">
+                <div className="md:col-span-7">
+                  <p className="font-mono text-xs text-ink/40">
+                    {String(ci + 1).padStart(2, "0")} · {c.core ? "Engineered line" : "Wider range"}
+                  </p>
+                  <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">{c.name}</h2>
+                </div>
+                <p className="text-[0.95rem] leading-relaxed text-muted-foreground md:col-span-5">{c.description}</p>
+              </Reveal>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {items.map((p, i) => (
+                  <ProductCard key={p.slug} product={p} index={i} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+
+        <section id="range" className="scroll-mt-36">
+          <Reveal className="grid gap-4 border-b border-line pb-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <p className="font-mono text-xs text-ink/40">Also manufactured</p>
+              <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">The full range</h2>
+            </div>
+            <p className="text-[0.95rem] leading-relaxed text-muted-foreground md:col-span-5">
+              Beyond the lines above we produce washers, grommets, pressure cooker rings, RCC pipe rings, automotive
+              parts and more. Ask us about your component.
+            </p>
+          </Reveal>
+          <ul className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-7">
+            {PRODUCT_RANGE.map((item, i) => {
+              const inner = (
+                <>
+                  <span className="flex h-24 items-center justify-center">
+                    <Image src={item.image} alt="" sizes="140px" className="max-h-20 w-auto object-contain mix-blend-multiply" />
+                  </span>
+                  <span className="mt-3 block text-center text-xs font-medium text-ink">{item.name}</span>
+                </>
+              );
+              return (
+                <Reveal as="li" key={item.name} delay={(i % 7) * 0.03} className="bg-white">
+                  {item.href ? (
+                    <Link href={item.href} className="block h-full p-5 transition-colors hover:bg-sky-soft/50">
+                      {inner}
+                    </Link>
+                  ) : (
+                    <div className="h-full p-5">{inner}</div>
+                  )}
+                </Reveal>
+              );
+            })}
+          </ul>
+        </section>
+      </div>
+    </>
+  );
+}

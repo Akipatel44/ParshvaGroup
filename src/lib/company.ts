@@ -1,0 +1,73 @@
+import type { StaticImageData } from "next/image";
+import nsf from "@/assets/certs/nsf.png";
+import bis from "@/assets/certs/bis.png";
+import isi from "@/assets/certs/isi.png";
+import ul from "@/assets/certs/ul.png";
+import wras from "@/assets/certs/wras.png";
+
+export const COMPANY = {
+  name: "Parshva Group",
+  legalName: "Parshva Rubber Products Pvt Ltd",
+  tagline: ["Driven by innovation.", "Defined by quality."] as const,
+  website: "www.parshvagroup.com",
+  address: {
+    lines: ["Plot No. E-246, Bol GIDC", "Sanand, Ahmedabad – 382 210", "Gujarat, India"],
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Plot+E-246+Bol+GIDC+Sanand+Ahmedabad+382210",
+  },
+  phones: [
+    { label: "+91 90335 15515", href: "tel:+919033515515" },
+    { label: "+91 90162 50960", href: "tel:+919016250960" },
+  ],
+  emails: [
+    { label: "sales@parshvagroup.com", href: "mailto:sales@parshvagroup.com", purpose: "Sales & quotations" },
+    { label: "info@parshvagroup.com", href: "mailto:info@parshvagroup.com", purpose: "General enquiries" },
+  ],
+  hours: "Mon – Sat, 9:30 AM – 7:00 PM IST",
+} as const;
+
+export const CERTIFICATIONS: { name: string; detail: string; logo: StaticImageData }[] = [
+  { name: "NSF", detail: "Certified to NSF/ANSI/CAN 61", logo: nsf },
+  { name: "BIS", detail: "Bureau of Indian Standards", logo: bis },
+  { name: "ISI", detail: "ISI mark", logo: isi },
+  { name: "UL", detail: "Underwriters Laboratories", logo: ul },
+  { name: "WRAS", detail: "Water Regulations Advisory Scheme", logo: wras },
+];
+
+/** Standards referenced across the product range, with what each one governs. */
+export const STANDARDS: { code: string; scope: string }[] = [
+  { code: "AWWA C111 / A21.11", scope: "Rubber-gasket joints for ductile-iron pressure pipe and fittings" },
+  { code: "NSF/ANSI/CAN 61", scope: "Drinking-water system components: health effects" },
+  { code: "ASTM F477", scope: "Elastomeric seals (gaskets) for joining plastic pipe" },
+  { code: "EN 681-1", scope: "Vulcanised rubber seals for water and drainage pipe joints" },
+  { code: "FM / UL 213", scope: "Rubber-gasketed fittings for fire-protection service" },
+  { code: "IS 5382", scope: "Rubber sealing rings for gas mains, water mains and sewers" },
+  { code: "ISO 4633", scope: "Joint rings for water supply, drainage and sewerage pipelines" },
+  { code: "BS EN 1337", scope: "Structural bearings" },
+];
+
+export const OTHER_STANDARDS = ["UL 194", "ASTM D2240", "ASTM D2241", "IS 12820"];
+
+export const MATERIALS = ["EPDM", "SBR", "Neoprene", "Nitrile", "Chlorobutyl", "Silicone"];
+
+export const VALUES: { title: string; body: string }[] = [
+  {
+    title: "Vision",
+    body: "To achieve global recognition and supply by keeping employees highly motivated, healthy and together, with clear and concise direction aligned with company goals.",
+  },
+  {
+    title: "Mission",
+    body: "To provide best-in-class products to domestic and international customers at appropriate cost by enhancing PQCDSME.",
+  },
+  {
+    title: "Quality Policy",
+    body: "We are pledged to make quality products that follow international standards and delight customers.",
+  },
+  {
+    title: "Human Resource Policy",
+    body: "Our workforce is the key business driver. We keep them highly motivated with competitive remuneration, regular training and the utmost health care.",
+  },
+  {
+    title: "Marketing Policy",
+    body: "We provide cost-effective, top-quality services with swift response and faster service, beyond customer expectations.",
+  },
+];
