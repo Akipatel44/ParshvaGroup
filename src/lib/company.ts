@@ -71,3 +71,12 @@ export const VALUES: { title: string; body: string }[] = [
     body: "We provide cost-effective, top-quality services with swift response and faster service, beyond customer expectations.",
   },
 ];
+
+/** The downloadable product catalogue (served from /public/downloads). */
+export const CATALOGUE = {
+  href: "/downloads/parshva-group-product-catalogue.pdf",
+  /** Filename the visitor's browser saves it as. */
+  fileName: "Parshva-Group-Product-Catalogue.pdf",
+  size: "2.8 MB",
+  pages: 13,
+} as const;

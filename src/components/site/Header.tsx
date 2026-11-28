@@ -5,15 +5,16 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Download, Mail, Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CategoryId, NavCategory, NavItem } from "@/lib/catalog";
-import { COMPANY } from "@/lib/company";
+import { CATALOGUE, COMPANY } from "@/lib/company";
 import logo from "@/assets/brand/parshva-logo.svg";
 
 const LINKS = [
   { href: "/about", label: "About" },
   { href: "/about#infrastructure", label: "Infrastructure" },
+  { href: "/certifications", label: "Certifications" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -251,12 +252,22 @@ function MegaMenu({
             <p className="mt-5 text-lg leading-snug font-semibold">{category.tagline}</p>
             <p className="mt-3 text-sm leading-relaxed text-white/60">{category.description}</p>
           </div>
-          <Link
-            href="/products"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-lime hover:underline"
-          >
-            Full product catalogue <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-6 space-y-3">
+            <a
+              href={CATALOGUE.href}
+              download={CATALOGUE.fileName}
+              className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.08] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.14]"
+            >
+              <span>
+                Download catalogue
+                <span className="block font-mono text-[0.68rem] font-normal text-white/50">PDF · {CATALOGUE.size}</span>
+              </span>
+              <Download className="h-4 w-4 text-lime" />
+            </a>
+            <Link href="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-lime hover:underline">
+              All products <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
@@ -270,6 +281,7 @@ const MAIN_LINKS = [
   { href: "/products", label: "Products" },
   { href: "/about", label: "About" },
   { href: "/about#infrastructure", label: "Infrastructure" },
+  { href: "/certifications", label: "Certifications" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -342,14 +354,14 @@ function MobileDrawer({
                     href={l.href}
                     onClick={onClose}
                     aria-current={current ? "page" : undefined}
-                    className="group flex items-center gap-4 border-b border-line/70 py-3.5"
+                    className="group flex items-center gap-4 border-b border-line/70 py-3"
                   >
                     <span className={cn("font-mono text-[0.7rem]", current ? "text-lime-strong" : "text-ink/30")}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span
                       className={cn(
-                        "flex-1 text-[1.6rem] leading-none font-bold tracking-tight transition-colors",
+                        "flex-1 text-[1.5rem] leading-none font-bold tracking-tight transition-colors",
                         current ? "text-brand" : "text-ink group-active:text-brand",
                       )}
                     >
@@ -466,6 +478,21 @@ function MobileDrawer({
           transition={{ delay: 0.25, duration: 0.45, ease: DRAWER_EASE }}
           className="shrink-0 space-y-2.5 border-t border-line bg-white/80 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
         >
+          <a
+            href={CATALOGUE.href}
+            download={CATALOGUE.fileName}
+            className="flex items-center justify-between gap-3 rounded-2xl border border-brand/15 bg-sky-soft/70 px-4 py-2.5"
+          >
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-ink">Download catalogue</span>
+              <span className="block font-mono text-[0.65rem] text-muted-foreground">
+                {CATALOGUE.pages} pages · PDF · {CATALOGUE.size}
+              </span>
+            </span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+              <Download className="h-4 w-4" />
+            </span>
+          </a>
           <Link
             href="/contact"
             onClick={onClose}

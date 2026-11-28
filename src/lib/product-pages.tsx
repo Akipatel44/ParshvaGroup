@@ -724,17 +724,17 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     ],
   },
   {
-    slug: "push-in-gasket",
-    title: "Push In Gasket",
+    slug: "push-on-rubber-gasket",
+    title: "Push-On Gasket",
     description: "Slip-fit gaskets for quick and easy pipe joint assembly.",
     heroImage: IMAGES.productBanner,
-    introImage: catalogImage("push-in-gasket"),
+    introImage: catalogImage("push-on-rubber-gasket"),
     sections: [
       {
         heading: "Product Introduction",
         body: (
           <p>
-            Push-in gaskets are designed for quick assembly in slip-fit pipe
+            Push-on gaskets are designed for quick assembly in slip-fit pipe
             connections. These gaskets ensure reliable sealing without the need
             for tools or mechanical fastening.
           </p>
@@ -744,7 +744,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
         heading: "Easy Installation",
         body: (
           <p>
-            Simple push-in design eliminates assembly time and reduces
+            Simple push-on design eliminates assembly time and reduces
             installation errors, making them ideal for high-volume installation
             applications.
           </p>
@@ -754,7 +754,7 @@ export const PRODUCT_PAGES: ProductPageData[] = [
         heading: "Reliable Sealing",
         body: (
           <p>
-            Our push-in gaskets maintain consistent sealing performance despite
+            Our push-on gaskets maintain consistent sealing performance despite
             variations in installation technique, ensuring reliable performance
             in field conditions.
           </p>

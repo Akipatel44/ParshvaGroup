@@ -86,8 +86,8 @@ export const PRODUCT_CATALOG: ProductItem[] = [
     category: "gasket",
   },
   {
-    slug: "push-in-gasket",
-    name: "Push In Gasket",
+    slug: "push-on-rubber-gasket",
+    name: "Push-On Gasket",
     image:
       "https://parshvagroup.com/wp-content/uploads/2025/03/Push-In-Gasket.png",
     category: "gasket",

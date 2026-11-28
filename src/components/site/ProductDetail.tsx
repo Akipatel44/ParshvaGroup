@@ -11,7 +11,7 @@ import {
 } from "@/lib/catalog";
 import { COMPANY } from "@/lib/company";
 import { Reveal } from "./Reveal";
-import { ButtonLink, Chip, ProductCard, ProductImage } from "./ui";
+import { ButtonLink, CatalogueCard, Chip, ProductCard, ProductImage } from "./ui";
 import { ProductSections } from "./ProductSections";
 
 export function ProductDetail({ product }: { product: Product }) {
@@ -323,6 +323,10 @@ function QuoteCard({ product }: { product: Product }) {
           </a>
         </div>
         <p className="relative mt-5 text-center text-xs text-white/40">{COMPANY.hours}</p>
+      </Reveal>
+
+      <Reveal delay={0.1}>
+        <CatalogueCard />
       </Reveal>
     </div>
   );

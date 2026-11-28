@@ -19,19 +19,26 @@ export function CertStrip({ className }: { className?: string }) {
   return (
     <section className={cn("border-b border-line bg-white", className)} aria-label="Certifications">
       <div className="container-x flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between md:py-10">
-        <p className="text-sm leading-snug text-muted-foreground md:max-w-[15rem]">
-          <span className="font-semibold text-ink">Certified &amp; compliant.</span> Compounds and products carry
-          global quality marks.
-        </p>
+        <div className="text-sm leading-snug text-muted-foreground md:max-w-[15rem]">
+          <p>
+            <span className="font-semibold text-ink">Certified &amp; compliant.</span> Compounds and products carry
+            global quality marks.
+          </p>
+          <Link href="/certifications" className="mt-1.5 inline-flex items-center gap-1 font-semibold text-brand hover:underline">
+            View certificates <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
         <ul className="grid grid-cols-5 items-center gap-x-3 sm:gap-x-8 md:gap-x-12">
           {CERTIFICATIONS.map((c) => (
             <li key={c.name} title={c.detail} className="flex justify-center">
+              <Link href="/certifications" aria-label={`${c.detail}: view certificate`} className="flex justify-center">
               <Image
                 src={c.logo}
                 alt={c.detail}
                 sizes="120px"
                 className="h-8 w-auto max-w-full object-contain opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-10 md:h-12"
               />
+              </Link>
             </li>
           ))}
         </ul>
@@ -40,18 +47,40 @@ export function CertStrip({ className }: { className?: string }) {
   );
 }
 
-export function CertGrid() {
+/** Typographic mark for EN 681-1 (a European standard has no logo of its own). */
+function EnStandardMark() {
   return (
-    <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
-      {CERTIFICATIONS.map((c, i) => (
-        <Reveal as="li" key={c.name} delay={i * 0.05} className="flex flex-col items-center justify-between gap-5 bg-white p-5 text-center sm:p-8">
-          <div className="flex h-14 items-center sm:h-20">
-            <Image src={c.logo} alt={c.detail} sizes="160px" className="max-h-14 w-auto max-w-full object-contain sm:max-h-20" />
-          </div>
-          <div>
-            <p className="font-semibold text-ink">{c.name}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{c.detail}</p>
-          </div>
+    <span className="flex h-14 w-14 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand-900 text-white shadow-[0_10px_24px_-12px_rgb(5_103_174/0.8)] sm:h-[4.5rem] sm:w-[4.5rem]">
+      <span className="text-xl leading-none font-extrabold tracking-tight sm:text-2xl">EN</span>
+      <span className="mt-1 font-mono text-[0.6rem] leading-none text-lime sm:text-[0.68rem]">681-1</span>
+    </span>
+  );
+}
+
+export function CertGrid() {
+  const tiles = [
+    ...CERTIFICATIONS.map((c) => ({
+      key: c.name,
+      name: c.name,
+      detail: c.detail,
+      mark: <Image src={c.logo} alt={c.detail} sizes="160px" className="max-h-14 w-auto max-w-full object-contain sm:max-h-20" />,
+    })),
+    { key: "EN 681-1", name: "EN 681-1", detail: "European standard for pipe-joint seals", mark: <EnStandardMark /> },
+  ];
+  return (
+    <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
+      {tiles.map((t, i) => (
+        <Reveal as="li" key={t.key} delay={i * 0.05} className="bg-white">
+          <Link
+            href="/certifications"
+            className="group flex h-full flex-col items-center justify-between gap-4 p-5 text-center transition-colors hover:bg-sky-soft/50 sm:gap-5 sm:p-7"
+          >
+            <div className="flex h-14 items-center transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-20">{t.mark}</div>
+            <div>
+              <p className="font-semibold text-ink">{t.name}</p>
+              <p className="mt-1 text-xs leading-snug text-muted-foreground">{t.detail}</p>
+            </div>
+          </Link>
         </Reveal>
       ))}
     </ul>

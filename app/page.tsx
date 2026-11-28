@@ -5,6 +5,7 @@ import {
   ArrowUpDown,
   Building2,
   Car,
+  Download,
   Droplets,
   Factory,
   FlaskConical,
@@ -17,11 +18,11 @@ import {
   Waves,
 } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
-import { ButtonLink, Chip, SectionHeading } from "@/components/site/ui";
+import { ButtonLink, CatalogueButton, Chip, SectionHeading } from "@/components/site/ui";
 import { CategoryBento, CertStrip, LabEquipment, RangeMarquee, StandardsBand } from "@/components/site/sections";
 import { FactoryGallery } from "@/components/site/FactoryGallery";
 import { getProduct, PRODUCTS, type SpecProduct } from "@/lib/catalog";
-import { CERTIFICATIONS, COMPANY } from "@/lib/company";
+import { CATALOGUE, CERTIFICATIONS, COMPANY } from "@/lib/company";
 import heroImage from "@/assets/factory/factory-aerial.webp";
 import oRings from "@/assets/products/o-rings-closeup.webp";
 
@@ -97,6 +98,19 @@ function Hero() {
                 Request a quote
               </ButtonLink>
             </Reveal>
+            <Reveal delay={0.18}>
+              <a
+                href={CATALOGUE.href}
+                download={CATALOGUE.fileName}
+                className="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-white"
+              >
+                <Download className="h-4 w-4 text-lime transition-transform group-hover:translate-y-0.5" />
+                <span className="underline decoration-white/25 underline-offset-4 group-hover:decoration-white/60">
+                  Download product catalogue
+                </span>
+                <span className="font-mono text-[0.7rem] text-white/45">PDF · {CATALOGUE.size}</span>
+              </a>
+            </Reveal>
           </div>
 
           {/* Floating spec card */}
@@ -165,9 +179,12 @@ function ProductLines() {
           eyebrow="Product lines"
           title="Gaskets and seals, engineered for the pipe they join."
           action={
-            <ButtonLink href="/products" variant="outline" arrow>
-              Full catalogue
-            </ButtonLink>
+            <div className="grid gap-3 sm:flex sm:flex-wrap">
+              <CatalogueButton variant="primary" />
+              <ButtonLink href="/products" variant="outline" arrow>
+                View all products
+              </ButtonLink>
+            </div>
           }
         />
         <div className="mt-12 md:mt-16">

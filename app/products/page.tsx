@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/site/Reveal";
-import { ProductCard } from "@/components/site/ui";
+import { CatalogueCard, ProductCard } from "@/components/site/ui";
 import { CATEGORIES, PRODUCT_RANGE, PRODUCTS, productsIn } from "@/lib/catalog";
 
 export const metadata: Metadata = {
@@ -16,8 +16,8 @@ export default function ProductsPage() {
     <>
       <section className="relative overflow-hidden border-b border-line bg-surface">
         <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
-        <div className="container-x relative pt-12 pb-10 md:pt-24 md:pb-16">
-          <Reveal>
+        <div className="container-x relative grid gap-8 pt-12 pb-10 md:pt-24 md:pb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <Reveal className="lg:col-span-8">
             <p className="eyebrow">Product catalogue</p>
             <h1 className="mt-5 max-w-3xl text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.035em] text-ink sm:text-5xl md:text-7xl">
               {PRODUCTS.length} products.
@@ -28,6 +28,9 @@ export default function ProductsPage() {
               Engineered pipe gaskets and motion-control components, backed by a wider range of rubber profiles,
               mouldings and industrial rubber goods.
             </p>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-4">
+            <CatalogueCard />
           </Reveal>
         </div>
       </section>

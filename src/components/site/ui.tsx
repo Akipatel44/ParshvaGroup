@@ -1,10 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 import { CATEGORY_BY_ID, sizeRange, type Product } from "@/lib/catalog";
+import { CATALOGUE } from "@/lib/company";
+import catalogueCover from "@/assets/catalogue-cover.webp";
 
 /* ------------------------------------------------------------------ */
 /* Buttons                                                             */
@@ -226,5 +228,80 @@ export function Chip({
     >
       {children}
     </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Catalogue download                                                  */
+/* ------------------------------------------------------------------ */
+
+/** A button that downloads the PDF product catalogue directly. */
+export function CatalogueButton({
+  variant = "outline",
+  size = "md",
+  className,
+  label = "Download catalogue",
+}: {
+  variant?: ButtonVariant;
+  size?: "md" | "lg";
+  className?: string;
+  label?: string;
+}) {
+  return (
+    <a
+      href={CATALOGUE.href}
+      download={CATALOGUE.fileName}
+      className={cn(
+        "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-out-expo",
+        size === "md" ? "h-11 px-5 text-sm" : "h-13 px-7 text-[0.95rem]",
+        BUTTON_STYLES[variant],
+        className,
+      )}
+    >
+      <Download className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-y-0.5" />
+      {label}
+      <span className="font-mono text-[0.7rem] font-normal opacity-60">PDF · {CATALOGUE.size}</span>
+    </a>
+  );
+}
+
+/** Card with the catalogue cover, used on the catalogue page and product pages. */
+export function CatalogueCard({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+  const dark = tone === "dark";
+  return (
+    <a
+      href={CATALOGUE.href}
+      download={CATALOGUE.fileName}
+      className={cn(
+        "group flex items-center gap-4 rounded-2xl border p-3 pr-4 transition-all duration-300 sm:gap-5",
+        dark
+          ? "border-white/12 bg-white/[0.06] hover:bg-white/[0.1]"
+          : "border-line bg-white hover:border-brand/30 hover:shadow-[0_20px_40px_-24px_rgb(11_26_42/0.35)]",
+        className,
+      )}
+    >
+      <span className="relative w-16 shrink-0 overflow-hidden rounded-md shadow-[0_10px_24px_-10px_rgb(11_26_42/0.5)] ring-1 ring-ink/10 transition-transform duration-500 ease-out-expo group-hover:-rotate-2 sm:w-[4.5rem]">
+        <Image src={catalogueCover} alt="" sizes="72px" className="h-auto w-full" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={cn("block font-mono text-[0.65rem] tracking-wider uppercase", dark ? "text-lime" : "text-brand")}>
+          Product catalogue
+        </span>
+        <span className={cn("mt-1 block text-[0.95rem] leading-snug font-semibold", dark ? "text-white" : "text-ink")}>
+          Full range, specs &amp; sizes
+        </span>
+        <span className={cn("mt-0.5 block text-xs", dark ? "text-white/55" : "text-muted-foreground")}>
+          {CATALOGUE.pages} pages · PDF · {CATALOGUE.size}
+        </span>
+      </span>
+      <span
+        className={cn(
+          "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 group-hover:translate-y-0.5",
+          dark ? "bg-lime text-ink" : "bg-brand text-white",
+        )}
+      >
+        <Download className="h-4 w-4" />
+      </span>
+    </a>
   );
 }

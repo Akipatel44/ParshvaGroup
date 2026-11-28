@@ -208,8 +208,8 @@ function Certifications() {
           title="Recognised quality marks."
           lead="Our compounds and products are certified to global quality and safety schemes."
           action={
-            <ButtonLink href="/contact" variant="outline" arrow>
-              Request certificates
+            <ButtonLink href="/certifications" variant="outline" arrow>
+              View all certificates
             </ButtonLink>
           }
         />

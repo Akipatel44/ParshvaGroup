@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
-import { CERTIFICATIONS, COMPANY } from "@/lib/company";
-import { ButtonLink } from "./ui";
+import { CATALOGUE, CERTIFICATIONS, COMPANY } from "@/lib/company";
+import { ButtonLink, CatalogueCard } from "./ui";
 import logo from "@/assets/brand/parshva-logo.svg";
 
 export function Footer() {
@@ -46,7 +46,8 @@ export function Footer() {
             {COMPANY.legalName} manufactures precision rubber gaskets, seals and engineered elastomer
             components through extrusion and moulding, to international standards.
           </p>
-          <ul className="mt-6 flex flex-wrap items-center gap-1.5 sm:mt-8 sm:gap-2" aria-label="Certifications">
+          <CatalogueCard tone="dark" className="mt-6 max-w-sm sm:mt-8" />
+          <ul className="mt-6 flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Certifications">
             {CERTIFICATIONS.map((c) => (
               <li key={c.name} className="flex h-9 items-center rounded-lg bg-white px-1.5 sm:h-11 sm:px-2.5" title={c.detail}>
                 <Image src={c.logo} alt={c.detail} className="h-5 w-auto sm:h-7" sizes="80px" />
@@ -67,8 +68,17 @@ export function Footer() {
           <FooterLink href="/about">About us</FooterLink>
           <FooterLink href="/about#values">Vision &amp; mission</FooterLink>
           <FooterLink href="/about#infrastructure">Infrastructure</FooterLink>
-          <FooterLink href="/about#certifications">Certifications</FooterLink>
-          <FooterLink href="/products">Catalogue</FooterLink>
+          <FooterLink href="/certifications">Certifications</FooterLink>
+          <FooterLink href="/products">All products</FooterLink>
+          <li>
+            <a
+              href={CATALOGUE.href}
+              download={CATALOGUE.fileName}
+              className="group inline-flex items-center gap-1.5 text-[0.85rem] leading-snug text-lime transition-colors hover:text-white sm:text-sm"
+            >
+              Catalogue (PDF) <Download className="h-3.5 w-3.5" />
+            </a>
+          </li>
           <FooterLink href="/contact">Contact</FooterLink>
         </FooterCol>
 
