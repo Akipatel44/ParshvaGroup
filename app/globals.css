@@ -1,17 +1,77 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* ------------------------------------------------------------------
+   Parshva Group design tokens
+   Palette is sampled from the brand mark: a deep-to-sky blue gradient
+   with a lime ribbon. Ink and surfaces are cool neutrals tuned to it.
+   ------------------------------------------------------------------ */
+:root {
+  --radius: 0.875rem;
+
+  --brand-blue-900: #032f52;
+  --brand-blue-800: #04467a;
+  --brand-blue-700: #04589a;
+  --brand-blue: #0567ae;
+  --brand-sky: #1e9ad6;
+  --brand-sky-soft: #e8f4fb;
+  --brand-lime: #a8c431;
+  --brand-lime-strong: #8aa524;
+  --brand-lime-soft: #f3f8e2;
+
+  --ink: #0b1a2a;
+  --ink-soft: #3a4a5c;
+  --navy: #061626;
+  --navy-2: #0a2136;
+  --surface: #f5f7fa;
+  --surface-2: #eef2f6;
+  --line: #e2e8ef;
+
+  /* shadcn semantic tokens */
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--brand-blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: #5a6b7d;
+  --accent: var(--brand-sky-soft);
+  --accent-foreground: var(--brand-blue-800);
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: #d6dee7;
+  --ring: color-mix(in oklab, var(--brand-sky) 55%, transparent);
+  --chart-1: var(--brand-blue);
+  --chart-2: var(--brand-sky);
+  --chart-3: var(--brand-lime);
+  --chart-4: var(--brand-blue-900);
+  --chart-5: var(--brand-lime-strong);
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-3xl: calc(var(--radius) + 14px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -31,7 +91,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -46,95 +105,38 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  --color-brand: var(--brand-blue);
+  --color-brand-900: var(--brand-blue-900);
+  --color-brand-800: var(--brand-blue-800);
+  --color-brand-700: var(--brand-blue-700);
+  --color-sky: var(--brand-sky);
+  --color-sky-soft: var(--brand-sky-soft);
+  --color-lime: var(--brand-lime);
+  --color-lime-strong: var(--brand-lime-strong);
+  --color-lime-soft: var(--brand-lime-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-navy: var(--navy);
-  --color-navy-deep: var(--navy-deep);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --color-ivory: var(--ivory);
+  --color-navy-2: var(--navy-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
 
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Merriweather", ui-serif, Georgia, serif;
-}
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-:root {
-  --radius: 0.625rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Core palette (user-provided) */
-  --navy-deep: #06141b;
-  --navy: #11212d;
-  --gold: #ccd0cf;
-  --gold-soft: #9ba8ab;
-  --ivory: #253745;
-
-  /* Semantic tokens derived from palette */
-  --background: var(--navy-deep);
-  --foreground: #ffffff;
-  --card: #253745;
-  --card-foreground: #f5f7f8;
-  --popover: #11212d;
-  --popover-foreground: #ffffff;
-  --primary: #11212d;
-  --primary-foreground: #ffffff;
-  --secondary: #253745;
-  --secondary-foreground: #f5f7f8;
-  --muted: #4a5c6a;
-  --muted-foreground: #9ba8ab;
-  --accent: #9ba8ab;
-  --accent-foreground: #06141b;
-  --destructive: #b00020;
-  --destructive-foreground: #ffffff;
-  --border: rgba(204, 208, 207, 0.14);
-  --input: #253745;
-  --ring: rgba(204, 208, 207, 0.18);
-  --chart-1: var(--gold);
-  --chart-2: var(--gold-soft);
-  --chart-3: #f5f7f8;
-  --chart-4: #4a5c6a;
-  --chart-5: #11212d;
-  --sidebar: #11212d;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-
-.dark {
-  /* Mirror the same dark theme when a .dark class is present */
-  --background: var(--navy-deep);
-  --foreground: #ffffff;
-  --card: #253745;
-  --card-foreground: #f5f7f8;
-  --popover: #11212d;
-  --popover-foreground: #ffffff;
-  --primary: #11212d;
-  --primary-foreground: #ffffff;
-  --secondary: #253745;
-  --secondary-foreground: #f5f7f8;
-  --muted: #4a5c6a;
-  --muted-foreground: #9ba8ab;
-  --accent: #9ba8ab;
-  --accent-foreground: #06141b;
-  --destructive: #ff6b6b;
-  --destructive-foreground: #ffffff;
-  --border: rgba(204, 208, 207, 0.14);
-  --input: #253745;
-  --ring: rgba(204, 208, 207, 0.18);
-  --chart-1: var(--gold);
-  --chart-2: var(--gold-soft);
-  --chart-3: #f5f7f8;
-  --chart-4: #4a5c6a;
-  --chart-5: #11212d;
-  --sidebar: #11212d;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: rgba(204, 208, 207, 0.14);
-  --sidebar-ring: var(--ring);
+  --animate-marquee: marquee 48s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {
@@ -142,96 +144,137 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
   body {
-    background:
-      radial-gradient(circle at top, rgba(155, 168, 171, 0.12), transparent 30%),
-      linear-gradient(180deg, #06141b 0%, #081a23 52%, #06141b 100%);
-    color: var(--color-foreground);
+    background: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
-    color-scheme: dark;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-sky);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
+
+::selection {
+  background: color-mix(in oklab, var(--brand-lime) 45%, transparent);
+  color: var(--ink);
+}
+
+/* ---------------- Layout utilities ---------------- */
 
 @utility container-x {
   width: 100%;
   margin-inline: auto;
   padding-inline: 1.25rem;
-  max-width: 80rem;
+  max-width: 82rem;
   @media (min-width: 768px) {
     padding-inline: 2rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 2.5rem;
   }
 }
 
 @utility section-pad {
-  padding-block: 4rem;
+  padding-block: 5rem;
   @media (min-width: 768px) {
-    padding-block: 6rem;
+    padding-block: 7rem;
   }
 }
 
+/* Mono eyebrow used above every section heading */
 @utility eyebrow {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: color-mix(in oklab, var(--color-foreground) 62%, var(--color-muted-foreground));
+  color: var(--brand-blue);
 }
 
-@utility gold-divider {
-  display: block;
-  width: 3.5rem;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-soft));
-  box-shadow: 0 0 18px color-mix(in oklab, var(--color-gold-soft) 30%, transparent);
+/* Faint engineering grid, used behind heroes */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-@utility card-elevated {
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.2),
-    0 18px 40px -24px rgb(0 0 0 / 0.65);
-  transition:
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-@utility bg-hero-gradient {
-  background:
-    radial-gradient(
-      120% 80% at 100% 0%,
-      color-mix(in oklab, var(--color-gold-soft) 26%, transparent) 0%,
-      transparent 58%
-    ),
-    linear-gradient(135deg, var(--color-navy-deep), var(--color-navy), var(--color-card));
-}
-
-::selection {
-  background: color-mix(in oklab, var(--color-gold) 42%, transparent);
-  color: var(--color-navy-deep);
-}
-
-@utility bg-navy-gradient {
-  background: linear-gradient(
-    160deg,
-    var(--color-navy-deep),
-    var(--color-navy)
-  );
-}
-
-@utility text-gradient-gold {
-  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-soft));
+@utility text-gradient-brand {
+  background: linear-gradient(100deg, var(--brand-sky) 0%, #7cc7ee 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@utility text-gradient-lime {
+  background: linear-gradient(100deg, var(--brand-lime) 0%, #d3e57a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The ribbon: a short blue-to-lime rule taken from the logo mark */
+@utility brand-rule {
+  display: block;
+  height: 3px;
+  width: 3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-sky) 55%, var(--brand-lime));
+}
+
+/* Edge-fade mask for horizontal marquees */
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

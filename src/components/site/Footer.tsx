@@ -1,166 +1,142 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import {
-  Phone,
-  Mail,
-  MessageCircle,
-  Facebook,
-  Twitter,
-  Instagram,
-  MapPin,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { CATEGORIES } from "@/lib/catalog";
+import { CERTIFICATIONS, COMPANY } from "@/lib/company";
+import { ButtonLink } from "./ui";
+import logo from "@/assets/brand/parshva-logo.svg";
 
 export function Footer() {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
+  const year = new Date().getFullYear();
   return (
-    <motion.footer
-      ref={ref}
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      className="bg-navy-gradient text-primary-foreground"
-    >
-      <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-white/10 ring-1 ring-white/20">
-              <span className="font-serif text-xl text-gradient-gold">P</span>
-            </div>
-            <div>
-              <div className="font-serif text-lg">Parshva Group</div>
-              <div className="text-[10px] uppercase tracking-[0.2em] text-white/60">
-                Rubber Products Pvt Ltd
-              </div>
-            </div>
-          </div>
-          <p className="mt-5 text-sm leading-relaxed text-white/70">
-            A factory with absolute high quality — manufacturing premium rubber
-            products through extrusion and molding to international standards.
+    <footer className="relative overflow-hidden bg-navy text-white">
+      <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-brand via-sky to-lime" />
+
+      {/* Closing statement */}
+      <div className="container-x relative grid gap-10 border-b border-white/10 py-20 md:py-24 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-8">
+          <p className="eyebrow text-sky">Work with Parshva</p>
+          <p className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight md:text-6xl">
+            <span className="text-white">{COMPANY.tagline[0]}</span>
+            <br />
+            <span className="text-gradient-lime">{COMPANY.tagline[1]}</span>
           </p>
         </div>
-
-        <div>
-          <h4 className="mb-4 font-serif text-base text-gradient-gold">
-            Products
-          </h4>
-          <ul className="space-y-2 text-sm text-white/75">
-            <li>
-              <Link href="/rubber-profile" className="hover:text-white">
-                Rubber Profile
-              </Link>
-            </li>
-            <li>
-              <Link href="/silicon-rubber-gasket" className="hover:text-white">
-                Silicone Rubber Profile
-              </Link>
-            </li>
-            <li>
-              <Link href="/o-ring" className="hover:text-white">
-                O-Ring
-              </Link>
-            </li>
-            <li>
-              <Link href="/agriculture-pipe-gasket" className="hover:text-white">
-                Agriculture Pipe Gasket
-              </Link>
-            </li>
-            <li>
-              <Link href="/mechanical-gaskets" className="hover:text-white">
-                Mechanical Gaskets
-              </Link>
-            </li>
-          </ul>
+        <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+          <ButtonLink href="/contact" variant="lime" size="lg" arrow>
+            Request a quote
+          </ButtonLink>
+          <ButtonLink href={COMPANY.phones[0].href} variant="outline-light" size="lg">
+            <Phone className="h-4 w-4" /> Call us
+          </ButtonLink>
         </div>
+      </div>
 
-        <div>
-          <h4 className="mb-4 font-serif text-base text-gradient-gold">
-            Company
-          </h4>
-          <ul className="space-y-2 text-sm text-white/75">
-            <li>
-              <Link href="/about" className="hover:text-white">
-                About Us
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-white">
-                Contact Us
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="mb-4 font-serif text-base text-gradient-gold">
-            Get in touch
-          </h4>
-          <ul className="space-y-3 text-sm text-white/80">
-            <li className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 text-white/75" />
-              <a href="tel:+919033515515" className="hover:text-white">
-                +91 9033515515
-              </a>
-            </li>
-            <li className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 text-white/75" />
-              <span>+91 9904670230 &nbsp;·&nbsp; +91 9016250960</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <Mail className="mt-0.5 h-4 w-4 text-white/75" />
-              <a
-                href="mailto:info@parshvagroup.com"
-                className="hover:text-white"
-              >
-                info@parshvagroup.com
-              </a>
-            </li>
-            <li className="flex items-start gap-3">
-              <MessageCircle className="mt-0.5 h-4 w-4 text-white/75" />
-              <span>Let's chat on WhatsApp</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/75" />
-              <span className="leading-relaxed">
-                Plot No. E-246, Bol GIDC,
-                <br />
-                Sanand, Ahmedabad – 382210,
-                <br />
-                Gujarat, India
-              </span>
-            </li>
-          </ul>
-
-          <div className="mt-5 flex gap-2">
-            {[Facebook, Twitter, Instagram].map((Icon, i) => (
-              <motion.a
-                key={i}
-                href="#"
-                aria-label="social"
-                className="flex h-9 w-9 items-center justify-center rounded-md bg-white/5 text-white/80 ring-1 ring-white/15 transition hover:bg-white/10 hover:text-white"
-                whileHover={{ scale: 1.1, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Icon className="h-4 w-4" />
-              </motion.a>
+      {/* Link columns */}
+      <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Image
+            src={logo}
+            alt="Parshva Group"
+            unoptimized
+            className="h-10 w-auto brightness-0 invert"
+          />
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
+            {COMPANY.legalName} manufactures precision rubber gaskets, seals and engineered elastomer
+            components through extrusion and moulding, to international standards.
+          </p>
+          <ul className="mt-8 flex flex-wrap items-center gap-2" aria-label="Certifications">
+            {CERTIFICATIONS.map((c) => (
+              <li key={c.name} className="flex h-11 items-center rounded-lg bg-white px-2.5" title={c.detail}>
+                <Image src={c.logo} alt={c.detail} className="h-7 w-auto" sizes="80px" />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
+
+        <FooterCol title="Products" className="lg:col-span-3">
+          {CATEGORIES.map((c) => (
+            <FooterLink key={c.id} href={`/products#${c.id}`}>
+              {c.name}
+            </FooterLink>
+          ))}
+        </FooterCol>
+
+        <FooterCol title="Company" className="lg:col-span-2">
+          <FooterLink href="/about">About us</FooterLink>
+          <FooterLink href="/about#values">Vision &amp; mission</FooterLink>
+          <FooterLink href="/about#infrastructure">Infrastructure</FooterLink>
+          <FooterLink href="/about#certifications">Certifications</FooterLink>
+          <FooterLink href="/products">Catalogue</FooterLink>
+          <FooterLink href="/contact">Contact</FooterLink>
+        </FooterCol>
+
+        <FooterCol title="Get in touch" className="lg:col-span-3">
+          <li className="flex gap-3 text-sm text-white/70">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+            <a href={COMPANY.address.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-white">
+              {COMPANY.address.lines.map((l) => (
+                <span key={l} className="block">
+                  {l}
+                </span>
+              ))}
+            </a>
+          </li>
+          <li className="flex gap-3 text-sm text-white/70">
+            <Phone className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+            <span className="space-y-1">
+              {COMPANY.phones.map((p) => (
+                <a key={p.href} href={p.href} className="block hover:text-white">
+                  {p.label}
+                </a>
+              ))}
+            </span>
+          </li>
+          <li className="flex gap-3 text-sm text-white/70">
+            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+            <span className="space-y-1">
+              {COMPANY.emails.map((e) => (
+                <a key={e.href} href={e.href} className="block hover:text-white">
+                  {e.label}
+                </a>
+              ))}
+            </span>
+          </li>
+        </FooterCol>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/55 md:flex-row">
+      <div className="relative border-t border-white/10">
+        <div className="container-x flex flex-col gap-3 py-6 text-xs text-white/45 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} Parshva Rubber Products Pvt Ltd. All
-            rights reserved.
+            © {year} {COMPANY.legalName}. All rights reserved.
           </p>
-          <p>Crafted for global clients — serving USA & worldwide.</p>
+          <p className="font-mono tracking-wide">{COMPANY.website}</p>
         </div>
       </div>
-    </motion.footer>
+    </footer>
+  );
+}
+
+function FooterCol({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={className}>
+      <p className="font-mono text-[0.7rem] tracking-[0.14em] text-white/40 uppercase">{title}</p>
+      <ul className="mt-5 space-y-3">{children}</ul>
+    </div>
+  );
+}
+
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link
+        href={href}
+        className="group inline-flex items-center gap-1 text-sm text-white/70 transition-colors hover:text-white"
+      >
+        {children}
+        <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+      </Link>
+    </li>
   );
 }

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    domains: ["parshvagroup.com"],
+    remotePatterns: [{ protocol: "https", hostname: "parshvagroup.com" }],
   },
   typescript: {
     ignoreBuildErrors: false,

@@ -160,8 +160,8 @@ export const PRODUCT_CATALOG: ProductItem[] = [
     category: "product",
   },
   {
-    slug: "bellowa",
-    name: "Bellowa",
+    slug: "bellows",
+    name: "Bellows",
     image: "https://parshvagroup.com/wp-content/uploads/2025/03/Bellows.png",
     category: "product",
   },
