@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
-import { ButtonLink, Chip, SectionHeading } from "@/components/site/ui";
+import { ButtonLink, SectionHeading } from "@/components/site/ui";
 import { CertGrid, LabEquipment } from "@/components/site/sections";
 import { FactoryGallery } from "@/components/site/FactoryGallery";
 import { COMPANY, VALUES } from "@/lib/company";
@@ -152,13 +152,6 @@ function Infrastructure() {
           eyebrow="Infrastructure"
           title={<><span className="whitespace-nowrap">State-of-the-art</span> infrastructure.</>}
           lead="A purpose-planned plant at Bol GIDC, Sanand, with extrusion and moulding lines, microwave curing for EPDM and silicone profiles, and an in-house testing laboratory."
-          action={
-            <div className="flex flex-wrap gap-2">
-              <Chip tone="blue">Extrusion</Chip>
-              <Chip tone="blue">Moulding</Chip>
-              <Chip tone="lime">Microwave curing</Chip>
-            </div>
-          }
         />
         <Reveal className="mt-12 md:mt-16">
           <FactoryGallery />

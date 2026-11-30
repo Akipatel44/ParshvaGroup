@@ -210,13 +210,6 @@ export const PRODUCT_CATALOG: ProductItem[] = [
       "https://parshvagroup.com/wp-content/uploads/2025/03/Silicon-solar-ring.png",
     category: "product",
   },
-  {
-    slug: "vitrified-clay-pipes",
-    name: "Vitrified Clay Pipes",
-    image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Vitrified-Clay-Pipes.png",
-    category: "product",
-  },
 ];
 
 export const GASKET_PRODUCTS = PRODUCT_CATALOG.filter(

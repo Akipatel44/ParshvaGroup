@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
     return [
       // Product renamed from "Push In Gasket"; keep old links working.
       { source: "/push-in-gasket", destination: "/push-on-rubber-gasket", permanent: true },
+      // "Mechanical Joint & Transition" split into two products.
+      { source: "/mj-transition-joint-gasket", destination: "/mechanical-joint-gasket", permanent: true },
+      // Vitrified clay pipes removed from the range.
+      { source: "/vitrified-clay-pipes", destination: "/products", permanent: true },
     ];
   },
   typescript: {

@@ -184,18 +184,35 @@ const inches = (...v: (number | string)[]) => v.map(String);
 export const SPEC_PRODUCTS: SpecProduct[] = [
   {
     kind: "spec",
-    slug: "mj-transition-joint-gasket",
-    name: "Mechanical Joint & Transition Gasket",
+    slug: "mechanical-joint-gasket",
+    name: "Mechanical Joint Gasket",
+    family: "Ductile Iron Pipe Gasket",
+    category: "ductile-iron",
+    image: imgMj,
+    summary:
+      "Mechanical Joint (MJ) gaskets for ductile iron pipe, fitting and joint sealing, from 3\" to 48\".",
+    applications: ["Ductile iron pipe & fittings", "Mechanical joint sealing", "Water distribution"],
+    sizes: [{ label: "Mechanical Joint", unit: "in", values: inches(3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 30, 36, 42, 48) }],
+    specs: [
+      "Gasket materials comply in all respects with the physical requirements of ANSI / NSF 61 / AWWA C111 / A21.11 and UL 194.",
+      "Quality synthetic rubber such as EPDM, SBR, Neoprene or Nitrile, selected for the intended application.",
+      "Compound tested as per ASTM D2240.",
+      NON_TOXIC,
+    ],
+    standards: ["AWWA C111 / A21.11", "NSF 61", "UL 194", "ASTM D2240"],
+    materials: DI_MATERIALS,
+  },
+  {
+    kind: "spec",
+    slug: "mechanical-transition-gasket",
+    name: "Mechanical Transition Gasket",
     family: "Ductile Iron Pipe Gasket",
     category: "ductile-iron",
     image: imgMjTransition,
     summary:
-      "Mechanical Joint gaskets for ductile iron pipe, fitting and joint sealing, available in standard MJ and MJ–Transition profiles.",
-    applications: ["Ductile iron pipe & fittings", "Mechanical joint sealing", "Transition joints"],
-    sizes: [
-      { label: "Mechanical Joint", unit: "in", values: inches(2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 30, 36, 42, 48) },
-      { label: "MJ – Transition", unit: "in", values: inches(2, 3, 4, 6, 8, 10, 12, 14, 16) },
-    ],
+      "Mechanical transition gaskets for joining ductile iron pipe and fittings to pipes of a different outside diameter, from 2\" to 24\".",
+    applications: ["Ductile iron pipe & fittings", "Transition joints", "Connecting dissimilar pipe"],
+    sizes: [{ label: "MJ – Transition", unit: "in", values: inches(2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24) }],
     specs: [
       "Gasket materials comply in all respects with the physical requirements of ANSI / NSF 61 / AWWA C111 / A21.11 and UL 194.",
       "Quality synthetic rubber such as EPDM, SBR, Neoprene or Nitrile, selected for the intended application.",
@@ -241,18 +258,17 @@ export const SPEC_PRODUCTS: SpecProduct[] = [
     category: "ductile-iron",
     image: imgPushOn,
     summary:
-      "Two-compound push-on gasket for ductile and cast iron pipe and fitting sealing, from 4\" to 30\".",
+      "Two-compound push-on gasket for ductile and cast iron pipe and fitting sealing, from 3\" to 24\".",
     applications: ["Ductile & cast iron pipe", "Push-on fitting joints", "Water distribution"],
-    sizes: [{ label: "Imperial", unit: "in", values: inches(4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 30) }],
+    sizes: [{ label: "Imperial", unit: "in", values: inches(3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24) }],
     specs: [
-      "Gasket materials comply in all respects with the physical requirements of ANSI / NSF 61 / AWWA C111 / A21.11 and UL 194.",
-      "SBR, EPDM, Neoprene or Nitrile compounds according to application.",
+      "Gasket materials comply in all respects with the physical requirements of AWWA C111 / A21.11, NSF 61 and UL 194.",
+      "Available in SBR and EPDM compounds according to application.",
       "Two-compound design.",
-      "Compound tested as per ASTM D2240.",
       NON_TOXIC,
     ],
-    standards: ["AWWA C111 / A21.11", "NSF 61", "UL 194", "ASTM D2240"],
-    materials: DI_MATERIALS,
+    standards: ["AWWA C111 / A21.11", "NSF 61", "UL 194"],
+    materials: ["SBR", "EPDM"],
   },
   {
     kind: "spec",
@@ -268,10 +284,10 @@ export const SPEC_PRODUCTS: SpecProduct[] = [
       { label: "Nominal size (DN)", unit: "mm", values: inches(80, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600) },
     ],
     specs: [
-      "Gasket material complies in all respects with IS 5382, ISO 4633, EN 681-1 and IS 12820.",
+      "Gasket material complies in all respects with IS 5382:2025, ISO 4633 and EN 681-1, and is WRAS approved.",
       "Offered in SBR, EPDM, Neoprene and Nitrile.",
     ],
-    standards: ["IS 5382", "ISO 4633", "EN 681-1", "IS 12820"],
+    standards: ["IS 5382:2025", "ISO 4633", "EN 681-1", "WRAS approved"],
     materials: DI_MATERIALS,
   },
   {
@@ -582,8 +598,8 @@ export function sizeRange(product: Product): string | null {
 /* ------------------------------------------------------------------ */
 
 export const PRODUCT_RANGE: { name: string; image: StaticImageData; href?: string }[] = [
-  { name: "MJ Gasket", image: imgMj, href: "/mj-transition-joint-gasket" },
-  { name: "Transition Gasket", image: imgMjTransition, href: "/mj-transition-joint-gasket" },
+  { name: "MJ Gasket", image: imgMj, href: "/mechanical-joint-gasket" },
+  { name: "Transition Gasket", image: imgMjTransition, href: "/mechanical-transition-gasket" },
   { name: "Cement Gasket", image: imgCement },
   { name: "Push-On Gasket", image: imgPushOn, href: "/push-on-gasket" },
   { name: "Push-On Tyton Gasket", image: imgTyton, href: "/tyton-gasket" },

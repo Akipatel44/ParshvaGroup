@@ -129,7 +129,7 @@ function KeyFacts({ product }: { product: SpecProduct }) {
   if (range) facts.push({ icon: Ruler, label: "Size range", value: range });
   if (product.pressure) facts.push({ icon: Gauge, label: "Rated to", value: product.pressure[0].rating });
   if (product.materials.length) facts.push({ icon: Layers, label: "Compounds", value: product.materials.join(" · ") });
-  if (product.standards.length) facts.push({ icon: ShieldCheck, label: "Complies with", value: product.standards.slice(0, 2).join(", ") });
+  if (product.standards.length) facts.push({ icon: ShieldCheck, label: "Complies with", value: product.standards.join(", ") });
   if (facts.length === 0) return null;
   return (
     <Reveal delay={0.08}>

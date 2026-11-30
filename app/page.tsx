@@ -18,7 +18,7 @@ import {
   Waves,
 } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
-import { ButtonLink, CatalogueButton, Chip, SectionHeading } from "@/components/site/ui";
+import { ButtonLink, CatalogueButton, SectionHeading } from "@/components/site/ui";
 import { CategoryBento, CertStrip, LabEquipment, RangeMarquee, StandardsBand } from "@/components/site/sections";
 import { FactoryGallery } from "@/components/site/FactoryGallery";
 import { getProduct, PRODUCTS, type SpecProduct } from "@/lib/catalog";
@@ -44,7 +44,7 @@ export default function HomePage() {
 /* ------------------------------------------------------------------ */
 
 function Hero() {
-  const featured = getProduct("c900-c905-rieber-gasket") as SpecProduct;
+  const featured = getProduct("mechanical-joint-gasket") as SpecProduct;
   const stats = [
     { value: "2″–48″", label: "Ductile iron gasket range" },
     { value: String(CERTIFICATIONS.length), label: "Certification marks" },
@@ -136,8 +136,8 @@ function Hero() {
                 <dl className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-white/10 text-center">
                   {[
                     ["Sizes", `${featured.sizes[0].values[0]}″–${featured.sizes[0].values.at(-1)}″`],
-                    ["Std.", "ASTM F477"],
-                    ["Tech", "IN-LUBE"],
+                    ["Std.", "AWWA C111"],
+                    ["Cert.", "NSF 61 · UL 194"],
                   ].map(([k, v]) => (
                     <div key={k} className="bg-navy/40 px-2 py-2.5">
                       <dt className="font-mono text-[0.6rem] tracking-wider text-white/45 uppercase">{k}</dt>
@@ -295,12 +295,6 @@ function Infrastructure() {
           eyebrow="Infrastructure"
           title={<><span className="whitespace-nowrap">State-of-the-art</span> infrastructure.</>}
           lead="Our new plant at Bol GIDC, Sanand is planned for clean material flow from compounding to dispatch, with a dedicated testing laboratory on site."
-          action={
-            <div className="flex flex-wrap gap-2">
-              <Chip tone="blue">Bol GIDC, Sanand</Chip>
-              <Chip tone="lime">Microwave curing line</Chip>
-            </div>
-          }
         />
         <Reveal className="mt-12 md:mt-16">
           <FactoryGallery />

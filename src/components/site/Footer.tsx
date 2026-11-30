@@ -36,12 +36,9 @@ export function Footer() {
       {/* Link columns */}
       <div className="container-x relative grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:gap-y-12 md:py-16 lg:grid-cols-12">
         <div className="col-span-2 lg:col-span-4">
-          <Image
-            src={logo}
-            alt="Parshva Group"
-            unoptimized
-            className="h-10 w-auto brightness-0 invert"
-          />
+          <span className="inline-flex rounded-2xl bg-white px-4 py-3 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.5)]">
+            <Image src={logo} alt="Parshva Group" unoptimized className="h-9 w-auto sm:h-10" />
+          </span>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
             {COMPANY.legalName} manufactures precision rubber gaskets, seals and engineered elastomer
             components through extrusion and moulding, to international standards.

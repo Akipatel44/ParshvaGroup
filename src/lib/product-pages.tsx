@@ -894,66 +894,6 @@ export const PRODUCT_PAGES: ProductPageData[] = [
     ],
   },
   {
-    slug: "vitrified-clay-pipes",
-    title: "Vitrified Clay Pipes",
-    description:
-      "Traditional vitrified clay pipe products for drainage and sewerage applications.",
-    heroImage: IMAGES.productBanner,
-    introImage: catalogImage("vitrified-clay-pipes"),
-    sections: [
-      {
-        heading: "Product Introduction",
-        body: (
-          <p>
-            Vitrified clay pipes (VCP) are traditional piping products used in
-            drainage, sewerage, and stormwater systems. These pipes offer
-            excellent durability and chemical resistance.
-          </p>
-        ),
-      },
-      {
-        heading: "Chemical Resistance",
-        body: (
-          <p>
-            The vitrification process creates an inert surface resistant to
-            acids, alkalis, and aggressive soil conditions common in underground
-            installations.
-          </p>
-        ),
-      },
-      {
-        heading: "Long Service Life",
-        body: (
-          <p>
-            VCP pipes have demonstrated service lives exceeding 100 years in
-            appropriate conditions, making them a cost-effective long-term
-            solution.
-          </p>
-        ),
-      },
-      {
-        heading: "Environmental Stability",
-        body: (
-          <p>
-            Manufactured from natural clay and ceramics, VCP pipes are
-            environmentally stable and suitable for sensitive underground
-            installations.
-          </p>
-        ),
-      },
-      {
-        heading: "Installation",
-        body: (
-          <p>
-            Compatible with traditional clay pipe joining methods and can be
-            integrated into existing drainage systems through appropriate
-            gaskets and adapters.
-          </p>
-        ),
-      },
-    ],
-  },
-  {
     slug: "bellows",
     title: "Bellows",
     description:
