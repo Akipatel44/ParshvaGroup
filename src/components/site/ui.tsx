@@ -174,7 +174,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         href={`/${product.slug}`}
         className="group relative flex h-full flex-col overflow-hidden rounded-xl border sm:rounded-2xl border-line bg-white transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_48px_-24px_rgb(11_26_42/0.28)]"
       >
-        <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-surface p-4 pt-8 sm:aspect-[4/3] sm:p-8">
+        <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#ffffff_0%,var(--canvas)_100%)] p-4 pt-8 sm:aspect-[4/3] sm:p-8">
           <ProductImage
             product={product}
             className="h-full max-h-24 w-auto max-w-full transition-transform sm:max-h-44 duration-700 ease-out-expo group-hover:scale-[1.06]"

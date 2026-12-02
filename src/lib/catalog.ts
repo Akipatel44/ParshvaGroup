@@ -52,7 +52,7 @@ export type Category = {
 
 export type SizeGroup = {
   label: string;
-  unit: "in" | "mm";
+  unit: "in" | "mm" | "L";
   values: string[];
   note?: string;
 };
@@ -539,6 +539,35 @@ export const SPEC_PRODUCTS: SpecProduct[] = [
     standards: ["BS EN 1337"],
     materials: ["Neoprene"],
   },
+  {
+    kind: "spec",
+    slug: "pressure-cooker-gasket",
+    name: "Pressure Cooker Gasket",
+    family: "Rubber Gaskets",
+    category: "rubber-gaskets",
+    image: imgCooker,
+    summary:
+      "ISI-marked outer-lid gaskets for pressure cookers from 1 to 6.5 litres, made to IS 7466 under BIS licence.",
+    applications: ["Pressure cooker outer lids", "Cooker manufacturers (OEM)", "Replacement spares"],
+    sizes: [
+      {
+        label: "Outer-lid gaskets, Group I",
+        unit: "L",
+        values: ["1", "1.5", "2", "3", "3.5", "5", "5.5", "6.5"],
+        note: "Sized to cooker capacity. Other sizes are made to your lid drawing or sample.",
+      },
+    ],
+    specs: [
+      "Manufactured to IS 7466 and carries the ISI mark (BIS licence CM/L-7200329312).",
+      "Outer-lid gaskets for Group I pressure cookers from 1 to 6.5 litres.",
+      "Holds a steam-tight seal at cooking pressure through repeated heating and cooling cycles.",
+      "Odourless and does not taint food.",
+      NON_TOXIC,
+      "Supplied in bulk to cooker manufacturers and to spares brands.",
+    ],
+    standards: ["IS 7466"],
+    materials: [],
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -589,7 +618,7 @@ export function sizeRange(product: Product): string | null {
   const group = product.sizes[0];
   const first = group.values[0];
   const last = group.values[group.values.length - 1];
-  const unit = group.unit === "in" ? "″" : " mm";
+  const unit = group.unit === "in" ? "″" : group.unit === "L" ? " L" : " mm";
   return first === last ? `${first}${unit}` : `${first}${unit} – ${last}${unit}`;
 }
 
@@ -605,7 +634,7 @@ export const PRODUCT_RANGE: { name: string; image: StaticImageData; href?: strin
   { name: "Push-On Tyton Gasket", image: imgTyton, href: "/tyton-gasket" },
   { name: "Washers", image: imgWashers },
   { name: "Grommets", image: imgGrommets },
-  { name: "Pressure Cooker Ring", image: imgCooker },
+  { name: "Pressure Cooker Gasket", image: imgCooker, href: "/pressure-cooker-gasket" },
   { name: "RCC Pipe Rings", image: imgRcc },
   { name: "Automotive Parts", image: imgAuto },
   { name: "Solar Rings", image: imgSolar, href: "/silicon-solar-ring" },

@@ -23,6 +23,9 @@ export const COMPANY = {
     { label: "info@parshvagroup.com", href: "mailto:info@parshvagroup.com", purpose: "General enquiries" },
   ],
   hours: "Mon – Sat, 9:30 AM – 7:00 PM IST",
+  social: {
+    instagram: { handle: "@parshva_group", url: "https://www.instagram.com/parshva_group/" },
+  },
 } as const;
 
 export const CERTIFICATIONS: { name: string; detail: string; logo: StaticImageData }[] = [

@@ -13,15 +13,18 @@ import { COMPANY } from "@/lib/company";
 import { Reveal } from "./Reveal";
 import { ButtonLink, CatalogueCard, Chip, ProductCard, ProductImage } from "./ui";
 import { ProductSections } from "./ProductSections";
+import { JointDiagram } from "./JointDiagram";
+import { jointFor, type Joint } from "@/lib/joints";
 
 export function ProductDetail({ product }: { product: Product }) {
   const category = CATEGORY_BY_ID[product.category];
   const related = relatedProducts(product, 4);
+  const joint = jointFor(product.slug);
 
   return (
     <>
       {/* Breadcrumb */}
-      <div className="border-b border-line bg-white">
+      <div className="border-b border-line bg-white/50 backdrop-blur-sm">
         <nav aria-label="Breadcrumb" className="container-x flex h-11 items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground sm:h-12">
           <Link href="/" className="shrink-0 hover:text-ink">Home</Link>
           <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50" />
@@ -80,6 +83,8 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
       </section>
 
+      {joint && <WhereItFits joint={joint} />}
+
       {/* Body */}
       <section className="section-pad !pt-12 md:!pt-20">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -122,6 +127,67 @@ export function ProductDetail({ product }: { product: Product }) {
 }
 
 /* ------------------------------------------------------------------ */
+
+const VIEW_LABEL = { exploded: "Exploded view", installed: "Installed view", section: "Cross-section" } as const;
+
+const LEGEND_COLS: Record<number, string> = {
+  3: "sm:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
+};
+
+/** Exploded drawing of the joint the gasket seals, so buyers see where it is used. */
+function WhereItFits({ joint }: { joint: Joint }) {
+  return (
+    <section className="border-b border-line section-pad !py-12 md:!py-20" aria-labelledby="where-it-fits">
+      <div className="container-x">
+        <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Where it fits</p>
+            <h2 id="where-it-fits" className="mt-3 text-2xl leading-tight font-bold text-ink sm:text-3xl md:text-4xl">
+              {joint.title}
+            </h2>
+          </div>
+          <p className="text-[0.95rem] leading-relaxed text-muted-foreground lg:col-span-5">{joint.caption}</p>
+        </Reveal>
+
+        <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_30px_70px_-45px_rgb(11_26_42/0.45)] md:mt-10 md:rounded-[2rem]">
+          <div className="relative bg-[radial-gradient(90%_120%_at_50%_45%,#ffffff_0%,var(--canvas)_100%)]">
+            <div className="pointer-events-none absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+            <JointDiagram joint={joint} />
+          </div>
+          <p className="border-t border-line bg-white px-4 py-2 font-mono text-[0.62rem] tracking-wider text-ink/45 uppercase sm:px-6">
+            {VIEW_LABEL[joint.view ?? "exploded"]} · not to scale · Parshva part highlighted in green
+          </p>
+          <ol className={cn("grid gap-px border-t border-line bg-line", LEGEND_COLS[joint.parts.length] ?? "sm:grid-cols-3")}>
+            {joint.parts.map((part, i) => (
+              <li key={part.label + i} className={cn("flex gap-3.5 p-4 sm:p-5", part.gasket ? "bg-lime-soft" : "bg-white")}>
+                <span
+                  className={cn(
+                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold",
+                    part.gasket ? "bg-lime text-ink" : "bg-ink text-white",
+                  )}
+                >
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-ink">
+                    {part.label}
+                    {part.gasket && (
+                      <span className="ml-2 inline-block rounded-full bg-white px-2 py-0.5 align-middle font-mono text-[0.6rem] font-medium tracking-wide text-lime-strong uppercase ring-1 ring-lime/40">
+                        Parshva product
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{part.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function KeyFacts({ product }: { product: SpecProduct }) {
   const facts: { icon: typeof Ruler; label: string; value: string }[] = [];
@@ -168,7 +234,7 @@ function SizeTable({ groups }: { groups: SizeGroup[] }) {
           <div className="md:col-span-4">
             <p className="text-sm font-semibold text-ink">{g.label}</p>
             <p className="mt-0.5 font-mono text-[0.7rem] text-muted-foreground uppercase">
-              {g.unit === "in" ? "Inches" : "Millimetres"} · {g.values.length} sizes
+              {g.unit === "in" ? "Inches" : g.unit === "L" ? "Litres" : "Millimetres"} · {g.values.length} sizes
             </p>
           </div>
           <div className="md:col-span-8">
@@ -179,7 +245,7 @@ function SizeTable({ groups }: { groups: SizeGroup[] }) {
                   className="min-w-[3rem] rounded-lg border border-line bg-surface px-2 py-1.5 text-center font-mono text-[0.78rem] font-medium text-ink sm:min-w-[3.25rem] sm:px-2.5 sm:text-[0.8rem]"
                 >
                   {v}
-                  <span className="text-ink/40">{g.unit === "in" ? "″" : ""}</span>
+                  <span className="text-ink/40">{g.unit === "in" ? "″" : g.unit === "L" ? " L" : ""}</span>
                 </li>
               ))}
             </ul>

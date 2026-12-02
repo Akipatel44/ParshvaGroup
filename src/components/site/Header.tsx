@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import type { CategoryId, NavCategory, NavItem } from "@/lib/catalog";
 import { CATALOGUE, COMPANY } from "@/lib/company";
 import logo from "@/assets/brand/parshva-logo.svg";
+import { InstagramIcon } from "./InstagramIcon";
 
 const LINKS = [
   { href: "/about", label: "About" },
@@ -73,8 +74,8 @@ export function Header({ nav }: { nav: NavCategory[] }) {
       className={cn(
         "sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300",
         scrolled || megaOpen || mobileOpen
-          ? "border-b border-line bg-white/90 shadow-[0_8px_30px_-20px_rgb(11_26_42/0.25)] backdrop-blur-xl"
-          : "border-b border-transparent bg-white/70 backdrop-blur-md",
+          ? "border-b border-line bg-canvas/85 shadow-[0_8px_30px_-20px_rgb(11_26_42/0.25)] backdrop-blur-xl"
+          : "border-b border-transparent bg-canvas/70 backdrop-blur-md",
       )}
       onMouseLeave={scheduleClose}
     >
@@ -114,6 +115,16 @@ export function Header({ nav }: { nav: NavCategory[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={COMPANY.social.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Parshva Group on Instagram (${COMPANY.social.instagram.handle})`}
+            title={`Follow ${COMPANY.social.instagram.handle} on Instagram`}
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 transition-all hover:-translate-y-0.5 hover:border-[#d6249f]/40 hover:shadow-[0_8px_20px_-10px_rgb(214_36_159/0.6)] lg:inline-flex"
+          >
+            <InstagramIcon brand className="h-[18px] w-[18px]" />
+          </a>
           <a
             href={COMPANY.phones[0].href}
             className="hidden items-center gap-2 px-3 text-sm font-medium text-ink-soft transition-colors hover:text-brand xl:inline-flex"
@@ -500,18 +511,27 @@ function MobileDrawer({
           >
             Request a quote <ArrowRight className="h-4 w-4" />
           </Link>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-3 gap-2">
             <a
               href={COMPANY.phones[0].href}
-              className="flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-white text-sm font-semibold text-ink"
+              className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-white text-[0.8rem] font-semibold text-ink"
             >
               <Phone className="h-4 w-4" /> Call
             </a>
             <a
               href={COMPANY.emails[0].href}
-              className="flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-white text-sm font-semibold text-ink"
+              className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-white text-[0.8rem] font-semibold text-ink"
             >
               <Mail className="h-4 w-4" /> Email
+            </a>
+            <a
+              href={COMPANY.social.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${COMPANY.social.instagram.handle}`}
+              className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-white text-[0.8rem] font-semibold text-ink"
+            >
+              <InstagramIcon brand className="h-4 w-4" /> Follow
             </a>
           </div>
         </motion.div>

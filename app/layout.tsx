@@ -5,6 +5,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MotionProvider } from "@/components/site/Reveal";
 import { navData } from "@/lib/catalog";
+import { COMPANY } from "@/lib/company";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({
@@ -44,6 +45,17 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: COMPANY.name,
+  legalName: COMPANY.legalName,
+  url: "https://parshvagroup.com",
+  email: COMPANY.emails[0].label,
+  telephone: COMPANY.phones[0].label,
+  sameAs: [COMPANY.social.instagram.url],
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable} ${mono.variable}`}>
@@ -54,6 +66,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, "\\u003c") }}
+        />
         <MotionProvider>
           <Header nav={navData()} />
           <main id="main" className="flex-1">

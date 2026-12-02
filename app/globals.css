@@ -6,7 +6,9 @@
 /* ------------------------------------------------------------------
    Parshva Group design tokens
    Palette is sampled from the brand mark: a deep-to-sky blue gradient
-   with a lime ribbon. Ink and surfaces are cool neutrals tuned to it.
+   with a lime ribbon. The page sits on a "porcelain" canvas, a cool
+   blue-grey tinted toward the brand, so pure white is kept for raised
+   surfaces (cards, menus, inputs) and reads as paper laid on the page.
    ------------------------------------------------------------------ */
 :root {
   --radius: 0.875rem;
@@ -16,7 +18,7 @@
   --brand-blue-700: #04589a;
   --brand-blue: #0567ae;
   --brand-sky: #1e9ad6;
-  --brand-sky-soft: #e8f4fb;
+  --brand-sky-soft: #d9ecf8;
   --brand-lime: #a8c431;
   --brand-lime-strong: #8aa524;
   --brand-lime-soft: #f3f8e2;
@@ -25,12 +27,13 @@
   --ink-soft: #3a4a5c;
   --navy: #061626;
   --navy-2: #0a2136;
-  --surface: #f5f7fa;
-  --surface-2: #eef2f6;
-  --line: #e2e8ef;
+  --canvas: #e9eff6;
+  --surface: #dde6f0;
+  --surface-2: #d2dde9;
+  --line: #d3dde8;
 
   /* shadcn semantic tokens */
-  --background: #ffffff;
+  --background: var(--canvas);
   --foreground: var(--ink);
   --card: #ffffff;
   --card-foreground: var(--ink);
@@ -41,20 +44,20 @@
   --secondary: var(--surface);
   --secondary-foreground: var(--ink);
   --muted: var(--surface);
-  --muted-foreground: #5a6b7d;
+  --muted-foreground: #4b5d71;
   --accent: var(--brand-sky-soft);
   --accent-foreground: var(--brand-blue-800);
   --destructive: #c62828;
   --destructive-foreground: #ffffff;
   --border: var(--line);
-  --input: #d6dee7;
+  --input: #c6d3e1;
   --ring: color-mix(in oklab, var(--brand-sky) 55%, transparent);
   --chart-1: var(--brand-blue);
   --chart-2: var(--brand-sky);
   --chart-3: var(--brand-lime);
   --chart-4: var(--brand-blue-900);
   --chart-5: var(--brand-lime-strong);
-  --sidebar: #ffffff;
+  --sidebar: var(--canvas);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
@@ -118,6 +121,7 @@
   --color-ink-soft: var(--ink-soft);
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
+  --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
@@ -150,6 +154,8 @@
   }
 
   body {
+    position: relative;
+    isolation: isolate;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
@@ -190,6 +196,18 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 36rem at -10% -10%, color-mix(in oklab, var(--brand-sky) 16%, transparent), transparent 70%),
+    radial-gradient(50rem 30rem at 110% 35%, color-mix(in oklab, var(--brand-lime) 14%, transparent), transparent 70%),
+    radial-gradient(56rem 34rem at 30% 115%, color-mix(in oklab, var(--brand-blue) 12%, transparent), transparent 70%);
 }
 
 ::selection {
@@ -277,4 +295,41 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* ---------------- "Where it fits" joint diagrams ---------------- */
+/* Parts start pulled apart and slide into their exploded positions
+   once the diagram scrolls into view (data-shown is set by JS). */
+.jd :is(.jd-left, .jd-right, .jd-mid, .jd-up, .jd-down, .jd-bolts, .jd-gland, .jd-marker, .jd-arrow) {
+  transform-box: view-box;
+  transition:
+    transform 1.2s var(--ease-out-expo),
+    opacity 0.7s ease;
+}
+.jd[data-shown="false"] .jd-left { transform: translateX(-90px); opacity: 0; }
+.jd[data-shown="false"] .jd-right { transform: translateX(90px); opacity: 0; }
+.jd[data-shown="false"] .jd-gland,
+.jd[data-shown="false"] .jd-bolts { transform: translateX(60px); opacity: 0; }
+.jd[data-shown="false"] .jd-up { transform: translateY(-50px); opacity: 0; }
+.jd[data-shown="false"] .jd-down { transform: translateY(50px); opacity: 0; }
+.jd[data-shown="false"] .jd-mid { transform: translateY(-24px); opacity: 0; }
+.jd[data-shown="false"] :is(.jd-marker, .jd-arrow) { opacity: 0; }
+.jd[data-shown="true"] .jd-mid { transition-delay: 0.25s; }
+.jd[data-shown="true"] .jd-marker { transition-delay: 0.8s; }
+.jd[data-shown="true"] .jd-arrow { transition-delay: 1s; }
+.jd[data-shown="true"] .jd-glow { animation: jd-pulse 2.8s ease-in-out 1.2s infinite; }
+@keyframes jd-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+/* Markers are drawn in diagram units, so enlarge them where the drawing is scaled down. */
+.jd .jd-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (max-width: 639px) {
+  .jd .jd-badge { transform: scale(1.6); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .jd .jd-badge { transform: scale(1.3); }
 }

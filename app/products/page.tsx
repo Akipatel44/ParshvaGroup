@@ -36,7 +36,7 @@ export default function ProductsPage() {
       </section>
 
       {/* Sticky category nav */}
-      <div className="sticky top-16 z-30 border-b border-line bg-white/90 backdrop-blur-xl md:top-[4.5rem]">
+      <div className="sticky top-16 z-30 border-b border-line bg-canvas/85 backdrop-blur-xl md:top-[4.5rem]">
         <nav aria-label="Categories" className="container-x flex gap-1.5 overflow-x-auto py-3 no-scrollbar">
           {CATEGORIES.map((c) => (
             <a

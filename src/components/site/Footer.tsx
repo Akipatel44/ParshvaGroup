@@ -5,6 +5,7 @@ import { CATEGORIES } from "@/lib/catalog";
 import { CATALOGUE, CERTIFICATIONS, COMPANY } from "@/lib/company";
 import { ButtonLink, CatalogueCard } from "./ui";
 import logo from "@/assets/brand/parshva-logo.svg";
+import { InstagramIcon } from "./InstagramIcon";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -110,6 +111,23 @@ export function Footer() {
               ))}
             </span>
           </li>
+          <li>
+            <a
+              href={COMPANY.social.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-1 inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] py-2 pr-4 pl-2 transition-all hover:border-white/25 hover:bg-white/[0.08]"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)] text-white shadow-[0_8px_20px_-10px_rgb(214_36_159/0.8)]">
+                <InstagramIcon className="h-[18px] w-[18px]" />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-sm font-semibold text-white">{COMPANY.social.instagram.handle}</span>
+                <span className="block text-xs text-white/50 group-hover:text-white/70">Follow us on Instagram</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-white/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+            </a>
+          </li>
         </FooterCol>
       </div>
 
@@ -118,7 +136,18 @@ export function Footer() {
           <p>
             © {year} {COMPANY.legalName}. All rights reserved.
           </p>
-          <p className="font-mono tracking-wide">{COMPANY.website}</p>
+          <div className="flex items-center gap-4">
+            <a
+              href={COMPANY.social.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${COMPANY.social.instagram.handle}`}
+              className="text-white/45 transition-colors hover:text-white"
+            >
+              <InstagramIcon className="h-4 w-4" />
+            </a>
+            <p className="font-mono tracking-wide">{COMPANY.website}</p>
+          </div>
         </div>
       </div>
     </footer>
