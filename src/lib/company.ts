@@ -83,3 +83,59 @@ export const CATALOGUE = {
   size: "2.8 MB",
   pages: 13,
 } as const;
+
+/* ------------------------------------------------------------------ */
+/* Leadership                                                          */
+/* ------------------------------------------------------------------ */
+
+export type Director = {
+  name: string;
+  initials: string;
+  /** Short designation as used in the company. */
+  short: string;
+  /** Designation written out in full. */
+  title: string;
+  /** What the role is responsible for. */
+  remit: string;
+  /** Departments that report into this role, for the organisation chart. */
+  departments: string[];
+};
+
+export const BOARD: Director[] = [
+  {
+    name: "Prashant Parmar",
+    initials: "PP",
+    short: "CEO",
+    title: "Chief Executive Officer",
+    remit:
+      "Leads the company's vision, strategy and growth, and is responsible for overall business performance and key customer relationships.",
+    departments: [],
+  },
+  {
+    name: "Divyesh Sutariya",
+    initials: "DS",
+    short: "CFO",
+    title: "Chief Financial Officer",
+    remit:
+      "Responsible for finance, accounts, budgeting and financial planning, and keeps the business financially sound and compliant.",
+    departments: ["Finance & Accounts", "Taxation & Compliance", "Costing & Budgeting"],
+  },
+  {
+    name: "Sumit Parmar",
+    initials: "SP",
+    short: "COO",
+    title: "Chief Operating Officer",
+    remit:
+      "Runs day-to-day operations, from planning and purchase to supply chain and dispatch, so orders are delivered on time.",
+    departments: ["Purchase & Stores", "Production Planning", "Logistics & Dispatch"],
+  },
+  {
+    name: "Prakash Chudasama",
+    initials: "PC",
+    short: "Director – Manufacturing",
+    title: "Director of Manufacturing",
+    remit:
+      "Heads the plant: extrusion and moulding production, process engineering, quality control and maintenance.",
+    departments: ["Production (Extrusion & Moulding)", "Quality Control & Testing Lab", "Maintenance & Tooling"],
+  },
+];

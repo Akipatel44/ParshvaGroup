@@ -13,7 +13,9 @@ import logo from "@/assets/brand/parshva-logo.svg";
 import { InstagramIcon } from "./InstagramIcon";
 
 const LINKS = [
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About Us" },
+  { href: "/board-of-directors", label: "Board of Directors" },
+  { href: "/organisational-structure", label: "Organisation" },
   { href: "/about#infrastructure", label: "Infrastructure" },
   { href: "/certifications", label: "Certifications" },
   { href: "/contact", label: "Contact" },
@@ -84,7 +86,7 @@ export function Header({ nav }: { nav: NavCategory[] }) {
           <Image src={logo} alt="Parshva Group" unoptimized priority className="h-9 w-auto md:h-10" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           <button
             type="button"
             onMouseEnter={openMega}
@@ -92,7 +94,7 @@ export function Header({ nav }: { nav: NavCategory[] }) {
             aria-expanded={megaOpen}
             aria-controls="mega-menu"
             className={cn(
-              "inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors",
+              "inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors",
               megaOpen ? "bg-surface text-ink" : "text-ink-soft hover:text-ink",
             )}
           >
@@ -104,9 +106,10 @@ export function Header({ nav }: { nav: NavCategory[] }) {
               key={l.href}
               href={l.href}
               onMouseEnter={scheduleClose}
+              aria-current={isActive(l.href) ? "page" : undefined}
               className={cn(
-                "inline-flex h-10 items-center rounded-full px-4 text-sm font-medium transition-colors",
-                isActive(l.href) ? "text-ink" : "text-ink-soft hover:text-ink",
+                "inline-flex h-10 items-center rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors",
+                isActive(l.href) ? "bg-white/80 text-ink shadow-[0_1px_0_rgb(11_26_42/0.06)] ring-1 ring-line" : "text-ink-soft hover:text-ink",
               )}
             >
               {l.label}
@@ -121,20 +124,21 @@ export function Header({ nav }: { nav: NavCategory[] }) {
             rel="noopener noreferrer"
             aria-label={`Parshva Group on Instagram (${COMPANY.social.instagram.handle})`}
             title={`Follow ${COMPANY.social.instagram.handle} on Instagram`}
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 transition-all hover:-translate-y-0.5 hover:border-[#d6249f]/40 hover:shadow-[0_8px_20px_-10px_rgb(214_36_159/0.6)] lg:inline-flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 transition-all hover:-translate-y-0.5 hover:border-[#d6249f]/40 hover:shadow-[0_8px_20px_-10px_rgb(214_36_159/0.6)] xl:inline-flex"
           >
             <InstagramIcon brand className="h-[18px] w-[18px]" />
           </a>
           <a
             href={COMPANY.phones[0].href}
-            className="hidden items-center gap-2 px-3 text-sm font-medium text-ink-soft transition-colors hover:text-brand xl:inline-flex"
+            aria-label={`Call ${COMPANY.phones[0].label}`}
+            title={`Call ${COMPANY.phones[0].label}`}
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 text-ink-soft transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand xl:inline-flex"
           >
             <Phone className="h-4 w-4" />
-            {COMPANY.phones[0].label}
           </a>
           <Link
             href="/contact"
-            className="hidden h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand sm:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-brand sm:inline-flex"
           >
             Request a quote
           </Link>
@@ -143,7 +147,7 @@ export function Header({ nav }: { nav: NavCategory[] }) {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((o) => !o)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -160,7 +164,7 @@ export function Header({ nav }: { nav: NavCategory[] }) {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onMouseEnter={openMega}
-            className="absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-[0_30px_60px_-30px_rgb(11_26_42/0.35)] lg:block"
+            className="absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-[0_30px_60px_-30px_rgb(11_26_42/0.35)] xl:block"
           >
             <MegaMenu nav={nav} active={active} setActive={setActive} />
           </motion.div>
@@ -290,7 +294,9 @@ const DRAWER_EASE = [0.16, 1, 0.3, 1] as const;
 const MAIN_LINKS = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About Us" },
+  { href: "/board-of-directors", label: "Board of Directors" },
+  { href: "/organisational-structure", label: "Organisation" },
   { href: "/about#infrastructure", label: "Infrastructure" },
   { href: "/certifications", label: "Certifications" },
   { href: "/contact", label: "Contact" },
@@ -315,7 +321,7 @@ function MobileDrawer({
   const isCurrent = (href: string) => !href.includes("#") && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       {/* Blurred, dimmed page behind the drawer. Tapping it closes the menu. */}
       <motion.button
         type="button"

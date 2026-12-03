@@ -65,6 +65,8 @@ export function Footer() {
         <FooterCol title="Company" className="col-span-1 lg:col-span-2">
           <FooterLink href="/about">About us</FooterLink>
           <FooterLink href="/about#values">Vision &amp; mission</FooterLink>
+          <FooterLink href="/board-of-directors">Board of Directors</FooterLink>
+          <FooterLink href="/organisational-structure">Organisational structure</FooterLink>
           <FooterLink href="/about#infrastructure">Infrastructure</FooterLink>
           <FooterLink href="/certifications">Certifications</FooterLink>
           <FooterLink href="/products">All products</FooterLink>
