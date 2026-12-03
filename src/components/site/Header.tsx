@@ -11,6 +11,7 @@ import type { CategoryId, NavCategory, NavItem } from "@/lib/catalog";
 import { CATALOGUE, COMPANY } from "@/lib/company";
 import logo from "@/assets/brand/parshva-logo.svg";
 import { InstagramIcon } from "./InstagramIcon";
+import { XIcon } from "./XIcon";
 
 const LINKS = [
   { href: "/about", label: "About Us" },
@@ -129,10 +130,20 @@ export function Header({ nav }: { nav: NavCategory[] }) {
             <InstagramIcon brand className="h-[18px] w-[18px]" />
           </a>
           <a
+            href={COMPANY.social.x.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Parshva Group on X (${COMPANY.social.x.handle})`}
+            title={`Follow ${COMPANY.social.x.handle} on X`}
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 text-ink transition-all hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white xl:inline-flex"
+          >
+            <XIcon className="h-4 w-4" />
+          </a>
+          <a
             href={COMPANY.phones[0].href}
             aria-label={`Call ${COMPANY.phones[0].label}`}
             title={`Call ${COMPANY.phones[0].label}`}
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 text-ink-soft transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand xl:inline-flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 text-ink-soft transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand 2xl:inline-flex"
           >
             <Phone className="h-4 w-4" />
           </a>
@@ -517,7 +528,7 @@ function MobileDrawer({
           >
             Request a quote <ArrowRight className="h-4 w-4" />
           </Link>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-[1fr_1fr_auto_auto] gap-2">
             <a
               href={COMPANY.phones[0].href}
               className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-white text-[0.8rem] font-semibold text-ink"
@@ -535,9 +546,18 @@ function MobileDrawer({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Instagram ${COMPANY.social.instagram.handle}`}
-              className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-white text-[0.8rem] font-semibold text-ink"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white"
             >
-              <InstagramIcon brand className="h-4 w-4" /> Follow
+              <InstagramIcon brand className="h-[18px] w-[18px]" />
+            </a>
+            <a
+              href={COMPANY.social.x.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`X ${COMPANY.social.x.handle}`}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"
+            >
+              <XIcon className="h-4 w-4" />
             </a>
           </div>
         </motion.div>

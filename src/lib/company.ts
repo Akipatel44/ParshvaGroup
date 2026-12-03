@@ -4,6 +4,10 @@ import bis from "@/assets/certs/bis.png";
 import isi from "@/assets/certs/isi.png";
 import ul from "@/assets/certs/ul.png";
 import wras from "@/assets/certs/wras.png";
+import photoPrashant from "@/assets/team/prashant-parmar.webp";
+import photoDivyesh from "@/assets/team/divyesh-sutariya.webp";
+import photoSumit from "@/assets/team/sumit-parmar.webp";
+import photoPrakash from "@/assets/team/prakash-chudasama.webp";
 
 export const COMPANY = {
   name: "Parshva Group",
@@ -25,6 +29,7 @@ export const COMPANY = {
   hours: "Mon – Sat, 9:30 AM – 7:00 PM IST",
   social: {
     instagram: { handle: "@parshva_group", url: "https://www.instagram.com/parshva_group/" },
+    x: { handle: "@parshva_group", url: "https://x.com/parshva_group" },
   },
 } as const;
 
@@ -90,7 +95,8 @@ export const CATALOGUE = {
 
 export type Director = {
   name: string;
-  initials: string;
+  /** Portrait, cropped 4:5 (head and shoulders). */
+  photo: StaticImageData;
   /** Short designation as used in the company. */
   short: string;
   /** Designation written out in full. */
@@ -104,7 +110,7 @@ export type Director = {
 export const BOARD: Director[] = [
   {
     name: "Prashant Parmar",
-    initials: "PP",
+    photo: photoPrashant,
     short: "CEO",
     title: "Chief Executive Officer",
     remit:
@@ -113,7 +119,7 @@ export const BOARD: Director[] = [
   },
   {
     name: "Divyesh Sutariya",
-    initials: "DS",
+    photo: photoDivyesh,
     short: "CFO",
     title: "Chief Financial Officer",
     remit:
@@ -122,7 +128,7 @@ export const BOARD: Director[] = [
   },
   {
     name: "Sumit Parmar",
-    initials: "SP",
+    photo: photoSumit,
     short: "COO",
     title: "Chief Operating Officer",
     remit:
@@ -131,7 +137,7 @@ export const BOARD: Director[] = [
   },
   {
     name: "Prakash Chudasama",
-    initials: "PC",
+    photo: photoPrakash,
     short: "Director – Manufacturing",
     title: "Director of Manufacturing",
     remit:

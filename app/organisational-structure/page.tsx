@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Building2, Users } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
-import { CompanyHero, Monogram } from "@/components/site/CompanyPages";
+import Image from "next/image";
+import { CompanyHero } from "@/components/site/CompanyPages";
 import { BOARD, COMPANY, type Director } from "@/lib/company";
 import { cn } from "@/lib/utils";
 
@@ -86,7 +87,16 @@ function Node({ d, lead = false }: { d: Director; lead?: boolean }) {
           : "border-line shadow-[0_16px_40px_-30px_rgb(11_26_42/0.45)]",
       )}
     >
-      <Monogram initials={d.initials} className={lead ? "" : "h-12 w-12 text-base"} />
+      <span className={cn("relative shrink-0", lead ? "h-16 w-16" : "h-14 w-14")}>
+        <Image
+          src={d.photo}
+          alt={d.name}
+          fill
+          sizes="64px"
+          className="rounded-2xl object-cover object-top ring-2 ring-white shadow-[0_10px_24px_-14px_rgb(11_26_42/0.7)]"
+        />
+        <span className="absolute -right-1 -bottom-1 h-3.5 w-3.5 rounded-full bg-lime ring-2 ring-white" />
+      </span>
       <div className="min-w-0">
         <p className="font-mono text-[0.65rem] font-semibold tracking-wider text-brand uppercase">{d.short}</p>
         <p className={cn("leading-tight font-bold text-ink", lead ? "text-xl" : "text-lg")}>{d.name}</p>

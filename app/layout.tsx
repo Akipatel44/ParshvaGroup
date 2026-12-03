@@ -53,7 +53,7 @@ const organizationLd = {
   url: "https://parshvagroup.com",
   email: COMPANY.emails[0].label,
   telephone: COMPANY.phones[0].label,
-  sameAs: [COMPANY.social.instagram.url],
+  sameAs: [COMPANY.social.instagram.url, COMPANY.social.x.url],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

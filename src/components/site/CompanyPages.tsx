@@ -57,20 +57,3 @@ export function CompanyHero({
     </section>
   );
 }
-
-/** Monogram avatar used until portraits are available. */
-export function Monogram({ initials, size = "md", className }: { initials: string; size?: "md" | "lg"; className?: string }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "relative flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand-900 font-extrabold tracking-tight text-white shadow-[0_14px_30px_-16px_rgb(5_103_174/0.9)] ring-4 ring-white",
-        size === "lg" ? "h-20 w-20 text-2xl sm:h-24 sm:w-24 sm:text-3xl" : "h-14 w-14 text-lg",
-        className,
-      )}
-    >
-      {initials}
-      <span className="absolute -right-1 -bottom-1 h-3.5 w-3.5 rounded-full bg-lime ring-2 ring-white" />
-    </span>
-  );
-}

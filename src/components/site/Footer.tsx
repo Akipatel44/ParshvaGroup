@@ -6,6 +6,7 @@ import { CATALOGUE, CERTIFICATIONS, COMPANY } from "@/lib/company";
 import { ButtonLink, CatalogueCard } from "./ui";
 import logo from "@/assets/brand/parshva-logo.svg";
 import { InstagramIcon } from "./InstagramIcon";
+import { XIcon } from "./XIcon";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -130,6 +131,23 @@ export function Footer() {
               <ArrowUpRight className="h-4 w-4 text-white/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
             </a>
           </li>
+          <li>
+            <a
+              href={COMPANY.social.x.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] py-2 pr-4 pl-2 transition-all hover:border-white/25 hover:bg-white/[0.08]"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-black text-white ring-1 ring-white/15">
+                <XIcon className="h-4 w-4" />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-sm font-semibold text-white">{COMPANY.social.x.handle}</span>
+                <span className="block text-xs text-white/50 group-hover:text-white/70">Follow us on X</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-white/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+            </a>
+          </li>
         </FooterCol>
       </div>
 
@@ -147,6 +165,15 @@ export function Footer() {
               className="text-white/45 transition-colors hover:text-white"
             >
               <InstagramIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={COMPANY.social.x.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`X ${COMPANY.social.x.handle}`}
+              className="text-white/45 transition-colors hover:text-white"
+            >
+              <XIcon className="h-3.5 w-3.5" />
             </a>
             <p className="font-mono tracking-wide">{COMPANY.website}</p>
           </div>

@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { CATEGORY_BY_ID, PRODUCTS } from "@/lib/catalog";
 import { COMPANY } from "@/lib/company";
 import { InstagramIcon } from "@/components/site/InstagramIcon";
+import { XIcon } from "@/components/site/XIcon";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -77,6 +78,26 @@ export default function ContactPage() {
                   <span className="block text-xs text-muted-foreground">Factory, products and updates</span>
                 </span>
                 <span className="shrink-0 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#d6249f]">
+                  Follow
+                </span>
+              </a>
+            </Reveal>
+            <Reveal>
+              <a
+                href={COMPANY.social.x.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3.5 rounded-2xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_18px_40px_-24px_rgb(11_26_42/0.5)] sm:gap-4 sm:p-5"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-black text-white">
+                  <XIcon className="h-[18px] w-[18px]" />
+                </span>
+                <span className="min-w-0 flex-1 space-y-1 text-sm">
+                  <span className="block font-mono text-[0.68rem] tracking-wider text-muted-foreground uppercase">X (Twitter)</span>
+                  <span className="block font-semibold text-ink">{COMPANY.social.x.handle}</span>
+                  <span className="block text-xs text-muted-foreground">News and announcements</span>
+                </span>
+                <span className="shrink-0 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-black">
                   Follow
                 </span>
               </a>
