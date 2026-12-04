@@ -1,0 +1,73 @@
+# Parshva Group: static site (Next.js export) on Hostinger / LiteSpeed.
+
+Options -Indexes
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One canonical address: https://parshvagroup.com (no www, always HTTPS).
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://parshvagroup.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://parshvagroup.com%{REQUEST_URI} [R=301,L]
+
+# --- Old WordPress addresses -> new pages (keeps Google rankings and old links) ---
+RewriteRule ^agriculture-pipe-gaskets/?$ /agriculture-pipe-gasket [R=301,L]
+RewriteRule ^bellowa/?$ /bellows [R=301,L]
+RewriteRule ^o-rings/?$ /o-ring [R=301,L]
+RewriteRule ^rubber-profiles/?$ /rubber-profile [R=301,L]
+RewriteRule ^push-in-gasket/?$ /push-on-rubber-gasket [R=301,L]
+RewriteRule ^mj-transition-joint-gasket/?$ /mechanical-joint-gasket [R=301,L]
+RewriteRule ^vitrified-clay-pipes/?$ /products [R=301,L]
+RewriteRule ^wp-sitemap\.xml$ /sitemap.xml [R=301,L]
+
+# Old WordPress image URLs -> the same image, now stored as WebP under /media.
+RewriteCond %{DOCUMENT_ROOT}/media/$1.webp -f
+RewriteRule ^wp-content/uploads/(.+)\.(png|jpe?g)$ /media/$1.webp [R=301,L]
+
+# Theme demo pages and WordPress endpoints that no longer exist.
+RewriteRule ^(portfolio|porto_tag|header|footer|author|feed|comments|wp-admin|wp-includes|wp-content)(/.*)?$ - [G,L]
+RewriteRule ^(wp-login|xmlrpc|wp-cron|wp-signup|wp-trackback|wp-comments-post)\.php$ - [G,L]
+
+# Deploy bookkeeping file written by the upload job: not for the public.
+RewriteRule ^\.ftp-deploy-sync-state\.json$ - [F,L]
+
+# --- Clean URLs ---
+# /about/ -> /about
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+# /about.html -> /about, /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+# /about serves about.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ /$1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+
+# Pages: always check for a fresh copy so a new deploy shows immediately.
+<FilesMatch "\.(html|txt|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+# Scripts, styles and fonts all have a content hash in their file name.
+<FilesMatch "\.(js|css|woff2?)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(webp|png|jpe?g|svg|ico|pdf)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json image/svg+xml
+</IfModule>

@@ -1,0 +1,45 @@
+name: Deploy to Hostinger
+
+# Builds the static site and uploads it to parshvagroup.com (Hostinger, public_html) by FTPS.
+# Switched off until the repository variable HOSTINGER_DEPLOY is set to "on"
+# (Settings -> Secrets and variables -> Actions -> Variables).
+# Needs the secret PARSHVA_HOSTINGER_SECRET (password of the FTP account u763484076.deploy, folder public_html).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.HOSTINGER_DEPLOY == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Upload to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: 46.202.161.192
+          username: u763484076.deploy
+          password: ${{ secrets.PARSHVA_HOSTINGER_SECRET }}
+          protocol: ftps
+          # Encrypted; certificate name is *.hstgr.io, not the IP, so skip the name check.
+          security: loose
+          local-dir: ./out/
+          server-dir: ./

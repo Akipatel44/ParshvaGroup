@@ -8,21 +8,21 @@ import whyGlobal from "@/assets/why-global.jpg";
 export const IMAGES = {
   heroSlides: [slide1, slide2, slide3],
   factory:
-    "https://parshvagroup.com/wp-content/uploads/2025/02/indu-1536x865.png",
-  about: "https://parshvagroup.com/wp-content/uploads/2025/03/about.jpg",
-  productBanner: "https://parshvagroup.com/wp-content/uploads/2025/03/Bn1.png",
+    "/media/2025/02/indu-1536x865.webp",
+  about: "/media/2025/03/about.webp",
+  productBanner: "/media/2025/03/Bn1.webp",
   qc: [
-    "https://parshvagroup.com/wp-content/uploads/2025/02/4.png",
-    "https://parshvagroup.com/wp-content/uploads/2025/02/5.png",
-    "https://parshvagroup.com/wp-content/uploads/2025/02/6.png",
+    "/media/2025/02/4.webp",
+    "/media/2025/02/5.webp",
+    "/media/2025/02/6.webp",
   ],
   industries: [
-    "https://parshvagroup.com/wp-content/uploads/2025/02/1-1.png",
-    "https://parshvagroup.com/wp-content/uploads/2025/02/2-1.png",
-    "https://parshvagroup.com/wp-content/uploads/2025/02/3-1.png",
-    "https://parshvagroup.com/wp-content/uploads/2025/02/4-1.png",
-    "https://parshvagroup.com/wp-content/uploads/2025/02/5-1.png",
-    "https://parshvagroup.com/wp-content/uploads/2025/02/6-1.png",
+    "/media/2025/02/1-1.webp",
+    "/media/2025/02/2-1.webp",
+    "/media/2025/02/3-1.webp",
+    "/media/2025/02/4-1.webp",
+    "/media/2025/02/5-1.webp",
+    "/media/2025/02/6-1.webp",
   ],
   whyUs: {
     team: whyTeam,
@@ -31,25 +31,25 @@ export const IMAGES = {
   },
   products: {
     rubberProfile:
-      "https://parshvagroup.com/wp-content/uploads/2023/07/Rubber-Profile.png",
+      "/media/2023/07/Rubber-Profile.webp",
     siliconeGasket:
-      "https://parshvagroup.com/wp-content/uploads/2023/07/Silicon-Rubber-Gasket.png",
-    oRing: "https://parshvagroup.com/wp-content/uploads/2025/02/O-Ring.png",
+      "/media/2023/07/Silicon-Rubber-Gasket.webp",
+    oRing: "/media/2025/02/O-Ring.webp",
     agriGasket:
-      "https://parshvagroup.com/wp-content/uploads/2025/02/Agriculture-Pipe-Gaskets.png",
+      "/media/2025/02/Agriculture-Pipe-Gaskets.webp",
     mechanicalGaskets:
-      "https://parshvagroup.com/wp-content/uploads/2025/02/Mechanical-Gaskets.png",
+      "/media/2025/02/Mechanical-Gaskets.webp",
   },
   productHero: {
     rubberProfile:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Rubber-Profiles.png",
+      "/media/2025/03/Rubber-Profiles.webp",
     siliconeGasket:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Silicon-Rubber-Gasket-1.png",
-    oRing: "https://parshvagroup.com/wp-content/uploads/2025/03/O-Ring.png",
+      "/media/2025/03/Silicon-Rubber-Gasket-1.webp",
+    oRing: "/media/2025/03/O-Ring.webp",
     agriGasket:
-      "https://parshvagroup.com/wp-content/uploads/2025/02/Agriculture-Pipe-Gaskets-300x300.png",
+      "/media/2025/02/Agriculture-Pipe-Gaskets-300x300.webp",
     mechanicalGaskets:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Mechanical-Gaskets.png",
+      "/media/2025/03/Mechanical-Gaskets.webp",
   },
 };
 
@@ -75,42 +75,42 @@ export const PRODUCT_CATALOG: ProductItem[] = [
     slug: "agriculture-pipe-gasket",
     name: "Agriculture Pipe Gaskets",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/02/Agriculture-Pipe-Gaskets-300x300.png",
+      "/media/2025/02/Agriculture-Pipe-Gaskets-300x300.webp",
     category: "gasket",
   },
   {
     slug: "mechanical-gaskets",
     name: "Mechanical Gaskets",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Mechanical-Gaskets.png",
+      "/media/2025/03/Mechanical-Gaskets.webp",
     category: "gasket",
   },
   {
     slug: "push-on-rubber-gasket",
     name: "Push-On Gasket",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Push-In-Gasket.png",
+      "/media/2025/03/Push-In-Gasket.webp",
     category: "gasket",
   },
   {
     slug: "pvc-joint-gasket",
     name: "PVC Joint Gasket",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/PVC-Joint-Gasket.png",
+      "/media/2025/03/PVC-Joint-Gasket.webp",
     category: "gasket",
   },
   {
     slug: "silicon-rubber-gasket",
     name: "Silicon Rubber Gasket",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Silicon-Rubber-Gasket-1.png",
+      "/media/2025/03/Silicon-Rubber-Gasket-1.webp",
     category: "gasket",
   },
   {
     slug: "transition-gaskets",
     name: "Transition Gaskets",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Transition-Gaskets.png",
+      "/media/2025/03/Transition-Gaskets.webp",
     category: "gasket",
   },
 
@@ -119,35 +119,35 @@ export const PRODUCT_CATALOG: ProductItem[] = [
     slug: "rubber-bumpers",
     name: "Rubber Bumpers",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Rubber-Bumpers.png",
+      "/media/2025/03/Rubber-Bumpers.webp",
     category: "rubber",
   },
   {
     slug: "rubber-molded-parts",
     name: "Rubber Molded Parts",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Rubber-Molded-parts.png",
+      "/media/2025/03/Rubber-Molded-parts.webp",
     category: "rubber",
   },
   {
     slug: "rubber-mounting",
     name: "Rubber Mounting",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Rubber-mounting.png",
+      "/media/2025/03/Rubber-mounting.webp",
     category: "rubber",
   },
   {
     slug: "rubber-profile",
     name: "Rubber Profiles",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Rubber-Profiles.png",
+      "/media/2025/03/Rubber-Profiles.webp",
     category: "rubber",
   },
   {
     slug: "rubber-seals",
     name: "Rubber Seals",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Rubber-seals.png",
+      "/media/2025/03/Rubber-seals.webp",
     category: "rubber",
   },
 
@@ -156,58 +156,58 @@ export const PRODUCT_CATALOG: ProductItem[] = [
     slug: "anti-vibration-pads",
     name: "Anti-Vibration Pads",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Anti-Vibration-pads.png",
+      "/media/2025/03/Anti-Vibration-pads.webp",
     category: "product",
   },
   {
     slug: "bellows",
     name: "Bellows",
-    image: "https://parshvagroup.com/wp-content/uploads/2025/03/Bellows.png",
+    image: "/media/2025/03/Bellows.webp",
     category: "product",
   },
   {
     slug: "conveyor-belt-sheet",
     name: "Conveyor Belt Sheet",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Conveyor-Belt.png",
+      "/media/2025/03/Conveyor-Belt.webp",
     category: "product",
   },
   {
     slug: "dust-covers",
     name: "Dust Covers",
-    image: "https://parshvagroup.com/wp-content/uploads/2025/03/Dust-Cover.png",
+    image: "/media/2025/03/Dust-Cover.webp",
     category: "product",
   },
   {
     slug: "epdm-strips",
     name: "EPDM Strips",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/EPDM-Strips.png",
+      "/media/2025/03/EPDM-Strips.webp",
     category: "product",
   },
   {
     slug: "floor-mats",
     name: "Floor Mats",
-    image: "https://parshvagroup.com/wp-content/uploads/2025/03/Floor-Mats.png",
+    image: "/media/2025/03/Floor-Mats.webp",
     category: "product",
   },
   {
     slug: "mud-flaps",
     name: "Mud Flaps",
-    image: "https://parshvagroup.com/wp-content/uploads/2025/03/Mud-flaps.png",
+    image: "/media/2025/03/Mud-flaps.webp",
     category: "product",
   },
   {
     slug: "o-ring",
     name: "O Rings",
-    image: "https://parshvagroup.com/wp-content/uploads/2025/03/O-Ring.png",
+    image: "/media/2025/03/O-Ring.webp",
     category: "product",
   },
   {
     slug: "silicon-solar-ring",
     name: "Silicon Solar Ring",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/03/Silicon-solar-ring.png",
+      "/media/2025/03/Silicon-solar-ring.webp",
     category: "product",
   },
 ];
@@ -228,29 +228,29 @@ export const PRODUCTS = [
     slug: "rubber-profile" as const,
     name: "RUBBER PROFILE",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2023/07/Rubber-Profile.png",
+      "/media/2023/07/Rubber-Profile.webp",
   },
   {
     slug: "silicon-rubber-gasket" as const,
     name: "SILICONE RUBBER PROFILE",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2023/07/Silicon-Rubber-Gasket.png",
+      "/media/2023/07/Silicon-Rubber-Gasket.webp",
   },
   {
     slug: "o-ring" as const,
     name: "O RING",
-    image: "https://parshvagroup.com/wp-content/uploads/2025/02/O-Ring.png",
+    image: "/media/2025/02/O-Ring.webp",
   },
   {
     slug: "agriculture-pipe-gasket" as const,
     name: "AGRICULTURE PIPE GASKET",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/02/Agriculture-Pipe-Gaskets.png",
+      "/media/2025/02/Agriculture-Pipe-Gaskets.webp",
   },
   {
     slug: "mechanical-gaskets" as const,
     name: "MECHANICAL GASKETS",
     image:
-      "https://parshvagroup.com/wp-content/uploads/2025/02/Mechanical-Gaskets.png",
+      "/media/2025/02/Mechanical-Gaskets.webp",
   },
 ];

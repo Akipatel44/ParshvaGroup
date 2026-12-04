@@ -1,18 +1,13 @@
 import type { NextConfig } from "next";
 
+// The site is exported as plain HTML/CSS/JS (`out/`) and served by Hostinger's
+// LiteSpeed web server, so there is no Node server at runtime:
+// - images are served as-is (pre-sized WebP in public/media and src/assets);
+// - redirects and clean URLs live in public/.htaccess, not here.
 const nextConfig: NextConfig = {
+  output: "export",
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "parshvagroup.com" }],
-  },
-  async redirects() {
-    return [
-      // Product renamed from "Push In Gasket"; keep old links working.
-      { source: "/push-in-gasket", destination: "/push-on-rubber-gasket", permanent: true },
-      // "Mechanical Joint & Transition" split into two products.
-      { source: "/mj-transition-joint-gasket", destination: "/mechanical-joint-gasket", permanent: true },
-      // Vitrified clay pipes removed from the range.
-      { source: "/vitrified-clay-pipes", destination: "/products", permanent: true },
-    ];
+    unoptimized: true,
   },
   typescript: {
     ignoreBuildErrors: false,
