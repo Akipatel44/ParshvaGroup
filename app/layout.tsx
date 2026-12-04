@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -7,14 +7,27 @@ import { MotionProvider } from "@/components/site/Reveal";
 import { navData } from "@/lib/catalog";
 import { COMPANY } from "@/lib/company";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["500", "600", "700", "800"],
+// Fonts are bundled in the repo (no download at build time).
+const inter = localFont({
+  src: "../src/assets/fonts/inter-latin.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
   display: "swap",
 });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "500"], display: "swap" });
+const jakarta = localFont({
+  src: "../src/assets/fonts/plus-jakarta-sans-latin.woff2",
+  variable: "--font-jakarta",
+  weight: "200 800",
+  display: "swap",
+});
+const mono = localFont({
+  src: [
+    { path: "../src/assets/fonts/jetbrains-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../src/assets/fonts/jetbrains-mono-500.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
 
 const description =
   "Parshva Group manufactures precision rubber gaskets for ductile iron, PVC and fire-protection pipelines, plus vibration-control components, to AWWA, ASTM, EN, IS and UL standards. Sanand, Ahmedabad, India.";
