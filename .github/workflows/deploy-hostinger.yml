@@ -39,9 +39,10 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
-          # Explicit FTPS (encrypted). The server certificate is for *.hstgr.io,
-          # not the IP address, so the name check is skipped. Nothing is deleted
-          # on the server, so .private and other hosting folders stay untouched.
+          # Explicit FTPS (encrypted). The login lands directly in public_html.
+          # The server certificate is for *.hstgr.io, not the IP, so the name check
+          # is skipped. Nothing is deleted on the server (.private etc. stay untouched).
+          # Do not print the connection URL (pwd/ls output can include the password).
           lftp -u "$FTP_USER,$FTP_PASS" ftp://46.202.161.192 <<'LFTP'
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
@@ -51,13 +52,22 @@ jobs:
           set net:max-retries 5
           set net:reconnect-interval-base 5
           set net:timeout 30
-          set cmd:fail-exit no
-          pwd
-          cls
-          cd public_html
-          pwd
-          cls
-          set cmd:fail-exit yes
-          mirror --reverse --verbose --parallel=2 ./out ./
+          lcd out
+          # Pass 1: everything, skipping files whose size is unchanged (most of _next/media).
+          # NOTE: target is "." with no trailing slash, otherwise lftp adds an "out/" folder.
+          mirror --reverse --ignore-time --parallel=5 . .
+          # Pass 2: always re-send the pages, so an edit that keeps the same size still goes live.
+          mirror --reverse --no-recursion --parallel=5 -i '(\.html|\.txt|\.xml|\.htaccess)$' . .
           bye
           LFTP
+
+      - name: Verify the new build is live
+        run: |
+          f=$(cd out && ls _next/static/chunks/app/layout-*.js | head -1)
+          echo "Checking https://parshvagroup.com/$f"
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://parshvagroup.com/$f")
+            [ "$code" = "200" ] && { echo "Live: OK"; exit 0; }
+            echo "attempt $i: HTTP $code"; sleep 10
+          done
+          echo "New build is NOT served from the site root" && exit 1
