@@ -32,14 +32,25 @@ jobs:
       - name: Build static site
         run: npm run build
 
-      - name: Upload to Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: 46.202.161.192
-          username: u763484076.deploy
-          password: ${{ secrets.PARSHVA_HOSTINGER_SECRET }}
-          protocol: ftps
-          # Encrypted; certificate name is *.hstgr.io, not the IP, so skip the name check.
-          security: loose
-          local-dir: ./out/
-          server-dir: ./
+      - name: Upload to Hostinger (FTPS)
+        env:
+          FTP_USER: u763484076.deploy
+          FTP_PASS: ${{ secrets.PARSHVA_HOSTINGER_SECRET }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          # Explicit FTPS (encrypted). The server certificate is for *.hstgr.io,
+          # not the IP address, so the name check is skipped. Nothing is deleted
+          # on the server, so .private and other hosting folders stay untouched.
+          lftp -u "$FTP_USER,$FTP_PASS" ftp://46.202.161.192 <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ftp:ssl-auth TLS
+          set ssl:verify-certificate no
+          set ftp:passive-mode true
+          set net:max-retries 5
+          set net:reconnect-interval-base 5
+          set net:timeout 30
+          mirror --reverse --verbose --parallel=2 --only-newer=false ./out ./
+          bye
+          LFTP
