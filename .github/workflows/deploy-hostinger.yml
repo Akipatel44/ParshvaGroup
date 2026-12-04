@@ -51,6 +51,13 @@ jobs:
           set net:max-retries 5
           set net:reconnect-interval-base 5
           set net:timeout 30
+          set cmd:fail-exit no
+          pwd
+          cls
+          cd public_html
+          pwd
+          cls
+          set cmd:fail-exit yes
           mirror --reverse --verbose --parallel=2 ./out ./
           bye
           LFTP
