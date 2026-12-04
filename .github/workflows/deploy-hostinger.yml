@@ -51,6 +51,6 @@ jobs:
           set net:max-retries 5
           set net:reconnect-interval-base 5
           set net:timeout 30
-          mirror --reverse --verbose --parallel=2 --only-newer=false ./out ./
+          mirror --reverse --verbose --parallel=2 ./out ./
           bye
           LFTP
